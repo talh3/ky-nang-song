@@ -7,7 +7,6 @@ let synthTimer = null;
 const audioEl = document.getElementById("realAudioPlayer");
 const leafEl = document.getElementById("flippingLeaf");
 
-// Nạp cấu hình từ data.js
 function applySiteConfig() {
   if (SITE_CONFIG.siteTitle) {
     document.getElementById("siteTitleDisplay").textContent = SITE_CONFIG.siteTitle;
@@ -29,7 +28,7 @@ function applySiteConfig() {
       <div class="placeholder-slot">
         <span class="placeholder-badge">Khung chờ 1</span>
         <h4>Phiếu hoạt động &amp; Trò chơi ôn tập</h4>
-        <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team nội dung.</p>
+        <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team Sách tương tác.</p>
       </div>
       <div class="embed-frame-box">
         <iframe src="${SITE_CONFIG.formChecklistEmbedUrl}" width="100%" height="520" frameborder="0"></iframe>
@@ -70,7 +69,7 @@ function buildLeftPageHTML(pageIdx) {
     : `<div class="media-placeholder">
          <div style="font-size:40px; margin-bottom:6px;">${p.icon}</div>
          <strong style="font-size:13px; color:var(--primary-dark);">${p.leftTitle}</strong>
-         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Chèn hình hoặc hướng dẫn tay tại đây</span>
+         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Team nội dung &amp; thiết kế chèn hình hoặc hướng dẫn tay tại đây</span>
        </div>`;
 
   return `
@@ -254,8 +253,9 @@ function playPageVoice() {
     audioEl.src = fileUrl;
     audioEl.playbackRate = currentRate;
     audioEl.onended = onVoiceComplete;
-    audioEl.onerror = () => stopVoice();
-    audioEl.play().catch(() => stopVoice());
+    // Nếu file trong thư mục audio/ chưa tồn tại, tự động phát âm thanh test thay thế
+    audioEl.onerror = () => playBuiltInTestAudio(page.testNotes);
+    audioEl.play().catch(() => playBuiltInTestAudio(page.testNotes));
     return;
   }
 
@@ -283,6 +283,5 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") changePage(-1);
 });
 
-// Khởi chạy trang web
 applySiteConfig();
 renderStaticPages(0);
