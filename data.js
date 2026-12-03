@@ -30,7 +30,7 @@ const FLIPBOOK_PAGES = [
     leftTitle: "[Khung minh họa Trang 1 • Bìa mở đầu]",
     rightTitle: "Trang 1: Giới thiệu bài học",
     script: "[Khung lời thoại Trang 1] Nội dung dẫn nhập của cuốn sách tương tác sẽ hiển thị ở đây. Bấm vào mép phải trang sách để xem hiệu ứng lật trang 3D nhé!",
-    audioUrl: "", // <-- Điền "audio/trang1.mp3" khi có file thu âm Trang 1
+    audioUrl: "trang1.mp3", // <-- Điền "audio/trang1.mp3" khi có file thu âm Trang 1
     testNotes: [523.25, 659.25, 783.99]
   },
   {
