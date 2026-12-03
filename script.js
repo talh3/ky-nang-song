@@ -70,7 +70,7 @@ function buildLeftPageHTML(pageIdx) {
     : `<div class="media-placeholder">
          <div style="font-size:40px; margin-bottom:6px;">${p.icon}</div>
          <strong style="font-size:13px; color:var(--primary-dark);">${p.leftTitle}</strong>
-         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Team nội dung &amp; thiết kế chèn hình hoặc hướng dẫn tay tại đây</span>
+         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Chèn hình hoặc hướng dẫn tay tại đây</span>
        </div>`;
 
   return `
