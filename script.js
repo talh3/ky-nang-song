@@ -29,7 +29,7 @@ function applySiteConfig() {
       <div class="placeholder-slot">
         <span class="placeholder-badge">Khung chờ 1</span>
         <h4>Phiếu hoạt động &amp; Trò chơi ôn tập</h4>
-        <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team Sách tương tác.</p>
+        <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team nội dung.</p>
       </div>
       <div class="embed-frame-box">
         <iframe src="${SITE_CONFIG.formChecklistEmbedUrl}" width="100%" height="520" frameborder="0"></iframe>
