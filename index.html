@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm Nang Kỹ Năng Sống</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- THANH ĐIỀU HƯỚNG 5 MỤC -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand" onclick="openTab('home')">
+        <div class="brand-logo">📘</div>
+        <span class="brand-name" id="siteTitleDisplay">Cẩm Nang Kỹ Năng Sống</span>
+      </div>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+        ☰ Danh mục
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <button class="nav-btn active" data-tab="home" onclick="openTab('home')">1. Trang chủ</button>
+        <button class="nav-btn" data-tab="lessons" onclick="openTab('lessons')">2. Thư viện Giáo án</button>
+        <button class="nav-btn" data-tab="flipbook" onclick="openTab('flipbook')">3. Góc Sách nói</button>
+        <button class="nav-btn" data-tab="practice" onclick="openTab('practice')">4. Thực hành &amp; Ôn tập</button>
+        <button class="nav-btn" data-tab="qa" onclick="openTab('qa')">5. Hỏi đáp &amp; Góp ý</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= MỤC 1: TRANG CHỦ ================= -->
+    <section id="sec-home" class="tab-section active">
+      <div class="hero-banner">
+        <div>
+          <span class="placeholder-badge">Dành cho Giáo viên &amp; Phụ huynh trẻ khiếm thị</span>
+          <h2>Cổng tài liệu hướng dẫn Kỹ năng sống</h2>
+          <p>Nơi tra cứu giáo án, mở sách nói tương tác lật trang 3D và tải phiếu bài tập thực hành kỹ năng sống cho trẻ tại nhà và trên lớp.</p>
+        </div>
+        <button class="btn-yellow" onclick="openTab('flipbook')">📖 Mở Sách lật trang 3D (Có Voice)</button>
+      </div>
+
+      <div class="search-mock">
+        <span>🔍</span>
+        <input type="text" placeholder="Tìm kiếm bài học theo từ khóa..." />
+      </div>
+
+      <div class="quick-grid">
+        <div class="quick-card" onclick="openTab('lessons')">
+          <div class="quick-icon">👕</div>
+          <div>
+            <h4>Kỹ năng tự phục vụ</h4>
+            <span>Mở khu vực bài học →</span>
+          </div>
+        </div>
+        <div class="quick-card" onclick="openTab('lessons')">
+          <div class="quick-icon">🧭</div>
+          <div>
+            <h4>Định hướng &amp; Di chuyển</h4>
+            <span>Mở khu vực bài học →</span>
+          </div>
+        </div>
+        <div class="quick-card" onclick="openTab('lessons')">
+          <div class="quick-icon">🛡️</div>
+          <div>
+            <h4>Kỹ năng an toàn</h4>
+            <span>Mở khu vực bài học →</span>
+          </div>
+        </div>
+        <div class="quick-card" onclick="openTab('lessons')">
+          <div class="quick-icon">🤝</div>
+          <div>
+            <h4>Giao tiếp &amp; Học tập</h4>
+            <span>Mở khu vực bài học →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MỤC 2: THƯ VIỆN GIÁO ÁN ================= -->
+    <section id="sec-lessons" class="tab-section">
+      <div class="section-header">
+        <h2>2. Thư viện Giáo án &amp; Hướng dẫn dạy</h2>
+        <p>Khu vực hiển thị giáo án của nhóm nội dung dưới dạng các mục thu gọn kèm file tải về.</p>
+      </div>
+
+      <div id="lessonsDynamicArea">
+        <div class="accordion-mock">
+          <div class="acc-top">
+            <div>
+              <span class="placeholder-badge">Khung mẫu 1 bài giáo án</span>
+              <h3>[Tên bài học do team nội dung điền]</h3>
+            </div>
+            <button class="btn-outline">📥 Tải PDF từ Drive</button>
+          </div>
+          <div class="acc-row"><span>1. Mục tiêu bài học (Nhóm thu gọn)</span><span>▼</span></div>
+          <div class="acc-row"><span>2. Đồ dùng cần chuẩn bị (Nhóm thu gọn)</span><span>▼</span></div>
+          <div class="acc-row"><span>3. Các bước hướng dẫn trẻ (Nhóm thu gọn)</span><span>▼</span></div>
+        </div>
+
+        <div class="placeholder-slot">
+          <span class="placeholder-badge">Vị trí nhúng Google Drive</span>
+          <h4>Khung trống chờ danh sách giáo án từ team nội dung</h4>
+          <p>Dán link nhúng thư mục Google Drive vào biến <code>driveLessonsEmbedUrl</code> trong file <strong>data.js</strong> để hiển thị tự động tại đây.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MỤC 3: FLIPBOOK 3D TÍCH HỢP VOICE TỪNG TRANG ================= -->
+    <section id="sec-flipbook" class="tab-section">
+      <div class="section-header">
+        <h2>3. Góc Sách nói &amp; Flipbook 3D</h2>
+        <p>Bấm trực tiếp vào trang sách hoặc nút điều hướng để lật trang; mỗi trang phát giọng đọc riêng biệt.</p>
+      </div>
+
+      <div class="flipbook-container">
+        <div class="fb-topbar">
+          <strong class="fb-book-title" id="bookTitleDisplay">Cuốn sách mẫu</strong>
+          <label class="auto-flip-toggle">
+            <input type="checkbox" id="autoFlipCheck" />
+            Tự lật sang trang sau khi hết voice
+          </label>
+        </div>
+
+        <div class="book-stage">
+          <div class="book-wrapper">
+            <div class="book-spine"></div>
+
+            <div class="book-base">
+              <div class="page-left" id="baseLeft" onclick="changePage(-1)" title="Bấm để lật về trang trước"></div>
+              <div class="page-right" id="baseRight" onclick="changePage(1)" title="Bấm để lật sang trang sau"></div>
+            </div>
+
+            <div class="flipping-leaf" id="flippingLeaf">
+              <div class="leaf-face leaf-front">
+                <div id="leafFrontContent" class="leaf-inner"></div>
+                <div class="leaf-shade"></div>
+              </div>
+              <div class="leaf-face leaf-back">
+                <div id="leafBackContent" class="leaf-inner"></div>
+                <div class="leaf-shade"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-control-bar">
+          <button class="btn-yellow" onclick="togglePageVoice()">
+            <span id="playIcon">▶</span>
+            <span id="playBtnText">Nghe voice trang 1</span>
+          </button>
+
+          <div class="speed-group">
+            <span class="speed-label">Tốc độ:</span>
+            <button class="speed-btn" onclick="setPlaybackRate(0.8, this)">0.8x</button>
+            <button class="speed-btn active" onclick="setPlaybackRate(1.0, this)">1x</button>
+            <button class="speed-btn" onclick="setPlaybackRate(1.25, this)">1.25x</button>
+          </div>
+        </div>
+
+        <div class="fb-nav">
+          <button class="btn-blue" id="prevBtn" onclick="changePage(-1)">← Trang trước</button>
+          <div class="dots-wrap" id="dotsContainer"></div>
+          <button class="btn-blue" id="nextBtn" onclick="changePage(1)">Trang sau →</button>
+        </div>
+      </div>
+
+      <audio id="realAudioPlayer" preload="auto"></audio>
+    </section>
+
+    <!-- ================= MỤC 4: GÓC THỰC HÀNH & ÔN TẬP ================= -->
+    <section id="sec-practice" class="tab-section">
+      <div class="section-header">
+        <h2>4. Góc Thực hành &amp; Ôn tập tại nhà</h2>
+        <p>Khu vực đặt phiếu bài tập bổ trợ và bảng kiểm tiến độ của nhóm nội dung.</p>
+      </div>
+
+      <div id="practiceDynamicArea" class="grid-2">
+        <div class="placeholder-slot">
+          <span class="placeholder-badge">Khung chờ 1</span>
+          <h4>Phiếu hoạt động &amp; Trò chơi ôn tập</h4>
+          <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team Sách tương tác.</p>
+        </div>
+        <div class="placeholder-slot">
+          <span class="placeholder-badge">Khung chờ 2</span>
+          <h4>Bảng theo dõi tiến độ (Checklist)</h4>
+          <p>Dán link nhúng Google Form vào biến <code>formChecklistEmbedUrl</code> trong file <strong>data.js</strong> để hiển thị tại đây.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MỤC 5: GÓC HỎI ĐÁP & GÓP Ý ================= -->
+    <section id="sec-qa" class="tab-section">
+      <div class="section-header">
+        <h2>5. Góc Hỏi đáp &amp; Góp ý cộng đồng</h2>
+        <p>Khu vực tiếp nhận phản hồi từ giáo viên và phụ huynh sử dụng trang web.</p>
+      </div>
+
+      <div id="qaDynamicArea">
+        <div class="placeholder-slot">
+          <span class="placeholder-badge">Vị trí nhúng Google Form / Padlet</span>
+          <h4>Khung biểu mẫu gửi câu hỏi &amp; chia sẻ kinh nghiệm</h4>
+          <p>Dán link nhúng biểu mẫu vào biến <code>formQaEmbedUrl</code> trong file <strong>data.js</strong> để hiển thị trực tiếp.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Nạp file dữ liệu trước, sau đó nạp file xử lý logic -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
