@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <!-- THANH ĐIỀU HƯỚNG: TRANG CHỦ + 3 OPTIONS -->
+  <!-- THANH ĐIỀU HƯỚNG -->
   <header class="navbar">
     <div class="nav-inner">
       <div class="brand" onclick="openTab('home')">
@@ -17,15 +17,15 @@
         <span class="brand-name" id="siteTitleDisplay">Cẩm Nang Kỹ Năng Sống</span>
       </div>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
         ☰ Danh mục
       </button>
 
       <nav class="nav-menu" id="navMenu">
-        <button class="nav-btn active" data-tab="home" onclick="openTab('home')">Trang chủ</button>
-        <button class="nav-btn" data-tab="lesson" onclick="openTab('lesson')">Giáo án và sách nói</button>
-        <button class="nav-btn" data-tab="practice" onclick="openTab('practice')">Thực hành và ôn tập</button>
-        <button class="nav-btn" data-tab="qa" onclick="openTab('qa')">Hỏi đáp &amp; Góp ý</button>
+        <button type="button" class="nav-btn active" data-tab="home" onclick="openTab('home')">Trang chủ</button>
+        <button type="button" class="nav-btn" data-tab="lesson" onclick="openTab('lesson')">Giáo án và sách nói</button>
+        <button type="button" class="nav-btn" data-tab="practice" onclick="openTab('practice')">Thực hành và ôn tập</button>
+        <button type="button" class="nav-btn" data-tab="qa" onclick="openTab('qa')">Hỏi đáp &amp; Góp ý</button>
       </nav>
     </div>
   </header>
@@ -34,7 +34,6 @@
 
     <!-- ================= TAB 1: TRANG CHỦ ================= -->
     <section id="sec-home" class="tab-section active">
-      <!-- Khối giới thiệu nhóm (thay thế banner nút sách nói cũ) -->
       <div class="team-intro-banner">
         <span class="badge-pill">Giới thiệu nhóm thực hiện</span>
         <h2 id="homeTeamTitle">Nhóm 1 – Dự án Cẩm Nang Kỹ Năng Sống (Khối 1)</h2>
@@ -43,7 +42,7 @@
         </p>
       </div>
 
-      <!-- Thanh tìm kiếm theo từ khóa: khối, tên bài, tên hoạt động -->
+      <!-- Thanh tìm kiếm theo từ khóa -->
       <div class="search-pill-box">
         <span class="search-icon">🔍</span>
         <input
@@ -52,18 +51,70 @@
           placeholder="Tìm kiếm theo từ khóa: khối, tên bài, tên hoạt động..."
           oninput="filterGrade1Lessons()"
         />
-        <button class="clear-search-btn" id="clearSearchBtn" onclick="clearKeywordSearch()" title="Xóa từ khóa">✕</button>
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" onclick="clearKeywordSearch()" title="Xóa từ khóa">✕</button>
       </div>
 
-      <!-- Khung danh sách bài học KHỐI 1 -->
+      <!-- Khung danh sách bài học KHỐI 1 + Thanh thả chọn bài -->
       <div class="grade-container">
         <div class="grade-header">
-          <span class="grade-badge">KHỐI 1</span>
-          <span class="grade-count" id="lessonCountText">4 bài học</span>
+          <div class="grade-header-left">
+            <span class="grade-badge">KHỐI 1</span>
+            <span class="grade-count" id="lessonCountText">4 bài học</span>
+          </div>
+
+          <select id="homeLessonDropdown" class="lesson-dropdown" onchange="handleHomeDropdownSelect(this.value)" aria-label="Chọn nhanh bài học Khối 1">
+            <option value="">-- Chọn nhanh bài học --</option>
+            <option value="0">Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải</option>
+            <option value="1">Bài 2: Định hướng vị trí đồ dùng trên bàn học</option>
+            <option value="2">Bài 3: Lắng nghe âm thanh &amp; An toàn khi ở nhà</option>
+            <option value="3">Bài 4: Sử dụng gậy dò đường và di chuyển trong nhà</option>
+          </select>
         </div>
 
         <div class="lesson-row-list" id="grade1LessonList">
-          <!-- Render tự động từ data.js -->
+          <div class="lesson-row-card" onclick="openLessonDetail(0, true)">
+            <div class="lesson-row-left">
+              <span class="lesson-num-circle">1</span>
+              <div class="lesson-row-info">
+                <h3>Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải</h3>
+                <span>Hoạt động: Gấp áo thun, sờ nhãn mác cổ áo, trò chơi chiếc túi bí mật</span>
+              </div>
+            </div>
+            <button type="button" class="lesson-arrow-btn" onclick="event.stopPropagation(); openLessonDetail(0, true)">→</button>
+          </div>
+
+          <div class="lesson-row-card" onclick="openLessonDetail(1, true)">
+            <div class="lesson-row-left">
+              <span class="lesson-num-circle">2</span>
+              <div class="lesson-row-info">
+                <h3>Bài 2: Định hướng vị trí đồ dùng trên bàn học</h3>
+                <span>Hoạt động: Sắp xếp góc học tập, nhận biết bút qua dây chun, trò chơi 60 giây</span>
+              </div>
+            </div>
+            <button type="button" class="lesson-arrow-btn" onclick="event.stopPropagation(); openLessonDetail(1, true)">→</button>
+          </div>
+
+          <div class="lesson-row-card" onclick="openLessonDetail(2, true)">
+            <div class="lesson-row-left">
+              <span class="lesson-num-circle">3</span>
+              <div class="lesson-row-info">
+                <h3>Bài 3: Lắng nghe âm thanh &amp; An toàn khi ở nhà</h3>
+                <span>Hoạt động: Phân biệt âm thanh cảnh báo, gõ cửa, gọi điện thoại cầu cứu</span>
+              </div>
+            </div>
+            <button type="button" class="lesson-arrow-btn" onclick="event.stopPropagation(); openLessonDetail(2, true)">→</button>
+          </div>
+
+          <div class="lesson-row-card" onclick="openLessonDetail(3, true)">
+            <div class="lesson-row-left">
+              <span class="lesson-num-circle">4</span>
+              <div class="lesson-row-info">
+                <h3>Bài 4: Sử dụng gậy dò đường và di chuyển trong nhà</h3>
+                <span>Hoạt động: Tư thế cầm gậy chuẩn, quét gậy theo nhịp bước, nhận biết vật cản</span>
+              </div>
+            </div>
+            <button type="button" class="lesson-arrow-btn" onclick="event.stopPropagation(); openLessonDetail(3, true)">→</button>
+          </div>
         </div>
       </div>
     </section>
@@ -71,32 +122,49 @@
     <!-- ================= TAB 2: GIÁO ÁN VÀ SÁCH NÓI ================= -->
     <section id="sec-lesson" class="tab-section">
       <div class="lesson-workspace-top">
-        <button class="btn-outline" onclick="openTab('home')">← Quay lại Trang chủ</button>
+        <button type="button" class="btn-outline" onclick="openTab('home')">← Quay lại Trang chủ</button>
         <div class="quick-jump-group">
-          <button class="btn-yellow" onclick="scrollToBlock('flipbookBlock')">📖 Chuyển tới Sách nói</button>
-          <button class="btn-blue" onclick="goToLessonPractice()">✍️ Sang Thực hành &amp; Ôn tập →</button>
+          <button type="button" class="btn-yellow" onclick="scrollToBlock('flipbookBlock')">📖 Chuyển tới Sách nói</button>
+          <button type="button" class="btn-blue" onclick="goToLessonPractice()">✍️ Sang Thực hành &amp; Ôn tập →</button>
         </div>
       </div>
 
       <div class="lesson-split-layout">
-        <!-- Cột trái: Danh sách chọn nhanh các bài Khối 1 -->
+        <!-- Cột trái: Hiển thị sẵn 4 bài của Khối 1 để click chuyển nhanh -->
         <aside class="lesson-sidebar">
           <div class="sidebar-title">KHỐI 1 • Danh sách bài</div>
-          <div id="sidebarLessonList" class="sidebar-list"></div>
+          <div id="sidebarLessonList" class="sidebar-list">
+            <button type="button" class="sidebar-item active" onclick="openLessonDetail(0, false)">
+              <span class="sidebar-num">1</span>
+              <span class="sidebar-text">Bài 1: Tự gấp quần áo</span>
+            </button>
+            <button type="button" class="sidebar-item" onclick="openLessonDetail(1, false)">
+              <span class="sidebar-num">2</span>
+              <span class="sidebar-text">Bài 2: Định hướng bàn học</span>
+            </button>
+            <button type="button" class="sidebar-item" onclick="openLessonDetail(2, false)">
+              <span class="sidebar-num">3</span>
+              <span class="sidebar-text">Bài 3: An toàn khi ở nhà</span>
+            </button>
+            <button type="button" class="sidebar-item" onclick="openLessonDetail(3, false)">
+              <span class="sidebar-num">4</span>
+              <span class="sidebar-text">Bài 4: Dùng gậy dò đường</span>
+            </button>
+          </div>
         </aside>
 
         <!-- Cột phải: Flipbook (Sách nói) ở trên + Lý thuyết ở dưới -->
         <div class="lesson-main-column">
           <div class="current-lesson-banner">
             <span class="badge-pill" id="currentLessonTag">Khối 1 • Bài 1</span>
-            <h2 id="currentLessonHeading">Tên bài học</h2>
-            <p id="currentLessonActivityTag" class="activity-sub">Hoạt động: ...</p>
+            <h2 id="currentLessonHeading">Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải</h2>
+            <p id="currentLessonActivityTag" class="activity-sub">Hoạt động: Gấp áo thun, sờ nhãn mác cổ áo, trò chơi chiếc túi bí mật</p>
           </div>
 
           <!-- PHẦN TRÊN: FLIPBOOK (SÁCH NÓI 3D) -->
           <div class="flipbook-container" id="flipbookBlock">
             <div class="fb-topbar">
-              <strong class="fb-book-title" id="bookTitleDisplay">Sách nói tương tác</strong>
+              <strong class="fb-book-title" id="bookTitleDisplay">Sách nói: Bài 1 (4 trang)</strong>
               <label class="auto-flip-toggle">
                 <input type="checkbox" id="autoFlipCheck" />
                 Tự lật sang trang sau khi hết voice
@@ -126,23 +194,23 @@
             </div>
 
             <div class="voice-control-bar">
-              <button class="btn-yellow" onclick="togglePageVoice()">
+              <button type="button" class="btn-yellow" onclick="togglePageVoice()">
                 <span id="playIcon">▶</span>
                 <span id="playBtnText">Nghe voice trang 1</span>
               </button>
 
               <div class="speed-group">
                 <span class="speed-label">Tốc độ:</span>
-                <button class="speed-btn" onclick="setPlaybackRate(0.8, this)">0.8x</button>
-                <button class="speed-btn active" onclick="setPlaybackRate(1.0, this)">1x</button>
-                <button class="speed-btn" onclick="setPlaybackRate(1.25, this)">1.25x</button>
+                <button type="button" class="speed-btn" onclick="setPlaybackRate(0.8, this)">0.8x</button>
+                <button type="button" class="speed-btn active" onclick="setPlaybackRate(1.0, this)">1x</button>
+                <button type="button" class="speed-btn" onclick="setPlaybackRate(1.25, this)">1.25x</button>
               </div>
             </div>
 
             <div class="fb-nav">
-              <button class="btn-blue" id="prevBtn" onclick="changePage(-1)">← Trang trước</button>
+              <button type="button" class="btn-blue" id="prevBtn" onclick="changePage(-1)">← Trang trước</button>
               <div class="dots-wrap" id="dotsContainer"></div>
-              <button class="btn-blue" id="nextBtn" onclick="changePage(1)">Trang sau →</button>
+              <button type="button" class="btn-blue" id="nextBtn" onclick="changePage(1)">Trang sau →</button>
             </div>
           </div>
 
@@ -156,14 +224,11 @@
               <div id="theoryDriveBtnArea"></div>
             </div>
 
-            <div id="theoryContentArea" class="theory-body">
-              <!-- Render tự động từ data.js -->
-            </div>
+            <div id="theoryContentArea" class="theory-body"></div>
 
-            <!-- Nút điều hướng ở cuối phần lý thuyết -->
             <div class="theory-bottom-actions">
-              <button class="btn-yellow" onclick="scrollToBlock('flipbookBlock')">↑ Quay lên Sách nói (Flipbook)</button>
-              <button class="btn-blue" onclick="goToLessonPractice()">Chuyển sang Thực hành &amp; Ôn tập →</button>
+              <button type="button" class="btn-yellow" onclick="scrollToBlock('flipbookBlock')">↑ Quay lên Sách nói (Flipbook)</button>
+              <button type="button" class="btn-blue" onclick="goToLessonPractice()">Chuyển sang Thực hành &amp; Ôn tập →</button>
             </div>
           </div>
         </div>
@@ -177,27 +242,32 @@
       <div class="practice-topbar">
         <div>
           <h2 class="section-heading">Thực hành và ôn tập</h2>
-          <p class="section-sub">Chọn bài học thuộc Khối 1 để xem hoạt động luyện tập và đánh dấu mức độ hoàn thành của trẻ.</p>
+          <p class="section-sub">Chọn bài học thuộc Khối 1 ở thanh thả bên phải để xem hoạt động luyện tập và tích chọn bảng kiểm.</p>
         </div>
-        <button class="btn-outline" onclick="openTab('lesson')">← Quay lại Giáo án &amp; Sách nói</button>
+        <button type="button" class="btn-outline" onclick="openTab('lesson')">← Quay lại Giáo án &amp; Sách nói</button>
       </div>
 
       <div class="grade-container">
         <div class="grade-header">
-          <span class="grade-badge">KHỐI 1</span>
-          <select id="practiceLessonSelect" class="lesson-dropdown" onchange="selectLessonForPractice(this.value)">
-            <!-- Render tự động từ data.js -->
+          <div class="grade-header-left">
+            <span class="grade-badge">KHỐI 1</span>
+            <span class="grade-count">Chọn bài thực hành:</span>
+          </div>
+
+          <select id="practiceLessonSelect" class="lesson-dropdown" onchange="selectLessonForPractice(this.value)" aria-label="Chọn bài thực hành Khối 1">
+            <option value="0">Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải</option>
+            <option value="1">Bài 2: Định hướng vị trí đồ dùng trên bàn học</option>
+            <option value="2">Bài 3: Lắng nghe âm thanh &amp; An toàn khi ở nhà</option>
+            <option value="3">Bài 4: Sử dụng gậy dò đường và di chuyển trong nhà</option>
           </select>
         </div>
 
-        <!-- Khung hoạt động ôn tập của bài -->
         <div id="practiceActivityBox" class="practice-activity-box"></div>
 
-        <!-- Bảng kiểm (Checklist) có ô tích chọn giống phác thảo -->
         <div class="checklist-wrapper">
           <div class="checklist-top">
             <strong>Bảng kiểm thực hành của trẻ</strong>
-            <span class="checklist-progress" id="checklistProgressBadge">Đã hoàn thành: 0/0</span>
+            <span class="checklist-progress" id="checklistProgressBadge">Đã hoàn thành: 0/3</span>
           </div>
           <div id="practiceChecklistRows" class="checklist-rows"></div>
         </div>
@@ -224,7 +294,7 @@
 
   </main>
 
-  <!-- KHỐI GIỚI THIỆU THÔNG TIN NHÓM Ở CUỐI TRANG -->
+  <!-- KHỐI THÔNG TIN NHÓM CUỐI TRANG -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-team-name" id="footerTeamName">Nhóm 1 – Cẩm Nang Kỹ Năng Sống</div>
