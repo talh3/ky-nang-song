@@ -1,37 +1,35 @@
+let currentLessonIdx = 0;
 let currentPage = 0;
 let isPlaying = false;
 let isFlipping = false;
 let currentRate = 1.0;
 let synthTimer = null;
 
+let checklistDoneMap = JSON.parse(localStorage.getItem("kns_grade1_checks") || "{}");
+
 const audioEl = document.getElementById("realAudioPlayer");
 const leafEl = document.getElementById("flippingLeaf");
 
-function applySiteConfig() {
+// ================= KHỞI TẠO THÔNG TIN NHÓM & NHÚNG FORM =================
+function initSiteInfo() {
   if (SITE_CONFIG.siteTitle) {
     document.getElementById("siteTitleDisplay").textContent = SITE_CONFIG.siteTitle;
   }
-  if (SITE_CONFIG.bookTitle) {
-    document.getElementById("bookTitleDisplay").textContent = SITE_CONFIG.bookTitle;
-  }
 
-  if (SITE_CONFIG.driveLessonsEmbedUrl) {
-    document.getElementById("lessonsDynamicArea").innerHTML = `
-      <div class="embed-frame-box">
-        <iframe src="${SITE_CONFIG.driveLessonsEmbedUrl}" width="100%" height="520" frameborder="0"></iframe>
-      </div>
-    `;
-  }
+  const membersJoined = SITE_CONFIG.teamMembers.join(", ");
+  document.getElementById("homeTeamTitle").textContent = SITE_CONFIG.teamName;
+  document.getElementById("homeTeamMembersText").textContent =
+    `Nhóm 1 có ${SITE_CONFIG.teamMembers.length} thành viên: ${membersJoined}.`;
 
-  if (SITE_CONFIG.formChecklistEmbedUrl) {
-    document.getElementById("practiceDynamicArea").innerHTML = `
-      <div class="placeholder-slot">
-        <span class="placeholder-badge">Khung chờ 1</span>
-        <h4>Phiếu hoạt động &amp; Trò chơi ôn tập</h4>
-        <p>Nơi gắn các gợi ý đóng vai, câu hỏi gợi mở và bài tập thực hành từ giáo án của team nội dung.</p>
-      </div>
+  // Footer cuối trang
+  document.getElementById("footerTeamName").textContent = SITE_CONFIG.teamName;
+  document.getElementById("footerMembersList").textContent =
+    `Thành viên: ${SITE_CONFIG.teamMembers.join(" • ")}`;
+
+  if (SITE_CONFIG.formPracticeEmbedUrl) {
+    document.getElementById("practiceExtraFormArea").innerHTML = `
       <div class="embed-frame-box">
-        <iframe src="${SITE_CONFIG.formChecklistEmbedUrl}" width="100%" height="520" frameborder="0"></iframe>
+        <iframe src="${SITE_CONFIG.formPracticeEmbedUrl}" width="100%" height="520" frameborder="0"></iframe>
       </div>
     `;
   }
@@ -45,31 +43,149 @@ function applySiteConfig() {
   }
 }
 
+// ================= ĐIỀU HƯỚNG TAB =================
 function toggleMobileMenu() {
   document.getElementById("navMenu").classList.toggle("open");
 }
 
 function openTab(tabName) {
   stopVoice();
-  document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+  document.querySelectorAll(".tab-section").forEach(sec => sec.classList.remove("active"));
   document.getElementById("sec-" + tabName).classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b => {
-    b.classList.toggle("active", b.dataset.tab === tabName);
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
+
   document.getElementById("navMenu").classList.remove("open");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function scrollToBlock(elementId) {
+  const el = document.getElementById(elementId);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function goToLessonPractice() {
+  document.getElementById("practiceLessonSelect").value = currentLessonIdx;
+  renderPracticeTab(currentLessonIdx);
+  openTab("practice");
+}
+
+// ================= TAB 1: TRANG CHỦ (DANH SÁCH KHỐI 1 & TÌM KIẾM) =================
+function renderGrade1List(lessonsArray) {
+  const listEl = document.getElementById("grade1LessonList");
+  const countEl = document.getElementById("lessonCountText");
+
+  countEl.textContent = `${lessonsArray.length} bài học`;
+
+  if (lessonsArray.length === 0) {
+    listEl.innerHTML = `
+      <div class="placeholder-slot" style="margin-top:0;">
+        <h4>Không tìm thấy bài học phù hợp</h4>
+        <p>Bạn thử nhập từ khóa khác như "Khối 1", "Bài 1", "gấp áo" hoặc bấm nút ✕ để xem toàn bộ danh sách.</p>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = lessonsArray.map(lesson => `
+    <div class="lesson-row-card" onclick="openLessonDetail(${lesson.id})">
+      <div class="lesson-row-left">
+        <span class="lesson-num-circle">${lesson.number}</span>
+        <div class="lesson-row-info">
+          <h3>${lesson.title}</h3>
+          <span>Hoạt động: ${lesson.activities}</span>
+        </div>
+      </div>
+      <button class="lesson-arrow-btn" aria-label="Mở bài học">→</button>
+    </div>
+  `).join("");
+}
+
+function filterGrade1Lessons() {
+  const inputEl = document.getElementById("keywordSearchInput");
+  const clearBtn = document.getElementById("clearSearchBtn");
+  const kw = inputEl.value.trim().toLowerCase();
+
+  clearBtn.classList.toggle("visible", kw.length > 0);
+
+  if (!kw) {
+    renderGrade1List(GRADE1_LESSONS);
+    return;
+  }
+
+  const matched = GRADE1_LESSONS.filter(item =>
+    item.grade.toLowerCase().includes(kw) ||
+    item.title.toLowerCase().includes(kw) ||
+    item.activities.toLowerCase().includes(kw) ||
+    `bài ${item.number}`.includes(kw)
+  );
+
+  renderGrade1List(matched);
+}
+
+function clearKeywordSearch() {
+  document.getElementById("keywordSearchInput").value = "";
+  document.getElementById("clearSearchBtn").classList.remove("visible");
+  renderGrade1List(GRADE1_LESSONS);
+}
+
+// ================= TAB 2: GIÁO ÁN VÀ SÁCH NÓI =================
+function openLessonDetail(lessonId) {
+  stopVoice();
+  currentLessonIdx = parseInt(lessonId, 10);
+  currentPage = 0;
+
+  const lesson = GRADE1_LESSONS[currentLessonIdx];
+
+  // Cập nhật sidebar bên trái
+  document.getElementById("sidebarLessonList").innerHTML = GRADE1_LESSONS.map(item => `
+    <button class="sidebar-item ${item.id === currentLessonIdx ? 'active' : ''}" onclick="openLessonDetail(${item.id})">
+      <span class="sidebar-num">${item.number}</span>
+      <span>Bài ${item.number}</span>
+    </button>
+  `).join("");
+
+  // Tiêu đề bài hiện tại
+  document.getElementById("currentLessonTag").textContent = `${lesson.grade} • Bài ${lesson.number}`;
+  document.getElementById("currentLessonHeading").textContent = lesson.title;
+  document.getElementById("currentLessonActivityTag").textContent = `Hoạt động: ${lesson.activities}`;
+  document.getElementById("bookTitleDisplay").textContent = `Sách nói: ${lesson.title} (${lesson.pages.length} trang)`;
+
+  // Render Flipbook ở trên
+  renderStaticPages(0);
+
+  // Render Lý thuyết ở dưới
+  const driveBtnArea = document.getElementById("theoryDriveBtnArea");
+  driveBtnArea.innerHTML = lesson.drivePdfUrl
+    ? `<a href="${lesson.drivePdfUrl}" target="_blank" class="btn-outline">📥 Tải giáo án PDF</a>`
+    : `<span class="badge-pill" style="margin-bottom:0;">Khung giáo án lý thuyết</span>`;
+
+  document.getElementById("theoryContentArea").innerHTML = lesson.theory.map(sec => `
+    <div class="theory-block-card">
+      <h4>${sec.heading}</h4>
+      <p>${sec.content}</p>
+    </div>
+  `).join("");
+
+  openTab("lesson");
 }
 
 function buildLeftPageHTML(pageIdx) {
-  const total = FLIPBOOK_PAGES.length;
-  const p = FLIPBOOK_PAGES[pageIdx];
+  const pages = GRADE1_LESSONS[currentLessonIdx].pages;
+  const total = pages.length;
+  const p = pages[pageIdx];
 
   const visualContent = p.imageUrl
     ? `<img src="${p.imageUrl}" alt="${p.leftTitle}" class="media-real-img" />
        <strong style="font-size:13px; color:var(--primary-dark); text-align:center;">${p.leftTitle}</strong>`
     : `<div class="media-placeholder">
-         <div style="font-size:40px; margin-bottom:6px;">${p.icon}</div>
+         <div style="font-size:38px; margin-bottom:6px;">${p.icon}</div>
          <strong style="font-size:13px; color:var(--primary-dark);">${p.leftTitle}</strong>
-         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Chèn hình hoặc hướng dẫn tay tại đây</span>
+         <span style="font-size:11.5px; color:var(--text-sub); margin-top:4px;">Khung hình minh họa / gợi ý xúc giác</span>
        </div>`;
 
   return `
@@ -84,12 +200,14 @@ function buildLeftPageHTML(pageIdx) {
 }
 
 function buildRightPageHTML(pageIdx) {
-  const total = FLIPBOOK_PAGES.length;
-  const p = FLIPBOOK_PAGES[pageIdx];
+  const pages = GRADE1_LESSONS[currentLessonIdx].pages;
+  const total = pages.length;
+  const p = pages[pageIdx];
+
   return `
     <div class="page-right">
       <div>
-        <h3 style="font-size:16px; color:var(--primary-dark);">${p.rightTitle}</h3>
+        <h3 style="font-size:15.5px; color:var(--primary-dark);">${p.rightTitle}</h3>
         <div class="script-box">${p.script}</div>
       </div>
       <div style="display:flex; justify-content:flex-end; align-items:center;">
@@ -102,7 +220,9 @@ function buildRightPageHTML(pageIdx) {
 }
 
 function renderStaticPages(pageIdx) {
-  const total = FLIPBOOK_PAGES.length;
+  const pages = GRADE1_LESSONS[currentLessonIdx].pages;
+  const total = pages.length;
+
   document.getElementById("baseLeft").innerHTML = buildLeftPageHTML(pageIdx);
   document.getElementById("baseRight").innerHTML = buildRightPageHTML(pageIdx);
 
@@ -111,7 +231,7 @@ function renderStaticPages(pageIdx) {
 
   const dotsWrap = document.getElementById("dotsContainer");
   dotsWrap.innerHTML = "";
-  FLIPBOOK_PAGES.forEach((_, idx) => {
+  pages.forEach((_, idx) => {
     const d = document.createElement("button");
     d.className = "dot" + (idx === pageIdx ? " active" : "");
     d.onclick = () => goToPage(idx);
@@ -122,8 +242,9 @@ function renderStaticPages(pageIdx) {
 }
 
 function changePage(delta) {
+  const pages = GRADE1_LESSONS[currentLessonIdx].pages;
   const target = currentPage + delta;
-  if (target >= 0 && target < FLIPBOOK_PAGES.length) {
+  if (target >= 0 && target < pages.length) {
     goToPage(target);
   }
 }
@@ -205,8 +326,9 @@ function stopVoice() {
 function onVoiceComplete() {
   isPlaying = false;
   updatePlayButton();
+  const pages = GRADE1_LESSONS[currentLessonIdx].pages;
   const autoFlip = document.getElementById("autoFlipCheck").checked;
-  if (autoFlip && currentPage < FLIPBOOK_PAGES.length - 1) {
+  if (autoFlip && currentPage < pages.length - 1) {
     setTimeout(() => goToPage(currentPage + 1, true), 400);
   }
 }
@@ -244,7 +366,7 @@ function playBuiltInTestAudio(notes) {
 }
 
 function playPageVoice() {
-  const page = FLIPBOOK_PAGES[currentPage];
+  const page = GRADE1_LESSONS[currentLessonIdx].pages[currentPage];
   const fileUrl = page.audioUrl ? page.audioUrl.trim() : "";
   isPlaying = true;
   updatePlayButton();
@@ -253,7 +375,6 @@ function playPageVoice() {
     audioEl.src = fileUrl;
     audioEl.playbackRate = currentRate;
     audioEl.onended = onVoiceComplete;
-    // Nếu file trong thư mục audio/ chưa tồn tại, tự động phát âm thanh test thay thế
     audioEl.onerror = () => playBuiltInTestAudio(page.testNotes);
     audioEl.play().catch(() => playBuiltInTestAudio(page.testNotes));
     return;
@@ -277,11 +398,63 @@ function setPlaybackRate(rate, btn) {
   }
 }
 
+// ================= TAB 3: THỰC HÀNH VÀ ÔN TẬP =================
+function initPracticeSelect() {
+  const selectEl = document.getElementById("practiceLessonSelect");
+  selectEl.innerHTML = GRADE1_LESSONS.map(l =>
+    `<option value="${l.id}">${l.title}</option>`
+  ).join("");
+}
+
+function selectLessonForPractice(lessonId) {
+  currentLessonIdx = parseInt(lessonId, 10);
+  renderPracticeTab(currentLessonIdx);
+}
+
+function renderPracticeTab(lessonId) {
+  const lesson = GRADE1_LESSONS[lessonId];
+
+  document.getElementById("practiceActivityBox").innerHTML = `
+    <h4>Hoạt động thực hành &amp; ôn tập (${lesson.title})</h4>
+    <p>${lesson.practiceActivity}</p>
+  `;
+
+  const rowsContainer = document.getElementById("practiceChecklistRows");
+  let checkedCount = 0;
+
+  rowsContainer.innerHTML = lesson.checklist.map((itemText, idx) => {
+    const key = `g1_b${lesson.id}_s${idx}`;
+    const isChecked = !!checklistDoneMap[key];
+    if (isChecked) checkedCount++;
+
+    return `
+      <div class="check-row-item ${isChecked ? 'checked' : ''}" onclick="togglePracticeCheck('${key}', ${lesson.id})">
+        <span class="check-square">${isChecked ? '✓' : ''}</span>
+        <span class="check-row-text">${itemText}</span>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("checklistProgressBadge").textContent =
+    `Đã hoàn thành: ${checkedCount}/${lesson.checklist.length}`;
+}
+
+function togglePracticeCheck(key, lessonId) {
+  checklistDoneMap[key] = !checklistDoneMap[key];
+  localStorage.setItem("kns_grade1_checks", JSON.stringify(checklistDoneMap));
+  renderPracticeTab(lessonId);
+}
+
 document.addEventListener("keydown", (e) => {
-  if (!document.getElementById("sec-flipbook").classList.contains("active")) return;
+  if (!document.getElementById("sec-lesson").classList.contains("active")) return;
   if (e.key === "ArrowRight") changePage(1);
   if (e.key === "ArrowLeft") changePage(-1);
 });
 
-applySiteConfig();
-renderStaticPages(0);
+// ================= KHỞI CHẠY BAN ĐẦU =================
+initSiteInfo();
+renderGrade1List(GRADE1_LESSONS);
+initPracticeSelect();
+renderPracticeTab(0);
+openLessonDetail(0);
+openTab("home");
