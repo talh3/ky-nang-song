@@ -10,11 +10,76 @@ let checklistDoneMap = JSON.parse(localStorage.getItem("kns_grade1_checks") || "
 const audioEl = document.getElementById("realAudioPlayer");
 const leafEl = document.getElementById("flippingLeaf");
 
+// Dữ liệu dự phòng mặc định nếu data.js chưa tải kịp
+const FALLBACK_LESSONS = [
+  {
+    id: 0,
+    grade: "Khối 1",
+    number: 1,
+    shortTitle: "Bài 1: Tự gấp quần áo",
+    title: "Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải",
+    activities: "Gấp áo thun, sờ nhãn mác cổ áo, trò chơi chiếc túi bí mật",
+    drivePdfUrl: "",
+    pages: [
+      { icon: "👕", imageUrl: "", leftTitle: "[Khung minh họa Bài 1 - Trang 1]", rightTitle: "Trang 1: Làm quen với chiếc áo", script: "[Khung lời thoại Trang 1]", audioUrl: "audio/trang1.mp3", testNotes: [523.25, 659.25, 783.99] },
+      { icon: "🏷️", imageUrl: "", leftTitle: "[Khung minh họa Bài 1 - Trang 2]", rightTitle: "Trang 2: Tìm nhãn mác sau cổ áo", script: "[Khung lời thoại Trang 2]", audioUrl: "audio/trang2.mp3", testNotes: [587.33, 739.99, 880.00] }
+    ],
+    theory: [{ heading: "1. Nội dung giáo án Bài 1", content: "[Khung chờ nội dung từ team giáo án]" }],
+    practiceActivity: "[Khung chờ hoạt động ôn tập Bài 1]",
+    checklist: ["Tự sờ tìm được nhãn mác sau cổ áo", "Phân biệt được mặt trái và mặt phải của áo", "Gấp gọn được chiếc áo vuông vắn"]
+  },
+  {
+    id: 1,
+    grade: "Khối 1",
+    number: 2,
+    shortTitle: "Bài 2: Định hướng bàn học",
+    title: "Bài 2: Định hướng vị trí đồ dùng trên bàn học",
+    activities: "Sắp xếp góc học tập, nhận biết bút qua dây chun, trò chơi 60 giây",
+    drivePdfUrl: "",
+    pages: [
+      { icon: "📚", imageUrl: "", leftTitle: "[Khung minh họa Bài 2 - Trang 1]", rightTitle: "Trang 1: Bản đồ góc học tập", script: "[Khung lời thoại Bài 2 - Trang 1]", audioUrl: "audio/bai2-trang1.mp3", testNotes: [523.25, 659.25, 783.99] }
+    ],
+    theory: [{ heading: "1. Nội dung giáo án Bài 2", content: "[Khung chờ nội dung từ team giáo án]" }],
+    practiceActivity: "[Khung chờ hoạt động ôn tập Bài 2]",
+    checklist: ["Xác định đúng vị trí sách và hộp bút", "Phân biệt được các loại bút qua dây chun", "Tự cất đồ dùng về đúng chỗ"]
+  },
+  {
+    id: 2,
+    grade: "Khối 1",
+    number: 3,
+    shortTitle: "Bài 3: An toàn khi ở nhà",
+    title: "Bài 3: Lắng nghe âm thanh & An toàn khi ở nhà",
+    activities: "Phân biệt âm thanh cảnh báo, gõ cửa, gọi điện thoại cầu cứu",
+    drivePdfUrl: "",
+    pages: [
+      { icon: "👂", imageUrl: "", leftTitle: "[Khung minh họa Bài 3 - Trang 1]", rightTitle: "Trang 1: Đôi tai tinh tường", script: "[Khung lời thoại Bài 3 - Trang 1]", audioUrl: "audio/bai3-trang1.mp3", testNotes: [659.25, 783.99, 987.77] }
+    ],
+    theory: [{ heading: "1. Nội dung giáo án Bài 3", content: "[Khung chờ nội dung từ team giáo án]" }],
+    practiceActivity: "[Khung chờ hoạt động ôn tập Bài 3]",
+    checklist: ["Nhận biết được âm thanh cảnh báo nguy hiểm", "Hỏi rõ người bên ngoài khi có tiếng gõ cửa", "Nhớ vị trí phím gọi nhanh cho ba mẹ"]
+  },
+  {
+    id: 3,
+    grade: "Khối 1",
+    number: 4,
+    shortTitle: "Bài 4: Dùng gậy dò đường",
+    title: "Bài 4: Sử dụng gậy dò đường và di chuyển trong nhà",
+    activities: "Tư thế cầm gậy chuẩn, quét gậy theo nhịp bước, nhận biết vật cản",
+    drivePdfUrl: "",
+    pages: [
+      { icon: "🦯", imageUrl: "", leftTitle: "[Khung minh họa Bài 4 - Trang 1]", rightTitle: "Trang 1: Làm quen với cây gậy", script: "[Khung lời thoại Bài 4 - Trang 1]", audioUrl: "audio/bai4-trang1.mp3", testNotes: [523.25, 659.25, 783.99] }
+    ],
+    theory: [{ heading: "1. Nội dung giáo án Bài 4", content: "[Khung chờ nội dung từ team giáo án]" }],
+    practiceActivity: "[Khung chờ hoạt động ôn tập Bài 4]",
+    checklist: ["Cầm đúng tư thế ngón trỏ duỗi dọc thân gậy", "Quét gậy nhịp nhàng theo bước chân", "Dừng lại kịp thời khi gặp vật cản"]
+  }
+];
+
 function getLessonsData() {
   if (typeof GRADE1_LESSONS !== "undefined" && Array.isArray(GRADE1_LESSONS) && GRADE1_LESSONS.length > 0) {
     return GRADE1_LESSONS;
   }
-  return [];
+  return FALLBACK_LESSONS;
 }
 
 // ================= KHỞI TẠO THÔNG TIN NHÓM & NHÚNG FORM =================
@@ -51,7 +116,7 @@ function initSiteInfo() {
   }
 }
 
-// ================= ĐIỀU HƯỚNG TAB & CUỘN TỚI KHỐI =================
+// ================= ĐIỀU HƯỚNG TAB & TỰ ĐỘNG CUỘN TỚI KHỐI =================
 function toggleMobileMenu() {
   document.getElementById("navMenu").classList.toggle("open");
 }
@@ -78,7 +143,6 @@ function scrollToBlock(elementId) {
   const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
   window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 
-  // Tạo viền sáng vàng nhẹ 0.9s để người dùng thấy rõ vừa chuyển tới khối này
   el.style.transition = "box-shadow 0.3s ease";
   el.style.boxShadow = "0 0 0 4px #FDE047";
   setTimeout(() => {
@@ -95,7 +159,32 @@ function goToLessonPractice() {
   openTab("practice");
 }
 
-// ================= TAB 1: TRANG CHỦ (DANH SÁCH BÀI 1 -> 4 & TÌM KIẾM) =================
+// ================= TAB 1: TRANG CHỦ (THANH THẢ + DANH SÁCH 4 BÀI) =================
+function populateDropdowns() {
+  const lessons = getLessonsData();
+
+  const homeDropdown = document.getElementById("homeLessonDropdown");
+  if (homeDropdown) {
+    homeDropdown.innerHTML =
+      `<option value="">-- Chọn nhanh bài học --</option>` +
+      lessons.map(l => `<option value="${l.id}">${l.title}</option>`).join("");
+  }
+
+  const practiceSelect = document.getElementById("practiceLessonSelect");
+  if (practiceSelect) {
+    practiceSelect.innerHTML = lessons.map(l =>
+      `<option value="${l.id}">${l.title}</option>`
+    ).join("");
+  }
+}
+
+function handleHomeDropdownSelect(val) {
+  if (val === "") return;
+  const lessonId = parseInt(val, 10);
+  document.getElementById("homeLessonDropdown").value = "";
+  openLessonDetail(lessonId, true);
+}
+
 function renderGrade1List(lessonsArray) {
   const listEl = document.getElementById("grade1LessonList");
   const countEl = document.getElementById("lessonCountText");
@@ -164,12 +253,13 @@ function openLessonDetail(lessonId, focusFlipbook = false) {
   currentLessonIdx = parseInt(lessonId, 10) || 0;
   currentPage = 0;
 
-  const lesson = lessons[currentLessonIdx];
+  const lesson = lessons[currentLessonIdx] || lessons[0];
 
+  // Cập nhật danh sách 4 bài ở cột bên trái
   document.getElementById("sidebarLessonList").innerHTML = lessons.map(item => `
     <button type="button" class="sidebar-item ${item.id === currentLessonIdx ? 'active' : ''}" onclick="openLessonDetail(${item.id}, true)">
       <span class="sidebar-num">${item.number}</span>
-      <span>Bài ${item.number}</span>
+      <span class="sidebar-text">${item.shortTitle || ('Bài ' + item.number)}</span>
     </button>
   `).join("");
 
@@ -425,14 +515,6 @@ function setPlaybackRate(rate, btn) {
 }
 
 // ================= TAB 3: THỰC HÀNH VÀ ÔN TẬP =================
-function initPracticeSelect() {
-  const lessons = getLessonsData();
-  const selectEl = document.getElementById("practiceLessonSelect");
-  selectEl.innerHTML = lessons.map(l =>
-    `<option value="${l.id}">${l.title}</option>`
-  ).join("");
-}
-
 function selectLessonForPractice(lessonId) {
   currentLessonIdx = parseInt(lessonId, 10) || 0;
   renderPracticeTab(currentLessonIdx);
@@ -483,8 +565,8 @@ document.addEventListener("keydown", (e) => {
 
 // ================= KHỞI CHẠY BAN ĐẦU =================
 initSiteInfo();
+populateDropdowns();
 renderGrade1List(getLessonsData());
-initPracticeSelect();
 renderPracticeTab(0);
 openLessonDetail(0, false);
 openTab("home");
