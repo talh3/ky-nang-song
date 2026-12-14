@@ -6,11 +6,11 @@ const SITE_CONFIG = {
   siteTitle: "Cẩm Nang Kỹ Năng Sống",
   teamName: "Nhóm 1 – Cẩm Nang Kỹ Năng Sống",
   teamMembers: [
-    "Thành viên 1",
-    "Thành viên 2",
-    "Thành viên 3",
-    "Thành viên 4",
-    "Thành viên 5"
+    "Thành viên 1: Tăng Ngọc Thủy Tiên (Nhóm trưởng)",
+    "Thành viên 2: Nguyễn Ngọc Tâm Anh",
+    "Thành viên 3: Trần Bảo Duy",
+    "Thành viên 4: Nguyễn Đặng Kim Ngân",
+    "Thành viên 5: Nguyễn Kim Hùng"
   ],
 
   // Dán link nhúng Google Form / Padlet nếu có (để trống nếu chưa dùng)
