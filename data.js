@@ -9,7 +9,7 @@ const SITE_CONFIG = {
     "Tăng Ngọc Thủy Tiên (Nhóm trưởng)",
     "Nguyễn Ngọc Tâm Anh",
     "Trần Bảo Duy",
-    "Nguyễn Kim Hùng",
+    "Nguyễn Võ Kim Hùng",
     "Nguyễn Đặng Kim Ngân"
   ],
 
