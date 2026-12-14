@@ -10,7 +10,6 @@ let checklistDoneMap = JSON.parse(localStorage.getItem("kns_grade1_checks") || "
 const audioEl = document.getElementById("realAudioPlayer");
 const leafEl = document.getElementById("flippingLeaf");
 
-// Dữ liệu dự phòng mặc định nếu data.js chưa tải kịp
 const FALLBACK_LESSONS = [
   {
     id: 0,
@@ -116,7 +115,7 @@ function initSiteInfo() {
   }
 }
 
-// ================= ĐIỀU HƯỚNG TAB & TỰ ĐỘNG CUỘN TỚI KHỐI =================
+// ================= ĐIỀU HƯỚNG TAB & CUỘN TỚI KHỐI =================
 function toggleMobileMenu() {
   document.getElementById("navMenu").classList.toggle("open");
 }
@@ -139,7 +138,7 @@ function scrollToBlock(elementId) {
   const el = document.getElementById(elementId);
   if (!el) return;
 
-  const yOffset = -72;
+  const yOffset = window.innerWidth <= 760 ? -16 : -72;
   const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
   window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
 
@@ -159,7 +158,7 @@ function goToLessonPractice() {
   openTab("practice");
 }
 
-// ================= TAB 1: TRANG CHỦ (THANH THẢ + DANH SÁCH 4 BÀI) =================
+// ================= TAB 1: TRANG CHỦ =================
 function populateDropdowns() {
   const lessons = getLessonsData();
 
@@ -182,7 +181,7 @@ function handleHomeDropdownSelect(val) {
   if (val === "") return;
   const lessonId = parseInt(val, 10);
   document.getElementById("homeLessonDropdown").value = "";
-  openLessonDetail(lessonId, true);
+  openLessonDetail(lessonId);
 }
 
 function renderGrade1List(lessonsArray) {
@@ -202,7 +201,7 @@ function renderGrade1List(lessonsArray) {
   }
 
   listEl.innerHTML = lessonsArray.map(lesson => `
-    <div class="lesson-row-card" onclick="openLessonDetail(${lesson.id}, true)">
+    <div class="lesson-row-card" onclick="openLessonDetail(${lesson.id})">
       <div class="lesson-row-left">
         <span class="lesson-num-circle">${lesson.number}</span>
         <div class="lesson-row-info">
@@ -210,7 +209,7 @@ function renderGrade1List(lessonsArray) {
           <span>Hoạt động: ${lesson.activities}</span>
         </div>
       </div>
-      <button type="button" class="lesson-arrow-btn" aria-label="Mở ${lesson.title}" onclick="event.stopPropagation(); openLessonDetail(${lesson.id}, true)">→</button>
+      <button type="button" class="lesson-arrow-btn" aria-label="Mở ${lesson.title}" onclick="event.stopPropagation(); openLessonDetail(${lesson.id})">→</button>
     </div>
   `).join("");
 }
@@ -244,8 +243,8 @@ function clearKeywordSearch() {
   renderGrade1List(getLessonsData());
 }
 
-// ================= TAB 2: GIÁO ÁN VÀ SÁCH NÓI =================
-function openLessonDetail(lessonId, focusFlipbook = false) {
+// ================= TAB 2: GIÁO ÁN (TRÊN) VÀ SÁCH NÓI (DƯỚI) =================
+function openLessonDetail(lessonId) {
   const lessons = getLessonsData();
   if (lessons.length === 0) return;
 
@@ -255,9 +254,8 @@ function openLessonDetail(lessonId, focusFlipbook = false) {
 
   const lesson = lessons[currentLessonIdx] || lessons[0];
 
-  // Cập nhật danh sách 4 bài ở cột bên trái
   document.getElementById("sidebarLessonList").innerHTML = lessons.map(item => `
-    <button type="button" class="sidebar-item ${item.id === currentLessonIdx ? 'active' : ''}" onclick="openLessonDetail(${item.id}, true)">
+    <button type="button" class="sidebar-item ${item.id === currentLessonIdx ? 'active' : ''}" onclick="openLessonDetail(${item.id})">
       <span class="sidebar-num">${item.number}</span>
       <span class="sidebar-text">${item.shortTitle || ('Bài ' + item.number)}</span>
     </button>
@@ -268,8 +266,7 @@ function openLessonDetail(lessonId, focusFlipbook = false) {
   document.getElementById("currentLessonActivityTag").textContent = `Hoạt động: ${lesson.activities}`;
   document.getElementById("bookTitleDisplay").textContent = `Sách nói: ${lesson.title} (${lesson.pages.length} trang)`;
 
-  renderStaticPages(0);
-
+  // Render Giáo án (Lý thuyết) ở trên
   const driveBtnArea = document.getElementById("theoryDriveBtnArea");
   driveBtnArea.innerHTML = lesson.drivePdfUrl
     ? `<a href="${lesson.drivePdfUrl}" target="_blank" class="btn-outline">📥 Tải giáo án PDF</a>`
@@ -282,11 +279,10 @@ function openLessonDetail(lessonId, focusFlipbook = false) {
     </div>
   `).join("");
 
-  openTab("lesson");
+  // Render Flipbook ở dưới
+  renderStaticPages(0);
 
-  if (focusFlipbook) {
-    setTimeout(() => scrollToBlock("flipbookBlock"), 120);
-  }
+  openTab("lesson");
 }
 
 function buildLeftPageHTML(pageIdx) {
@@ -568,5 +564,5 @@ initSiteInfo();
 populateDropdowns();
 renderGrade1List(getLessonsData());
 renderPracticeTab(0);
-openLessonDetail(0, false);
+openLessonDetail(0);
 openTab("home");
