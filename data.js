@@ -1,56 +1,207 @@
 // =========================================================================
-// FILE CẤU HÌNH NỘI DUNG - MỌI FILE ÂM THANH ĐỀU LẤY ĐỒNG NHẤT TỪ THƯ MỤC audio/
+// FILE CẤU HÌNH NỘI DUNG 
 // =========================================================================
 
 const SITE_CONFIG = {
   siteTitle: "Cẩm Nang Kỹ Năng Sống",
-  bookTitle: "Cuốn sách mẫu: Kỹ năng tự phục vụ (4 trang)",
 
-  // 1. Link nhúng thư mục Google Drive chứa giáo án
-  driveLessonsEmbedUrl: "",
+  // Thông tin nhóm hiển thị ở đầu Trang chủ và khối Thông tin nhóm ở cuối trang
+  teamName: "Nhóm 1 – Cẩm Nang Kỹ Năng Sống",
+  teamMembers: [
+    "Thành viên 1",
+    "Thành viên 2",
+    "Thành viên 3",
+    "Thành viên 4",
+    "Thành viên 5"
+  ],
 
-  // 2. Link nhúng Google Form bảng kiểm tiến độ (Checklist)
-  formChecklistEmbedUrl: "",
-
-  // 3. Link nhúng Google Form hoặc Padlet hỏi đáp góp ý
+  // Dán link nhúng Google Form / Padlet nếu có (để trống nếu chưa dùng)
+  formPracticeEmbedUrl: "",
   formQaEmbedUrl: ""
 };
 
-const FLIPBOOK_PAGES = [
+// =========================================================================
+// DANH SÁCH CÁC BÀI HỌC THUỘC KHỐI 1
+// Mỗi bài gồm:
+// - Flipbook (Sách nói) hiển thị ở trên
+// - Lý thuyết / Giáo án hiển thị ở dưới
+// - Hoạt động & Checklist hiển thị ở tab Thực hành và ôn tập
+// =========================================================================
+const GRADE1_LESSONS = [
   {
-    icon: "📘",
-    imageUrl: "", // Điền "images/trang1.png" khi có ảnh
-    leftTitle: "[Khung minh họa Trang 1 • Bìa mở đầu]",
-    rightTitle: "Trang 1: Giới thiệu bài học",
-    script: "[Khung lời thoại Trang 1] Nội dung dẫn nhập của cuốn sách tương tác sẽ hiển thị ở đây. Bấm vào mép phải trang sách để xem hiệu ứng lật trang 3D nhé!",
-    audioUrl: "audio/trang1.mp3",
-    testNotes: [523.25, 659.25, 783.99]
+    id: 0,
+    grade: "Khối 1",
+    number: 1,
+    title: "Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải",
+    activities: "Gấp áo thun, sờ nhãn mác cổ áo, trò chơi chiếc túi bí mật",
+    drivePdfUrl: "", // Dán link file PDF giáo án bài 1 nếu có
+
+    // Sách nói (Flipbook) của Bài 1
+    pages: [
+      {
+        icon: "👕",
+        imageUrl: "", // Điền "images/bai1-trang1.png" khi có ảnh
+        leftTitle: "[Khung minh họa Bài 1 - Trang 1]",
+        rightTitle: "Trang 1: Làm quen với chiếc áo của mình",
+        script: "[Khung lời thoại Trang 1] Xin chào bạn nhỏ! Hôm nay chúng ta cùng khám phá cách tự tay gấp gọn chiếc áo thun của mình thật ngay ngắn nhé.",
+        audioUrl: "audio/trang1.mp3",
+        testNotes: [523.25, 659.25, 783.99]
+      },
+      {
+        icon: "🏷️",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 1 - Trang 2]",
+        rightTitle: "Trang 2: Tìm nhãn mác sau cổ áo",
+        script: "[Khung lời thoại Trang 2] Con hãy đưa ngón tay lần lên phần cổ áo phía sau gáy để cảm nhận miếng nhãn mác nhỏ nhé.",
+        audioUrl: "audio/trang2.mp3",
+        testNotes: [587.33, 739.99, 880.00]
+      },
+      {
+        icon: "🙌",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 1 - Trang 3]",
+        rightTitle: "Trang 3: Gấp hai cánh tay áo vào trong",
+        script: "[Khung lời thoại Trang 3] Dùng hai tay nắm lấy mép áo bên trái và bên phải, gấp gọn vào giữa lưng áo.",
+        audioUrl: "audio/trang3.mp3",
+        testNotes: [659.25, 783.99, 987.77]
+      },
+      {
+        icon: "⭐",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 1 - Trang 4]",
+        rightTitle: "Trang 4: Gấp đôi và cất đúng ngăn tủ",
+        script: "[Khung lời thoại Trang 4] Hoan hô! Con đã tự gấp xong chiếc áo vuông vắn và cất vào đúng ngăn tủ quen thuộc rồi.",
+        audioUrl: "audio/trang4.mp3",
+        testNotes: [523.25, 659.25, 783.99, 1046.50]
+      }
+    ],
+
+    // Phần Lý thuyết ở dưới Flipbook
+    theory: [
+      {
+        heading: "1. Mục tiêu bài học",
+        content: "[Khung chờ nội dung từ team giáo án: Mục tiêu nhận thức và kỹ năng xúc giác của học sinh Khối 1]"
+      },
+      {
+        heading: "2. Đồ dùng cần chuẩn bị",
+        content: "[Khung chờ nội dung: 2 chiếc áo thun có nhãn mác rõ, mặt bàn phẳng hoặc khay định vị]"
+      },
+      {
+        heading: "3. Tóm tắt lý thuyết & Các bước hướng dẫn",
+        content: "[Khung chờ nội dung: Các bước cầm tay chỉ việc và lưu ý hỗ trợ trẻ khiếm thị Khối 1]"
+      }
+    ],
+
+    // Phần Thực hành & Checklist ở Tab 3
+    practiceActivity: "[Khung chờ nội dung hoạt động ôn tập Bài 1: Trò chơi đóng vai và bài tập thực hành tại nhà do team nội dung điền]",
+    checklist: [
+      "Tự sờ tìm được nhãn mác sau cổ áo",
+      "Phân biệt được mặt trái và mặt phải của áo",
+      "Gấp gọn được hai tay áo và gấp đôi thân áo vuông vắn"
+    ]
   },
+
   {
-    icon: "🖐️",
-    imageUrl: "", // Điền "images/trang2.png" khi có ảnh
-    leftTitle: "[Khung minh họa Trang 2 • Thao tác xúc giác]",
-    rightTitle: "Trang 2: Bước thực hành thứ nhất",
-    script: "[Khung lời thoại Trang 2] Hướng dẫn chi tiết bước 1. Trang 2 này phát file âm thanh độc lập hoàn toàn với Trang 1.",
-    audioUrl: "audio/trang2.mp3",
-    testNotes: [587.33, 739.99, 880.00]
+    id: 1,
+    grade: "Khối 1",
+    number: 2,
+    title: "Bài 2: Định hướng vị trí đồ dùng trên bàn học",
+    activities: "Sắp xếp góc học tập, nhận biết bút qua dây chun, trò chơi 60 giây",
+    drivePdfUrl: "",
+
+    pages: [
+      {
+        icon: "📚",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 2 - Trang 1]",
+        rightTitle: "Trang 1: Bản đồ góc học tập của bé",
+        script: "[Khung lời thoại Bài 2 - Trang 1] Bên trái để sách vở, bên phải để hộp bút, góc trên cùng là chỗ của bình nước.",
+        audioUrl: "audio/bai2-trang1.mp3",
+        testNotes: [523.25, 659.25, 783.99]
+      },
+      {
+        icon: "✏️",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 2 - Trang 2]",
+        rightTitle: "Trang 2: Phân biệt đồ dùng bằng xúc giác",
+        script: "[Khung lời thoại Bài 2 - Trang 2] Sờ vòng dây chun quấn quanh thân bút để nhận biết cây bút chì của mình nhé.",
+        audioUrl: "audio/bai2-trang2.mp3",
+        testNotes: [587.33, 739.99, 880.00]
+      }
+    ],
+
+    theory: [
+      {
+        heading: "1. Mục tiêu bài học",
+        content: "[Khung chờ nội dung mục tiêu Bài 2 cho học sinh Khối 1]"
+      },
+      {
+        heading: "2. Đồ dùng cần chuẩn bị",
+        content: "[Khung chờ nội dung đồ dùng Bài 2]"
+      },
+      {
+        heading: "3. Tóm tắt lý thuyết & Các bước hướng dẫn",
+        content: "[Khung chờ nội dung hướng dẫn chi tiết Bài 2]"
+      }
+    ],
+
+    practiceActivity: "[Khung chờ nội dung hoạt động ôn tập Bài 2: Thực hành xếp đồ dùng trên khay theo quy ước]",
+    checklist: [
+      "Xác định đúng vị trí sách, hộp bút và bình nước trên bàn",
+      "Phân biệt được các loại bút qua ký hiệu dây chun",
+      "Tự cất đồ dùng về đúng vị trí sau khi học xong"
+    ]
   },
+
   {
-    icon: "🎧",
-    imageUrl: "", // Điền "images/trang3.png" khi có ảnh
-    leftTitle: "[Khung minh họa Trang 3 • Tình huống thực tế]",
-    rightTitle: "Trang 3: Bước thực hành thứ hai",
-    script: "[Khung lời thoại Trang 3] Hướng dẫn chi tiết bước 2 kèm lời dặn dò cho phụ huynh hỗ trợ trẻ tại nhà.",
-    audioUrl: "audio/trang3.mp3",
-    testNotes: [659.25, 783.99, 987.77]
-  },
-  {
-    icon: "⭐",
-    imageUrl: "", // Điền "images/trang4.png" khi có ảnh
-    leftTitle: "[Khung minh họa Trang 4 • Tổng kết]",
-    rightTitle: "Trang 4: Hoàn thành & Khen ngợi",
-    script: "[Khung lời thoại Trang 4] Lời khen ngợi khi trẻ hoàn thành kỹ năng và gợi ý chuyển sang phần bài tập ôn thêm.",
-    audioUrl: "audio/trang4.mp3",
-    testNotes: [523.25, 659.25, 783.99, 1046.50]
+    id: 2,
+    grade: "Khối 1",
+    number: 3,
+    title: "Bài 3: Lắng nghe âm thanh & An toàn khi ở nhà",
+    activities: "Phân biệt âm thanh cảnh báo, gõ cửa, gọi điện thoại cầu cứu",
+    drivePdfUrl: "",
+
+    pages: [
+      {
+        icon: "👂",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 3 - Trang 1]",
+        rightTitle: "Trang 1: Đôi tai tinh tường bảo vệ bé",
+        script: "[Khung lời thoại Bài 3 - Trang 1] Khi nghe tiếng nước sôi ùng ục dưới bếp, con nhớ dừng lại và giữ khoảng cách an toàn nhé.",
+        audioUrl: "audio/bai3-trang1.mp3",
+        testNotes: [659.25, 783.99, 987.77]
+      },
+      {
+        icon: "🚪",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 3 - Trang 2]",
+        rightTitle: "Trang 2: Khi có tiếng gõ cửa",
+        script: "[Khung lời thoại Bài 3 - Trang 2] Đứng bên trong cánh cửa hỏi rõ 'Ai đấy ạ?' và gọi người lớn ra kiểm tra trước.",
+        audioUrl: "audio/bai3-trang2.mp3",
+        testNotes: [523.25, 659.25, 783.99, 1046.50]
+      }
+    ],
+
+    theory: [
+      {
+        heading: "1. Mục tiêu bài học",
+        content: "[Khung chờ nội dung mục tiêu Bài 3]"
+      },
+      {
+        heading: "2. Đồ dùng cần chuẩn bị",
+        content: "[Khung chờ nội dung đồ dùng Bài 3]"
+      },
+      {
+        heading: "3. Tóm tắt lý thuyết & Các bước hướng dẫn",
+        content: "[Khung chờ nội dung hướng dẫn chi tiết Bài 3]"
+      }
+    ],
+
+    practiceActivity: "[Khung chờ nội dung hoạt động ôn tập Bài 3: Đóng vai tình huống khi có người lạ gõ cửa]",
+    checklist: [
+      "Nhận biết được âm thanh cảnh báo nguy hiểm trong sinh hoạt",
+      "Hỏi rõ người bên ngoài và báo người lớn khi có tiếng gõ cửa",
+      "Nhớ vị trí phím gọi nhanh cho ba mẹ trên điện thoại"
+    ]
   }
 ];
