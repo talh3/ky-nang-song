@@ -9,8 +9,8 @@ const SITE_CONFIG = {
     "Thành viên 1: Tăng Ngọc Thủy Tiên (Nhóm trưởng)",
     "Thành viên 2: Nguyễn Ngọc Tâm Anh",
     "Thành viên 3: Trần Bảo Duy",
-    "Thành viên 4: Nguyễn Đặng Kim Ngân",
-    "Thành viên 5: Nguyễn Kim Hùng"
+    "Thành viên 4: Nguyễn Kim Hùng",
+    "Thành viên 5: Nguyễn Đặng Kim Ngân"
   ],
 
   // Dán link nhúng Google Form / Padlet nếu có (để trống nếu chưa dùng)
