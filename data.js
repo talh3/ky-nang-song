@@ -1,11 +1,9 @@
 // =========================================================================
-// FILE CẤU HÌNH NỘI DUNG 
+// FILE CẤU HÌNH NỘI DUNG - SỬA TÊN THÀNH VIÊN & NỘI DUNG BÀI HỌC TẠI ĐÂY
 // =========================================================================
 
 const SITE_CONFIG = {
   siteTitle: "Cẩm Nang Kỹ Năng Sống",
-
-  // Thông tin nhóm hiển thị ở đầu Trang chủ và khối Thông tin nhóm ở cuối trang
   teamName: "Nhóm 1 – Cẩm Nang Kỹ Năng Sống",
   teamMembers: [
     "Thành viên 1",
@@ -20,13 +18,6 @@ const SITE_CONFIG = {
   formQaEmbedUrl: ""
 };
 
-// =========================================================================
-// DANH SÁCH CÁC BÀI HỌC THUỘC KHỐI 1
-// Mỗi bài gồm:
-// - Flipbook (Sách nói) hiển thị ở trên
-// - Lý thuyết / Giáo án hiển thị ở dưới
-// - Hoạt động & Checklist hiển thị ở tab Thực hành và ôn tập
-// =========================================================================
 const GRADE1_LESSONS = [
   {
     id: 0,
@@ -34,13 +25,12 @@ const GRADE1_LESSONS = [
     number: 1,
     title: "Bài 1: Tự gấp quần áo và nhận biết mặt trái/phải",
     activities: "Gấp áo thun, sờ nhãn mác cổ áo, trò chơi chiếc túi bí mật",
-    drivePdfUrl: "", // Dán link file PDF giáo án bài 1 nếu có
+    drivePdfUrl: "",
 
-    // Sách nói (Flipbook) của Bài 1
     pages: [
       {
         icon: "👕",
-        imageUrl: "", // Điền "images/bai1-trang1.png" khi có ảnh
+        imageUrl: "",
         leftTitle: "[Khung minh họa Bài 1 - Trang 1]",
         rightTitle: "Trang 1: Làm quen với chiếc áo của mình",
         script: "[Khung lời thoại Trang 1] Xin chào bạn nhỏ! Hôm nay chúng ta cùng khám phá cách tự tay gấp gọn chiếc áo thun của mình thật ngay ngắn nhé.",
@@ -76,7 +66,6 @@ const GRADE1_LESSONS = [
       }
     ],
 
-    // Phần Lý thuyết ở dưới Flipbook
     theory: [
       {
         heading: "1. Mục tiêu bài học",
@@ -92,7 +81,6 @@ const GRADE1_LESSONS = [
       }
     ],
 
-    // Phần Thực hành & Checklist ở Tab 3
     practiceActivity: "[Khung chờ nội dung hoạt động ôn tập Bài 1: Trò chơi đóng vai và bài tập thực hành tại nhà do team nội dung điền]",
     checklist: [
       "Tự sờ tìm được nhãn mác sau cổ áo",
@@ -202,6 +190,58 @@ const GRADE1_LESSONS = [
       "Nhận biết được âm thanh cảnh báo nguy hiểm trong sinh hoạt",
       "Hỏi rõ người bên ngoài và báo người lớn khi có tiếng gõ cửa",
       "Nhớ vị trí phím gọi nhanh cho ba mẹ trên điện thoại"
+    ]
+  },
+
+  {
+    id: 3,
+    grade: "Khối 1",
+    number: 4,
+    title: "Bài 4: Sử dụng gậy dò đường và di chuyển trong nhà",
+    activities: "Tư thế cầm gậy chuẩn, quét gậy theo nhịp bước, nhận biết vật cản",
+    drivePdfUrl: "",
+
+    pages: [
+      {
+        icon: "🦯",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 4 - Trang 1]",
+        rightTitle: "Trang 1: Làm quen với cây gậy dò đường",
+        script: "[Khung lời thoại Bài 4 - Trang 1] Con hãy nắm nhẹ cán gậy ngang hông và duỗi thẳng ngón trỏ dọc theo thân gậy nhé.",
+        audioUrl: "audio/bai4-trang1.mp3",
+        testNotes: [523.25, 659.25, 783.99]
+      },
+      {
+        icon: "👣",
+        imageUrl: "",
+        leftTitle: "[Khung minh họa Bài 4 - Trang 2]",
+        rightTitle: "Trang 2: Quét gậy nhịp nhàng và dừng trước vật cản",
+        script: "[Khung lời thoại Bài 4 - Trang 2] Khi đầu gậy chạm vào đồ vật phía trước, con dừng bước chân lại ngay để kiểm tra lối đi an toàn.",
+        audioUrl: "audio/bai4-trang2.mp3",
+        testNotes: [587.33, 739.99, 880.00]
+      }
+    ],
+
+    theory: [
+      {
+        heading: "1. Mục tiêu bài học",
+        content: "[Khung chờ nội dung mục tiêu Bài 4 cho học sinh Khối 1]"
+      },
+      {
+        heading: "2. Đồ dùng cần chuẩn bị",
+        content: "[Khung chờ nội dung đồ dùng Bài 4: Gậy dò đường phù hợp chiều cao, thảm đánh dấu]"
+      },
+      {
+        heading: "3. Tóm tắt lý thuyết & Các bước hướng dẫn",
+        content: "[Khung chờ nội dung hướng dẫn chi tiết Bài 4]"
+      }
+    ],
+
+    practiceActivity: "[Khung chờ nội dung hoạt động ôn tập Bài 4: Thực hành đi tuyến đường quen thuộc trong nhà có vật cản mềm]",
+    checklist: [
+      "Cầm đúng tư thế ngón trỏ duỗi dọc thân gậy",
+      "Quét gậy nhịp nhàng hai bên theo bước chân",
+      "Dừng lại kịp thời khi đầu gậy chạm vật cản"
     ]
   }
 ];
