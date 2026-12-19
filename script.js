@@ -1,7 +1,7 @@
 /* =========================================================================
    CẨM NANG KỸ NĂNG SỐNG – KHỐI 1
-   Nội dung (tên nhóm, 3 bài học, giáo án, sách nói, chữ Braille, audio...)
-   đều được cấu hình tập trung trong file data.js.
+   Bộ 1 (Cách 1): Tự tạo ảnh minh họa bằng Pollinations AI Classic qua URL.
+   Giữ nguyên data.js. Đổi tên 3 file này thành index.html, style.css, script.js.
    ========================================================================= */
 
 const STORE_CHECKS = "kns_grade1_checks";
@@ -16,9 +16,183 @@ let isPlaying = false;
 let playToken = 0;
 let synthTimer = null;
 let firstRoute = true;
+let artToken = 0;
+const aiLoadedUrls = new Map();
 
 const $ = (id) => document.getElementById(id);
 const audioEl = $("realAudioPlayer");
+
+/* ---------------- Cách 1: Tạo ảnh minh họa bằng Pollinations AI ---------------- */
+const PAGE_AI_PROMPTS = {
+  "0-0": "happy Vietnamese child showing clean sparkling hands with soap bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-1": "child hands turning on a water faucet to wet both hands under running water, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-2": "child hand pressing pump soap dispenser bottle to get liquid soap foam, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-3": "two hands rubbing palms together gently in circles with white soap bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-4": "washing back of one hand with the palm of the other hand and interlaced fingers with soap foam, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-5": "two hands palms together with fingers interlaced washing between fingers with soap bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-6": "washing the backs of fingers by interlocking fingers in opposite palm with soap bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-7": "rotational rubbing of left thumb clasped in right palm with soap bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-8": "scrubbing fingertips in circles inside the palm of the other hand with bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-9": "rinsing soapy wrists and hands thoroughly under clean running water stream, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-10": "closed faucet and child drying clean hands gently with a soft clean towel, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "0-11": "cheerful stopwatch showing 30 seconds next to golden star and sparkling clean hands, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-0": "happy child exploring the world with ears hands nose and gentle smile, surrounded by floating nature icons, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-1": "smiling child with glowing friendly icons of ear hand nose and heart around them, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-2": "cute child cupping ear listening happily to gentle colorful sound waves floating in air, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-3": "ticking desk clock close by and tiny singing bird far away on a tree branch in a sunny garden, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-4": "child tilting head happily listening to musical notes coming from left right front and back, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-5": "cute red car honking on city street with child standing safely on sidewalk listening carefully, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-6": "warm footsteps leading to smiling parent greeting child with speech bubble of music waves, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-7": "clean water dripping gently from faucet with sound ripples showing open and closed tap, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-8": "teacher kindly telling a story to listening child with glowing lightbulb above child head, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-9": "child gentle outstretched fingertips exploring soft shapes and textures floating nearby, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-10": "split card showing rough sandpaper texture on one side and smooth shiny glass marble on the other, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-11": "fluffy white cotton ball and teddy bear next to solid wooden building block, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-12": "colorful wooden geometric blocks circle square triangle arranged on a cozy desk, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-13": "large orange basketball placed beside a tiny smooth gray pebble on a table, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-14": "cool glass of iced water with snowflakes next to warm steaming cup of milk, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-15": "close-up of raised six-dot braille cell card with child fingertip gently reading, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-16": "cute child smelling sweet aroma swirls from a flower beside fresh orange slice, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-17": "steaming bowl of warm rice and soup with delicious aroma swirls rising on dining table, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-18": "fresh mint leaves jasmine flowers beside a clean soap bar with gentle fragrance bubbles, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-19": "cartoon gray smoke cloud with yellow warning triangle reminding child to alert parents, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-20": "plate with sweet ripe orange wedge sour yellow lemon slice and tiny salt shaker, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "1-21": "confident joyful child surrounded by sparkling stars ear hand nose and heart badges, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-0": "cheerful smiling child standing next to a friendly big blue protective shield with yellow checkmark, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-1": "cozy safe family house surrounded by soft protective glowing circle under blue sky, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-2": "child keeping safe distance away from hot cooking stove with glowing pot and warning sign, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-3": "steaming hot electric kettle and thermos bottle with parent carefully pouring warm water, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-4": "electrical wall socket with child safety cover and warning sign keeping dry hands away, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-5": "scissors and kitchen knife neatly locked away inside high cabinet safely out of children reach, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-6": "child walking slowly down stairs while holding securely onto the wooden handrail, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-7": "friendly home fan and rice cooker with clear raised colorful on off buttons, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-8": "locked wooden front door with child calmly standing inside calling parents on phone, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-9": "sunny safe city street with clear wide sidewalk green trees and painted crosswalk, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-10": "child holding white cane walking safely along wide clean sidewalk beside green hedge, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-11": "child stopping at edge of sidewalk tilting head carefully to listen for traffic sounds, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-12": "child holding parent hand crossing zebra pedestrian crosswalk under green traffic light, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-13": "bright friendly phone contact card showing smiling parent faces and emergency phone icon, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-14": "child standing calmly near friendly security desk in bright store waiting for parents, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-15": "confident child standing tall with friendly pink shield badge learning to say No, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-16": "educational simple swimsuit outline with protective golden lock shield icon on clean light background, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-17": "warm loving hug from smiling parents to happy child in sunny living room, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-18": "kind adult guide walking gently with child lightly holding the adult elbow in proper orientation technique, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-19": "red stop hand sign inside warning circle reminding child to stay alert and tell trusted adults, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-20": "brave child holding megaphone shouting loudly and running toward group of caring teachers and parents, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text",
+  "2-21": "three cheerful safety badges representing avoiding fire electricity listening on road and saying no, cute children book illustration, flat vector cartoon style, soft friendly pastel colors, simple clean composition, no text"
+};
+
+function buildPollinationsUrl(prompt, seed, bust = false) {
+  const q = new URLSearchParams({ width: "512", height: "384", seed: String(seed) });
+  if (bust) q.set("t", String(Date.now()));
+  // Endpoint Classic không cần API key (theo gen.pollinations.ai/docs: 1 ảnh / 45 giây / IP)
+  return `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?${q.toString()}`;
+}
+
+function showAIFallback(container, p, captionHtml, lesson, idx, reasonText) {
+  container.innerHTML = `
+    <div class="ai-art-wrap">
+      <div class="ai-frame">
+        <div class="ai-fallback-box">
+          <span class="ai-fallback-emoji" aria-hidden="true">${esc(p.icon || "📘")}</span>
+          <span class="ai-fallback-text">${esc(reasonText)}</span>
+        </div>
+      </div>
+      <div class="ai-status-row">
+        <button type="button" class="ai-retry-btn" id="aiRetryBtn">↻ Thử tải AI lại</button>
+      </div>
+    </div>
+    ${captionHtml}
+  `;
+  const retryBtn = $("aiRetryBtn");
+  if (retryBtn) retryBtn.addEventListener("click", () => renderBookArt(lesson, p, idx, true));
+}
+
+function renderBookArt(lesson, p, idx, forceRetryAI = false) {
+  const container = $("bookArt");
+  if (!container) return;
+  const myToken = ++artToken;
+
+  const captionText = p.leftTitle && !isPlaceholder(p.leftTitle) ? p.leftTitle : "";
+  const captionHtml = captionText ? `<span class="art-caption">${esc(captionText)}</span>` : "";
+
+  if (p.imageUrl && String(p.imageUrl).trim()) {
+    container.innerHTML = `<img src="${esc(p.imageUrl)}" alt="${esc(p.rightTitle)}" class="media-real-img" />${captionHtml}`;
+    return;
+  }
+
+  const cacheKey = `${lesson.id}-${idx}`;
+  const prompt = PAGE_AI_PROMPTS[cacheKey] ||
+    `cute children book illustration, flat vector cartoon style, soft friendly colors, ${p.rightTitle || "safety lesson"}, no text`;
+  const seed = (lesson.id + 1) * 100 + idx + 7;
+  const cachedUrl = !forceRetryAI ? aiLoadedUrls.get(cacheKey) : null;
+  const targetUrl = cachedUrl || buildPollinationsUrl(prompt, seed, forceRetryAI);
+
+  if (cachedUrl) {
+    container.innerHTML = `
+      <div class="ai-art-wrap">
+        <div class="ai-frame">
+          <img src="${esc(cachedUrl)}" alt="${esc(p.rightTitle)}" class="ai-img" />
+        </div>
+        <div class="ai-status-row">
+          <button type="button" class="ai-retry-btn" id="aiRetryBtn">↻ Vẽ lại</button>
+        </div>
+      </div>
+      ${captionHtml}
+    `;
+    $("aiRetryBtn").addEventListener("click", () => renderBookArt(lesson, p, idx, true));
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="ai-art-wrap">
+      <div class="ai-frame" id="aiFrame">
+        <div class="ai-loading">
+          <span class="ai-spinner" aria-hidden="true"></span>
+          <span>Đang vẽ ảnh AI...</span>
+          <span style="font-weight:500;font-size:0.72rem;">(Bản miễn phí giới hạn 1 ảnh / 45 giây / IP)</span>
+        </div>
+      </div>
+      <div class="ai-status-row" id="aiStatusRow"></div>
+    </div>
+    ${captionHtml}
+  `;
+
+  const img = new Image();
+  let settled = false;
+  const timeoutId = setTimeout(() => {
+    if (settled || myToken !== artToken) return;
+    settled = true;
+    showAIFallback(container, p, captionHtml, lesson, idx,
+      "AI phản hồi lâu (có thể đang bị giới hạn 1 ảnh / 45s / IP).");
+  }, 18000);
+
+  img.onload = () => {
+    if (settled || myToken !== artToken) return;
+    settled = true;
+    clearTimeout(timeoutId);
+    aiLoadedUrls.set(cacheKey, targetUrl);
+    const frame = $("aiFrame");
+    const statusRow = $("aiStatusRow");
+    if (!frame || !statusRow) return;
+    img.alt = p.rightTitle || "Ảnh minh họa AI";
+    img.className = "ai-img";
+    frame.innerHTML = "";
+    frame.appendChild(img);
+    statusRow.innerHTML = `<button type="button" class="ai-retry-btn" id="aiRetryBtn">↻ Vẽ lại</button>`;
+    $("aiRetryBtn").addEventListener("click", () => renderBookArt(lesson, p, idx, true));
+  };
+
+  img.onerror = () => {
+    if (settled || myToken !== artToken) return;
+    settled = true;
+    clearTimeout(timeoutId);
+    showAIFallback(container, p, captionHtml, lesson, idx,
+      "Chưa tải được ảnh AI (lỗi mạng hoặc giới hạn lượt miễn phí).");
+  };
+
+  img.src = targetUrl;
+}
 
 /* ---------------- Tiện ích ---------------- */
 function esc(value) {
@@ -111,10 +285,11 @@ function initSiteInfo() {
     </div>`;
 }
 
-/* ---------------- Cỡ chữ & tương phản ---------------- */
+/* ---------------- Cỡ chữ & Dark Mode ---------------- */
 function applyFontStep(step) {
   step = Math.min(Math.max(step, 0), 4);
-  document.documentElement.style.fontSize = (100 + step * 12.5) + "%";
+  const basePct = 93.75;
+  document.documentElement.style.fontSize = (basePct + step * 12.5) + "%";
   document.documentElement.dataset.fontStep = step;
   writeStore(STORE_FONT, String(step));
   $("fontDownBtn").disabled = step === 0;
@@ -124,7 +299,7 @@ function applyContrast(on) {
   document.body.classList.toggle("hc", on);
   const btn = $("contrastBtn");
   btn.setAttribute("aria-pressed", String(on));
-  btn.setAttribute("aria-label", on ? "Tắt chế độ tương phản cao" : "Bật chế độ tương phản cao");
+  btn.setAttribute("aria-label", on ? "Tắt chế độ nền tối tương phản cao" : "Bật chế độ nền tối tương phản cao");
   writeStore(STORE_CONTRAST, on ? "1" : "0");
 }
 function initA11yTools() {
@@ -158,8 +333,9 @@ function route() {
 
   if (tab === "lesson") {
     const idx = parts[1] !== undefined ? clampIdx(parts[1]) : currentLessonIdx;
-    renderLesson(idx);
-    setPart(parts[2] === "book" ? "book" : "theory", false);
+    const targetPart = parts[2] === "book" ? "book" : "theory";
+    renderLesson(idx, false);
+    setPart(targetPart, false);
   } else if (tab === "practice") {
     const idx = parts[1] !== undefined ? clampIdx(parts[1]) : currentLessonIdx;
     renderPractice(idx);
@@ -193,7 +369,7 @@ function showTab(tab) {
   firstRoute = false;
 }
 
-/* ---------------- Trang chủ (Tìm cả tên bài, hoạt động, nội dung giáo án & trang sách) ---------------- */
+/* ---------------- Trang chủ ---------------- */
 function lessonMatches(l, kw) {
   if (normalize(l.grade).includes(kw)) return true;
   if (normalize(l.title).includes(kw)) return true;
@@ -322,7 +498,7 @@ function renderTheorySection(sec) {
   return `<article class="theory-block-card"><h4>${esc(sec.heading)}</h4>${inner}</article>`;
 }
 
-function renderLesson(idx) {
+function renderLesson(idx, renderArtNow = true) {
   const lessons = getLessons();
   if (!lessons.length) return;
   currentLessonIdx = idx;
@@ -341,7 +517,6 @@ function renderLesson(idx) {
     ? `<a href="${esc(pdf)}" target="_blank" rel="noopener" class="btn-outline">📥 Tải giáo án PDF</a>`
     : "";
 
-  // Thông tin chung bài học (Đối tượng, Thời lượng, Đồ dùng)
   const metaCards = [];
   if (lesson.audience) metaCards.push(`<div class="meta-card"><span class="meta-label">Đối tượng</span>${esc(lesson.audience)}</div>`);
   if (lesson.duration) metaCards.push(`<div class="meta-card"><span class="meta-label">Thời lượng</span>${esc(lesson.duration)}</div>`);
@@ -351,7 +526,7 @@ function renderLesson(idx) {
 
   $("theoryContentArea").innerHTML = (lesson.theory || []).map(renderTheorySection).join("");
 
-  renderPage(0);
+  renderPage(0, 0, renderArtNow);
 }
 
 function setPart(part, updateHash = true) {
@@ -365,14 +540,22 @@ function setPart(part, updateHash = true) {
   $("theoryBlock").hidden = isBook;
   $("flipbookBlock").hidden = !isBook;
 
-  if (!isBook) stopVoice();
+  if (!isBook) {
+    stopVoice();
+    artToken++;
+  } else {
+    const lesson = getLessons()[currentLessonIdx];
+    if (lesson && lesson.pages && lesson.pages[currentPage]) {
+      renderBookArt(lesson, lesson.pages[currentPage], currentPage);
+    }
+  }
 
   if (updateHash) {
     history.replaceState(null, "", `#lesson/${currentLessonIdx}${isBook ? "/book" : ""}`);
   }
 }
 
-function renderPage(idx, direction = 0) {
+function renderPage(idx, direction = 0, renderArtNow = true) {
   const lesson = getLessons()[currentLessonIdx];
   const pages = lesson.pages || [];
   if (!pages.length) return;
@@ -380,10 +563,11 @@ function renderPage(idx, direction = 0) {
   const p = pages[idx];
   currentPage = idx;
 
-  const caption = p.leftTitle && !isPlaceholder(p.leftTitle) ? `<span class="art-caption">${esc(p.leftTitle)}</span>` : "";
-  $("bookArt").innerHTML = p.imageUrl
-    ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.rightTitle)}" class="media-real-img" />${caption}`
-    : `<span class="art-icon" aria-hidden="true">${esc(p.icon || "📘")}</span>${caption}`;
+  if (renderArtNow && currentPart === "book") {
+    renderBookArt(lesson, p, idx);
+  } else if (!renderArtNow) {
+    $("bookArt").innerHTML = "";
+  }
 
   const scriptText = stripTag(p.script);
   $("pageTag").textContent = p.label || `Trang ${idx + 1} / ${total}`;
@@ -391,7 +575,6 @@ function renderPage(idx, direction = 0) {
   $("pageScript").textContent = scriptText || "Nội dung trang này đang được cập nhật.";
   $("pageScript").classList.toggle("muted-note", !scriptText);
 
-  // Chữ nổi Braille
   const brailleText = String(p.braille || "").trim();
   $("brailleWrap").hidden = !brailleText;
   $("pageBraille").textContent = brailleText;
@@ -425,7 +608,7 @@ function goToPage(target, autoPlay = false) {
   if (target < 0 || target >= total || target === currentPage) return;
   const dir = target > currentPage ? 1 : -1;
   stopVoice();
-  renderPage(target, dir);
+  renderPage(target, dir, true);
   if (autoPlay) playPageVoice();
 }
 function changePage(delta) { goToPage(currentPage + delta); }
