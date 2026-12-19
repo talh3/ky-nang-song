@@ -379,6 +379,7 @@ h2:focus, h3:focus { outline: none; }
   grid-template-areas:
     "num body"
     "cta cta";
+  grid-template-rows: 1fr auto;
   gap: 10px 12px;
   color: inherit;
   text-decoration: none;
@@ -425,7 +426,8 @@ h2:focus, h3:focus { outline: none; }
   font-size: 0.8rem;
   color: var(--primary-dark);
   font-weight: 600;
-  margin-top: 2px;
+  margin-top: auto;
+  padding-top: 6px;
 }
 
 .mini-progress {
@@ -449,7 +451,9 @@ h2:focus, h3:focus { outline: none; }
 
 .lesson-card-cta {
   grid-area: cta;
-  justify-self: start;
+  justify-self: stretch;
+  text-align: center;
+  padding: 8px 12px !important;
   background: var(--accent);
   border: 1.5px solid var(--accent-border);
   border-radius: 8px;
@@ -1289,3 +1293,55 @@ body.hc .check-square { background: #0F172A; border-color: #60A5FA; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ================= THỰC HÀNH – BỔ SUNG ================= */
+.overall-progress {
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  margin: 12px 0 4px;
+}
+.pa-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.pa-time { background: var(--accent); color: #1B2536; border-radius: 99px; padding: 2px 12px; font-weight: 700; font-size: 0.82rem; }
+.pa-listen { margin: 12px 0 4px; min-height: 44px; }
+.pa-cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 12px; }
+.pa-card { background: var(--surface); border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 12px 14px; }
+.pa-card h4 { font-size: 0.95rem; font-weight: 800; color: var(--primary-ink); margin-bottom: 6px; }
+.pa-card ul, .pa-card ol { padding-left: 1.3em; display: grid; gap: 5px; font-size: 0.92rem; }
+.pa-tip { margin-top: 12px; border-style: dashed; }
+.quiz-box, .notes-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 14px;
+  box-shadow: var(--shadow);
+}
+.quiz-box h3 { font-size: 1.02rem; font-weight: 800; color: var(--primary-ink); }
+.quiz-q { border: none; margin-top: 14px; }
+.quiz-q legend { font-weight: 700; font-size: 0.96rem; margin-bottom: 8px; }
+.quiz-opts { display: grid; gap: 8px; }
+.quiz-opt {
+  text-align: left; font: inherit; font-size: 0.94rem; font-weight: 500; color: var(--text-main);
+  background: var(--bg-main); border: 1.5px solid var(--border-soft); border-radius: 12px;
+  padding: 11px 14px; min-height: 48px; cursor: pointer;
+}
+.quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+.quiz-opt:focus-visible, .notes-box textarea:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; }
+.quiz-opt.right { background: var(--success-bg); border-color: var(--success-border); color: var(--success-text); font-weight: 700; }
+.quiz-opt.wrong { background: #FEE2E2; border-color: #DC2626; color: #7F1D1D; }
+.quiz-opt:disabled { cursor: default; opacity: 1; }
+.quiz-fb { margin-top: 6px; font-size: 0.9rem; font-weight: 600; min-height: 1.2em; }
+.quiz-fb.ok { color: var(--success-text); }
+.quiz-fb.no { color: #B91C1C; }
+.notes-box textarea {
+  width: 100%; font: inherit; font-size: 0.94rem; color: var(--text-main); background: var(--bg-main);
+  border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 10px 12px; resize: vertical;
+}
+body.hc .pa-card, body.hc .quiz-opt { background: #0F172A; }
+body.hc .quiz-opt.right { background: #143326; }
+body.hc .quiz-opt.wrong { background: #3B1212; color: #FECACA; border-color: #F87171; }
+body.hc .quiz-fb.no { color: #FCA5A5; }
+@media (max-width: 860px) { .pa-cols { grid-template-columns: 1fr; } }
