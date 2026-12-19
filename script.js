@@ -1,7 +1,7 @@
 /* =========================================================================
    CẨM NANG KỸ NĂNG SỐNG – KHỐI 1
-   Nội dung (tên nhóm, 3 bài học, giáo án, sách nói, chữ Braille, audio...)
-   đều được cấu hình tập trung trong file data.js.
+   Bộ 3 (Cách 3): Thư viện Icon Lucide 0.460.0 kết hợp thẻ đồ họa CSS.
+   Giữ nguyên data.js. Đổi tên 3 file này thành index.html, style.css, script.js.
    ========================================================================= */
 
 const STORE_CHECKS = "kns_grade1_checks";
@@ -19,6 +19,326 @@ let firstRoute = true;
 
 const $ = (id) => document.getElementById(id);
 const audioEl = $("realAudioPlayer");
+
+/* ---------------- Cách 3: Thư viện Icon Lucide 0.460.0 + đồ họa CSS ---------------- */
+const PAGE_ICON_MAP = {
+  "0-0": {
+    "icon": "sparkles",
+    "tone": "blue",
+    "badge": "Bìa sách"
+  },
+  "0-1": {
+    "icon": "droplets",
+    "tone": "blue",
+    "badge": "Bước 1"
+  },
+  "0-2": {
+    "icon": "droplets",
+    "tone": "teal",
+    "badge": "Bước 2"
+  },
+  "0-3": {
+    "icon": "hand",
+    "tone": "blue",
+    "badge": "Bước 3"
+  },
+  "0-4": {
+    "icon": "hand",
+    "tone": "blue",
+    "badge": "Bước 4"
+  },
+  "0-5": {
+    "icon": "hand",
+    "tone": "blue",
+    "badge": "Bước 5"
+  },
+  "0-6": {
+    "icon": "hand",
+    "tone": "blue",
+    "badge": "Bước 6"
+  },
+  "0-7": {
+    "icon": "hand",
+    "tone": "teal",
+    "badge": "Bước 7"
+  },
+  "0-8": {
+    "icon": "sparkles",
+    "tone": "teal",
+    "badge": "Bước 8"
+  },
+  "0-9": {
+    "icon": "droplets",
+    "tone": "blue",
+    "badge": "Bước 9"
+  },
+  "0-10": {
+    "icon": "circle-check",
+    "tone": "green",
+    "badge": "Bước 10"
+  },
+  "0-11": {
+    "icon": "star",
+    "tone": "amber",
+    "badge": "Ghi nhớ"
+  },
+  "1-0": {
+    "icon": "sparkles",
+    "tone": "purple",
+    "badge": "Bìa sách"
+  },
+  "1-1": {
+    "icon": "heart",
+    "tone": "purple",
+    "badge": "Giới thiệu"
+  },
+  "1-2": {
+    "icon": "ear",
+    "tone": "blue",
+    "badge": "Thính giác"
+  },
+  "1-3": {
+    "icon": "clock",
+    "tone": "blue",
+    "badge": "Thính giác"
+  },
+  "1-4": {
+    "icon": "compass",
+    "tone": "purple",
+    "badge": "Thính giác"
+  },
+  "1-5": {
+    "icon": "car",
+    "tone": "amber",
+    "badge": "Thính giác"
+  },
+  "1-6": {
+    "icon": "footprints",
+    "tone": "amber",
+    "badge": "Thính giác"
+  },
+  "1-7": {
+    "icon": "droplets",
+    "tone": "blue",
+    "badge": "Thính giác"
+  },
+  "1-8": {
+    "icon": "brain",
+    "tone": "purple",
+    "badge": "Thính giác"
+  },
+  "1-9": {
+    "icon": "hand",
+    "tone": "amber",
+    "badge": "Xúc giác"
+  },
+  "1-10": {
+    "icon": "hand",
+    "tone": "amber",
+    "badge": "Xúc giác"
+  },
+  "1-11": {
+    "icon": "heart",
+    "tone": "pink",
+    "badge": "Xúc giác"
+  },
+  "1-12": {
+    "icon": "book-open",
+    "tone": "green",
+    "badge": "Xúc giác"
+  },
+  "1-13": {
+    "icon": "star",
+    "tone": "amber",
+    "badge": "Xúc giác"
+  },
+  "1-14": {
+    "icon": "thermometer",
+    "tone": "blue",
+    "badge": "Xúc giác"
+  },
+  "1-15": {
+    "icon": "book-open",
+    "tone": "purple",
+    "badge": "Chữ Braille"
+  },
+  "1-16": {
+    "icon": "wind",
+    "tone": "pink",
+    "badge": "Khứu & Vị giác"
+  },
+  "1-17": {
+    "icon": "heart",
+    "tone": "amber",
+    "badge": "Khứu giác"
+  },
+  "1-18": {
+    "icon": "wind",
+    "tone": "green",
+    "badge": "Khứu giác"
+  },
+  "1-19": {
+    "icon": "triangle-alert",
+    "tone": "red",
+    "badge": "Cảnh báo"
+  },
+  "1-20": {
+    "icon": "sparkles",
+    "tone": "amber",
+    "badge": "Vị giác"
+  },
+  "1-21": {
+    "icon": "star",
+    "tone": "purple",
+    "badge": "Ghi nhớ"
+  },
+  "2-0": {
+    "icon": "shield-check",
+    "tone": "blue",
+    "badge": "Bìa sách"
+  },
+  "2-1": {
+    "icon": "house",
+    "tone": "blue",
+    "badge": "An toàn nhà"
+  },
+  "2-2": {
+    "icon": "flame",
+    "tone": "red",
+    "badge": "Cảnh báo nhiệt"
+  },
+  "2-3": {
+    "icon": "thermometer",
+    "tone": "red",
+    "badge": "Cảnh báo bỏng"
+  },
+  "2-4": {
+    "icon": "plug",
+    "tone": "amber",
+    "badge": "An toàn điện"
+  },
+  "2-5": {
+    "icon": "scissors",
+    "tone": "red",
+    "badge": "Đồ sắc nhọn"
+  },
+  "2-6": {
+    "icon": "footprints",
+    "tone": "blue",
+    "badge": "Cầu thang"
+  },
+  "2-7": {
+    "icon": "zap",
+    "tone": "blue",
+    "badge": "Thiết bị điện"
+  },
+  "2-8": {
+    "icon": "door-open",
+    "tone": "amber",
+    "badge": "Cảnh giác"
+  },
+  "2-9": {
+    "icon": "compass",
+    "tone": "green",
+    "badge": "Ra đường"
+  },
+  "2-10": {
+    "icon": "footprints",
+    "tone": "green",
+    "badge": "Di chuyển"
+  },
+  "2-11": {
+    "icon": "ear",
+    "tone": "red",
+    "badge": "Dừng & Nghe"
+  },
+  "2-12": {
+    "icon": "car",
+    "tone": "green",
+    "badge": "Qua đường"
+  },
+  "2-13": {
+    "icon": "phone",
+    "tone": "blue",
+    "badge": "Liên lạc"
+  },
+  "2-14": {
+    "icon": "users-round",
+    "tone": "amber",
+    "badge": "Khi bị lạc"
+  },
+  "2-15": {
+    "icon": "shield",
+    "tone": "pink",
+    "badge": "Tự bảo vệ"
+  },
+  "2-16": {
+    "icon": "ban",
+    "tone": "purple",
+    "badge": "Vùng riêng tư"
+  },
+  "2-17": {
+    "icon": "heart-handshake",
+    "tone": "green",
+    "badge": "Chạm an toàn"
+  },
+  "2-18": {
+    "icon": "handshake",
+    "tone": "blue",
+    "badge": "Dẫn đường"
+  },
+  "2-19": {
+    "icon": "triangle-alert",
+    "tone": "red",
+    "badge": "Cảnh báo"
+  },
+  "2-20": {
+    "icon": "megaphone",
+    "tone": "amber",
+    "badge": "Từ chối"
+  },
+  "2-21": {
+    "icon": "shield-check",
+    "tone": "blue",
+    "badge": "Ghi nhớ"
+  }
+};
+
+function renderBookArt(lesson, p, idx) {
+  const container = $("bookArt");
+  if (!container) return;
+
+  const captionText = p.leftTitle && !isPlaceholder(p.leftTitle) ? p.leftTitle : "";
+  const captionHtml = captionText ? `<span class="art-caption">${esc(captionText)}</span>` : "";
+
+  if (p.imageUrl && String(p.imageUrl).trim()) {
+    container.innerHTML = `<img src="${esc(p.imageUrl)}" alt="${esc(p.rightTitle)}" class="media-real-img" />${captionHtml}`;
+    return;
+  }
+
+  const key = `${lesson.id}-${idx}`;
+  const meta = PAGE_ICON_MAP[key] || { icon: "book-open", tone: "blue", badge: "Minh họa" };
+  const hasLucide = !!(window.lucide && typeof window.lucide.createIcons === "function");
+
+  container.innerHTML = `
+    <div class="icon-scene tone-${esc(meta.tone)}">
+      <span class="icon-deco d1" aria-hidden="true"></span>
+      <span class="icon-deco d2" aria-hidden="true"></span>
+      <span class="icon-deco d3" aria-hidden="true"></span>
+      <div class="icon-halo" aria-hidden="true">
+        ${hasLucide
+          ? `<i data-lucide="${esc(meta.icon)}"></i>`
+          : `<span class="icon-fallback-emoji">${esc(p.icon || "📘")}</span>`}
+      </div>
+      <span class="icon-scene-badge">${esc(meta.badge)}</span>
+    </div>
+    ${captionHtml}
+  `;
+
+  if (hasLucide) {
+    try { window.lucide.createIcons({ root: container }); } catch (e) {}
+  }
+}
 
 /* ---------------- Tiện ích ---------------- */
 function esc(value) {
@@ -111,10 +431,11 @@ function initSiteInfo() {
     </div>`;
 }
 
-/* ---------------- Cỡ chữ & tương phản ---------------- */
+/* ---------------- Cỡ chữ & Dark Mode ---------------- */
 function applyFontStep(step) {
   step = Math.min(Math.max(step, 0), 4);
-  document.documentElement.style.fontSize = (100 + step * 12.5) + "%";
+  const basePct = 93.75;
+  document.documentElement.style.fontSize = (basePct + step * 12.5) + "%";
   document.documentElement.dataset.fontStep = step;
   writeStore(STORE_FONT, String(step));
   $("fontDownBtn").disabled = step === 0;
@@ -124,7 +445,7 @@ function applyContrast(on) {
   document.body.classList.toggle("hc", on);
   const btn = $("contrastBtn");
   btn.setAttribute("aria-pressed", String(on));
-  btn.setAttribute("aria-label", on ? "Tắt chế độ tương phản cao" : "Bật chế độ tương phản cao");
+  btn.setAttribute("aria-label", on ? "Tắt chế độ nền tối tương phản cao" : "Bật chế độ nền tối tương phản cao");
   writeStore(STORE_CONTRAST, on ? "1" : "0");
 }
 function initA11yTools() {
@@ -158,8 +479,9 @@ function route() {
 
   if (tab === "lesson") {
     const idx = parts[1] !== undefined ? clampIdx(parts[1]) : currentLessonIdx;
-    renderLesson(idx);
-    setPart(parts[2] === "book" ? "book" : "theory", false);
+    const targetPart = parts[2] === "book" ? "book" : "theory";
+    renderLesson(idx, false);
+    setPart(targetPart, false);
   } else if (tab === "practice") {
     const idx = parts[1] !== undefined ? clampIdx(parts[1]) : currentLessonIdx;
     renderPractice(idx);
@@ -193,7 +515,7 @@ function showTab(tab) {
   firstRoute = false;
 }
 
-/* ---------------- Trang chủ (Tìm cả tên bài, hoạt động, nội dung giáo án & trang sách) ---------------- */
+/* ---------------- Trang chủ ---------------- */
 function lessonMatches(l, kw) {
   if (normalize(l.grade).includes(kw)) return true;
   if (normalize(l.title).includes(kw)) return true;
@@ -322,7 +644,7 @@ function renderTheorySection(sec) {
   return `<article class="theory-block-card"><h4>${esc(sec.heading)}</h4>${inner}</article>`;
 }
 
-function renderLesson(idx) {
+function renderLesson(idx, renderArtNow = true) {
   const lessons = getLessons();
   if (!lessons.length) return;
   currentLessonIdx = idx;
@@ -341,7 +663,6 @@ function renderLesson(idx) {
     ? `<a href="${esc(pdf)}" target="_blank" rel="noopener" class="btn-outline">📥 Tải giáo án PDF</a>`
     : "";
 
-  // Thông tin chung bài học (Đối tượng, Thời lượng, Đồ dùng)
   const metaCards = [];
   if (lesson.audience) metaCards.push(`<div class="meta-card"><span class="meta-label">Đối tượng</span>${esc(lesson.audience)}</div>`);
   if (lesson.duration) metaCards.push(`<div class="meta-card"><span class="meta-label">Thời lượng</span>${esc(lesson.duration)}</div>`);
@@ -351,7 +672,7 @@ function renderLesson(idx) {
 
   $("theoryContentArea").innerHTML = (lesson.theory || []).map(renderTheorySection).join("");
 
-  renderPage(0);
+  renderPage(0, 0, renderArtNow);
 }
 
 function setPart(part, updateHash = true) {
@@ -365,14 +686,21 @@ function setPart(part, updateHash = true) {
   $("theoryBlock").hidden = isBook;
   $("flipbookBlock").hidden = !isBook;
 
-  if (!isBook) stopVoice();
+  if (!isBook) {
+    stopVoice();
+  } else {
+    const lesson = getLessons()[currentLessonIdx];
+    if (lesson && lesson.pages && lesson.pages[currentPage]) {
+      renderBookArt(lesson, lesson.pages[currentPage], currentPage);
+    }
+  }
 
   if (updateHash) {
     history.replaceState(null, "", `#lesson/${currentLessonIdx}${isBook ? "/book" : ""}`);
   }
 }
 
-function renderPage(idx, direction = 0) {
+function renderPage(idx, direction = 0, renderArtNow = true) {
   const lesson = getLessons()[currentLessonIdx];
   const pages = lesson.pages || [];
   if (!pages.length) return;
@@ -380,10 +708,11 @@ function renderPage(idx, direction = 0) {
   const p = pages[idx];
   currentPage = idx;
 
-  const caption = p.leftTitle && !isPlaceholder(p.leftTitle) ? `<span class="art-caption">${esc(p.leftTitle)}</span>` : "";
-  $("bookArt").innerHTML = p.imageUrl
-    ? `<img src="${esc(p.imageUrl)}" alt="${esc(p.rightTitle)}" class="media-real-img" />${caption}`
-    : `<span class="art-icon" aria-hidden="true">${esc(p.icon || "📘")}</span>${caption}`;
+  if (renderArtNow && currentPart === "book") {
+    renderBookArt(lesson, p, idx);
+  } else if (!renderArtNow) {
+    $("bookArt").innerHTML = "";
+  }
 
   const scriptText = stripTag(p.script);
   $("pageTag").textContent = p.label || `Trang ${idx + 1} / ${total}`;
@@ -391,7 +720,6 @@ function renderPage(idx, direction = 0) {
   $("pageScript").textContent = scriptText || "Nội dung trang này đang được cập nhật.";
   $("pageScript").classList.toggle("muted-note", !scriptText);
 
-  // Chữ nổi Braille
   const brailleText = String(p.braille || "").trim();
   $("brailleWrap").hidden = !brailleText;
   $("pageBraille").textContent = brailleText;
@@ -425,7 +753,7 @@ function goToPage(target, autoPlay = false) {
   if (target < 0 || target >= total || target === currentPage) return;
   const dir = target > currentPage ? 1 : -1;
   stopVoice();
-  renderPage(target, dir);
+  renderPage(target, dir, true);
   if (autoPlay) playPageVoice();
 }
 function changePage(delta) { goToPage(currentPage + delta); }
