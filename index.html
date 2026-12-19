@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=svg2" />
+  <link rel="stylesheet" href="style.css?v=svg3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
@@ -172,6 +172,8 @@
       <h2 class="section-heading" id="practiceHeading" tabindex="-1">Thực hành và ôn tập</h2>
       <p class="section-sub">Chọn bài, làm hoạt động cùng bé, rồi tích vào những việc bé đã làm được.</p>
 
+      <div class="overall-progress" id="overallProgress" aria-live="polite"></div>
+
       <div class="pills-wrap" id="practicePills" role="group" aria-label="Chọn bài thực hành"></div>
 
       <div id="practiceActivityBox" class="practice-activity-box"></div>
@@ -188,6 +190,10 @@
           <button type="button" class="btn-link" id="resetChecklistBtn">Làm lại từ đầu</button>
         </div>
       </div>
+
+      <div id="practiceQuizArea"></div>
+
+      <div id="practiceNotesArea"></div>
 
       <div id="practiceExtraFormArea"></div>
 
@@ -223,7 +229,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=3"></script>
-  <script src="script.js?v=svg2"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=svg3"></script>
 </body>
 </html>
