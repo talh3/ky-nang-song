@@ -5,6 +5,7 @@
    ========================================================================= */
 
 const STORE_CHECKS = "kns_grade1_checks";
+const STORE_NOTES = "kns_grade1_notes";
 const STORE_FONT = "kns_font_step";
 const STORE_CONTRAST = "kns_contrast";
 
@@ -194,9 +195,11 @@ function initSiteInfo() {
     $("homeTeamTitle").textContent = cfg.teamName;
     $("footerTeamName").textContent = cfg.teamName;
   }
-  const members = Array.isArray(cfg.teamMembers) ? cfg.teamMembers : [];
+  const members = (Array.isArray(cfg.teamMembers) ? cfg.teamMembers : [])
+    .map(m => String(m).replace(/^\s*Thành viên\s*(số\s*)?\d+\s*[:\-–.]\s*/i, "").trim())
+    .filter(Boolean);
   $("homeMembersChips").innerHTML = members.map(m => `<li>${esc(m)}</li>`).join("");
-  $("footerMembersList").textContent = members.length ? `Thành viên: ${members.join(" • ")}` : "";
+  $("footerMembersList").textContent = members.join(" • ");
 
   const practiceUrl = safeUrl(cfg.formPracticeEmbedUrl);
   $("practiceExtraFormArea").innerHTML = practiceUrl ? `
@@ -731,11 +734,28 @@ function renderPractice(idx) {
 
   renderPills("practicePills", idx, "practice");
 
+  stopPracticeVoice();
+  const extra = (typeof PRACTICE_EXTRAS !== "undefined" && PRACTICE_EXTRAS[lesson.id]) || null;
+  const list = (arr, tag) => arr && arr.length ? `<${tag}>${arr.map(t => `<li>${esc(t)}</li>`).join("")}</${tag}>` : "";
   $("practiceActivityBox").innerHTML = `
-    <h3>Hoạt động cùng bé: ${esc(lesson.title)}</h3>
+    <div class="pa-head">
+      <h3>Hoạt động cùng bé: ${esc(lesson.title)}</h3>
+      ${extra && extra.time ? `<span class="pa-time">⏱ ${esc(extra.time)}</span>` : ""}
+    </div>
     ${isPlaceholder(lesson.practiceActivity)
       ? `<p class="muted-note">Nội dung hoạt động đang được cập nhật.</p>`
-      : `<p>${esc(lesson.practiceActivity)}</p>`}`;
+      : `<p>${esc(lesson.practiceActivity)}</p>`}
+    ${extra ? `
+      <button type="button" class="btn-outline pa-listen" id="practiceListenBtn" aria-pressed="false">🔊 Nghe hướng dẫn các bước</button>
+      <div class="pa-cols">
+        <div class="pa-card"><h4>🧰 Chuẩn bị</h4>${list(extra.materials, "ul")}</div>
+        <div class="pa-card"><h4>👣 Các bước thực hiện</h4>${list(extra.steps, "ol")}</div>
+      </div>
+      <div class="pa-card pa-tip"><h4>💡 Lưu ý cho thầy cô, phụ huynh</h4>${list(extra.tips, "ul")}</div>` : ""}`;
+
+  renderOverallProgress();
+  renderQuiz(lesson, extra);
+  renderNotes(lesson);
 
   const rows = $("practiceChecklistRows");
   rows.innerHTML = lesson.checklist.map((text, i) => {
@@ -771,6 +791,7 @@ function onChecklistChange(e) {
   row.classList.toggle("checked", input.checked);
   row.querySelector(".check-square").textContent = input.checked ? "✓" : "";
   updateChecklistProgress(getLessons()[currentLessonIdx]);
+  renderOverallProgress();
 }
 
 function resetChecklist() {
@@ -779,6 +800,95 @@ function resetChecklist() {
   lesson.checklist.forEach((_, i) => { delete checklistDoneMap[checkKey(lesson, i)]; });
   writeStore(STORE_CHECKS, checklistDoneMap);
   renderPractice(currentLessonIdx);
+}
+
+
+/* ---------------- Thực hành: nghe hướng dẫn, ôn tập nhanh, ghi chú, tiến độ chung ---------------- */
+let notesMap = readJSON(STORE_NOTES, {});
+
+function stopPracticeVoice() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  const b = $("practiceListenBtn");
+  if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "🔊 Nghe hướng dẫn các bước"; }
+}
+
+function togglePracticeVoice() {
+  const btn = $("practiceListenBtn");
+  if (!btn) return;
+  if (btn.getAttribute("aria-pressed") === "true") { stopPracticeVoice(); return; }
+  const lesson = getLessons()[currentLessonIdx];
+  const extra = PRACTICE_EXTRAS[lesson.id];
+  if (!extra || !("speechSynthesis" in window)) { alert("Thiết bị chưa hỗ trợ đọc tự động."); return; }
+  stopVoice();
+  const text = "Các bước thực hiện. " + extra.steps.map((t, i) => `Bước ${i + 1}. ${t}`).join(" ");
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "vi-VN";
+  u.rate = currentRate || 1;
+  const v = window.speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang));
+  if (v) u.voice = v;
+  u.onend = u.onerror = () => stopPracticeVoice();
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+  btn.setAttribute("aria-pressed", "true");
+  btn.textContent = "⏹ Dừng nghe";
+}
+
+function renderOverallProgress() {
+  const lessons = getLessons();
+  let done = 0, total = 0, full = 0;
+  lessons.forEach(l => { const p = lessonProgress(l); done += p.done; total += p.total; if (p.total && p.done === p.total) full++; });
+  const box = $("overallProgress");
+  if (box) box.innerHTML = `Tiến độ chung: <strong>${done}/${total}</strong> việc • <strong>${full}/${lessons.length}</strong> bài hoàn thành`;
+}
+
+function renderQuiz(lesson, extra) {
+  const area = $("practiceQuizArea");
+  if (!extra || !extra.quiz || !extra.quiz.length) { area.innerHTML = ""; return; }
+  area.innerHTML = `
+    <div class="quiz-box">
+      <h3>🧠 Ôn tập nhanh (${extra.quiz.length} câu)</h3>
+      <p class="section-sub">Thầy cô hoặc phụ huynh đọc câu hỏi, bé chọn đáp án.</p>
+      ${extra.quiz.map((q, qi) => `
+        <fieldset class="quiz-q" data-q="${qi}">
+          <legend>Câu ${qi + 1}. ${esc(q.q)}</legend>
+          <div class="quiz-opts">
+            ${q.options.map((o, oi) => `<button type="button" class="quiz-opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join("")}
+          </div>
+          <p class="quiz-fb" aria-live="polite"></p>
+        </fieldset>`).join("")}
+    </div>`;
+}
+
+function onQuizClick(e) {
+  const btn = e.target.closest(".quiz-opt");
+  if (!btn) return;
+  const lesson = getLessons()[currentLessonIdx];
+  const q = PRACTICE_EXTRAS[lesson.id].quiz[+btn.dataset.q];
+  const fs = btn.closest(".quiz-q");
+  const ok = +btn.dataset.o === q.answer;
+  fs.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("wrong"));
+  btn.classList.add(ok ? "right" : "wrong");
+  const fb = fs.querySelector(".quiz-fb");
+  fb.className = "quiz-fb " + (ok ? "ok" : "no");
+  fb.textContent = ok ? `✓ Đúng rồi! ${q.why}` : "✗ Chưa đúng, bé thử lại nhé.";
+  if (ok) fs.querySelectorAll(".quiz-opt").forEach(b => { b.disabled = true; });
+}
+
+function renderNotes(lesson) {
+  const key = `g1_b${lesson.id}`;
+  $("practiceNotesArea").innerHTML = `
+    <div class="notes-box">
+      <label for="practiceNotes"><strong>📝 Ghi chú của thầy cô, phụ huynh</strong></label>
+      <p class="section-sub">Ghi lại bé làm tốt ở đâu, cần luyện thêm gì. Ghi chú được lưu ngay trên thiết bị này.</p>
+      <textarea id="practiceNotes" rows="3" data-key="${esc(key)}" placeholder="Ví dụ: Bé còn quên khóa vòi nước, lần sau nhắc thêm...">${esc(notesMap[key] || "")}</textarea>
+    </div>`;
+}
+
+function onNotesInput(e) {
+  const ta = e.target.closest("#practiceNotes");
+  if (!ta) return;
+  notesMap[ta.dataset.key] = ta.value;
+  writeStore(STORE_NOTES, notesMap);
 }
 
 /* ---------------- Gắn sự kiện ---------------- */
@@ -824,6 +934,9 @@ function bindEvents() {
 
   $("practiceChecklistRows").addEventListener("change", onChecklistChange);
   $("resetChecklistBtn").addEventListener("click", resetChecklist);
+  $("practiceActivityBox").addEventListener("click", e => { if (e.target.closest("#practiceListenBtn")) togglePracticeVoice(); });
+  $("practiceQuizArea").addEventListener("click", onQuizClick);
+  $("practiceNotesArea").addEventListener("input", onNotesInput);
 
   document.addEventListener("keydown", (e) => {
     if (!$("sec-lesson").classList.contains("active") || currentPart !== "book") return;
