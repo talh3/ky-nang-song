@@ -1,21 +1,16 @@
 // =========================================================================
 // FILE CẤU HÌNH NỘI DUNG – NHÓM 1 CẨM NANG KỸ NĂNG SỐNG (KHỐI 1)
-// Dữ liệu gồm 3 cuốn sách đầy đủ (chữ in thường + chữ nổi Braille Unicode
-// tiếng Việt bậc 0 theo Thông tư 15/2019/TT-BGDĐT & Sao Mai Center).
-// - Muốn gắn ảnh minh họa: đặt file vào thư mục images/ và điền imageUrl.
-// - Muốn gắn giọng thu âm: đặt file .mp3 vào thư mục audio/ khớp audioUrl.
-// - Muốn gắn PDF giáo án: dán link Drive vào drivePdfUrl.
 // =========================================================================
 
 const SITE_CONFIG = {
   "siteTitle": "Cẩm Nang Kỹ Năng Sống",
   "teamName": "Nhóm 1 – Cẩm Nang Kỹ Năng Sống",
   "teamMembers": [
-    "Thành viên 1: Tăng Ngọc Thủy Tiên (Nhóm trưởng)",
-    "Thành viên 2: Nguyễn Ngọc Tâm Anh",
-    "Thành viên 3: Trần Bảo Duy",
-    "Thành viên 4: Nguyễn Kim Hùng",
-    "Thành viên 5: Nguyễn Đặng Kim Ngân"
+    "Tăng Ngọc Thủy Tiên (Nhóm trưởng)",
+    "Nguyễn Ngọc Tâm Anh",
+    "Trần Bảo Duy",
+    "Nguyễn Kim Hùng",
+    "Nguyễn Đặng Kim Ngân"
   ],
   "formPracticeEmbedUrl": "",
   "formQaEmbedUrl": ""
