@@ -712,10 +712,10 @@ h2:focus, h3:focus { outline: none; }
   object-fit: contain;
 }
 
-/* Cách 2: SVG vẽ bằng JS */
+/* Cách 2 nâng cấp: SVG chi tiết (viewBox 360x260) + Phóng to */
 .svg-art-wrap {
   width: 100%;
-  max-width: 260px;
+  max-width: 312px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -725,9 +725,77 @@ h2:focus, h3:focus { outline: none; }
   width: 100%;
   height: auto;
   display: block;
+  border-radius: 14px;
+  border: 1.5px solid rgba(30, 95, 148, 0.16);
+  box-shadow: 0 4px 14px rgba(30, 95, 148, 0.1);
+}
+.svg-zoom-trigger {
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 14px;
+  cursor: zoom-in;
+  display: block;
+  transition: transform 0.15s ease;
+}
+.svg-zoom-trigger:hover { transform: scale(1.015); }
+.svg-zoom-btn {
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.svg-zoom-btn:hover { background: var(--bg-card); border-color: var(--primary); }
+
+/* Hộp xem hình phóng to */
+.art-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.art-modal-card {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 2px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+.art-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--primary-ink);
+  font-size: 0.98rem;
+}
+.art-modal-close {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-card);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+.art-modal-close:hover { background: var(--accent); color: #1B2536; border-color: var(--accent-border); }
+.art-modal-body svg {
+  width: 100%;
+  height: auto;
+  display: block;
   border-radius: 12px;
-  border: 1.5px solid rgba(30, 95, 148, 0.14);
-  box-shadow: 0 3px 10px rgba(30, 95, 148, 0.08);
 }
 
 .book-text {
@@ -1116,7 +1184,8 @@ body.hc .stage-time {
 body.hc .hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); }
 body.hc .book { background: #1E293B; border-color: #475569; }
 body.hc .book-art { background: #0F172A; border-color: #334155; }
-body.hc .svg-art-wrap svg { border-color: #475569; }
+body.hc .svg-art-wrap svg { border-color: #475569; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45); }
+body.hc .svg-zoom-btn { background: #182234; color: #93C5FD; border-color: #475569; }
 body.hc .practice-activity-box { background: #1E293B; border-color: #475569; }
 body.hc .braille-box { background: #0F172A; border-color: #60A5FA; color: #F8FAFC; }
 body.hc .meta-card,
