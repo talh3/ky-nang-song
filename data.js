@@ -1100,3 +1100,77 @@ const GRADE1_LESSONS = [
     ]
   }
 ];
+
+
+// =========================================================================
+// NỘI DUNG BỔ SUNG CHO TAB THỰC HÀNH (khóa = id bài học)
+// materials: đồ dùng • steps: các bước • tips: lưu ý cho thầy cô/phụ huynh • quiz: ôn tập nhanh
+// =========================================================================
+const PRACTICE_EXTRAS = {
+  0: {
+    time: "15 phút",
+    materials: ["Bồn rửa tay có vòi nước", "Chai xà phòng loại bơm", "Khăn lau tay khô, sạch", "Đồng hồ hoặc người đếm nhịp thành tiếng"],
+    steps: [
+      "Cho bé dùng tay dò tìm vị trí vòi nước, chai xà phòng và khăn lau.",
+      "Mở vòi làm ướt hai bàn tay, ấn 1–2 lần xà phòng.",
+      "Chà lòng bàn tay, mu bàn tay và kẽ ngoài, mỗi bước đếm \"1, 2, 3, 4, 5\".",
+      "Miết kẽ trong, chà mặt ngoài các ngón, xoay ngón cái và đầu ngón tay.",
+      "Chà cổ tay, xả sạch bọt rồi khóa chặt vòi nước.",
+      "Lau khô từng ngón tay, kẽ ngón và cả bàn tay.",
+      "Chơi trò gọi tên: người lớn nói một vị trí trên bàn tay, bé chỉ và nói cách làm sạch."
+    ],
+    tips: [
+      "Với bé chưa quen, hãy để tay bé đặt lên tay mình và làm cùng từng động tác (tay trên tay).",
+      "Luôn để chai xà phòng và khăn ở đúng một chỗ để bé nhớ vị trí.",
+      "Lau sàn quanh bồn nếu bị ướt để bé không trượt ngã."
+    ],
+    quiz: [
+      { q: "Mỗi lần rửa tay cần chà tay ít nhất bao lâu?", options: ["Khoảng 5 giây", "Tối thiểu 30 giây", "Chỉ cần xả nước là đủ"], answer: 1, why: "Chà đủ thời gian mới làm sạch được kẽ ngón và đầu ngón tay." },
+      { q: "Sau khi xả sạch bọt xà phòng, bé cần làm gì?", options: ["Vẩy tay cho khô rồi bỏ đi", "Khóa chặt vòi và lau khô tay bằng khăn sạch", "Để vòi chảy tiếp"], answer: 1, why: "Khóa vòi tiết kiệm nước, lau khô giúp tay sạch hơn." },
+      { q: "Lúc nào bé nên rửa tay?", options: ["Trước khi ăn và sau khi đi vệ sinh", "Chỉ khi thấy tay bẩn nhìn thấy được", "Chỉ vào buổi sáng"], answer: 0, why: "Tay có thể dính vi khuẩn mà bé không thể nhìn thấy hoặc cảm nhận." }
+    ]
+  },
+  1: {
+    time: "12 phút",
+    materials: ["Hộp kín có lỗ cho tay vào", "Bông gòn, khối gỗ, giấy nhám, viên bi, quả bóng", "Lọ kín đựng vỏ cam, lá bạc hà, xà phòng", "Khăn bịt hộp hoặc tấm vải che"],
+    steps: [
+      "Chia bé thành từng cặp, một bé thò tay vào hộp kín.",
+      "Bé dùng xúc giác nói chất liệu, hình dạng, to – nhỏ của đồ vật.",
+      "Bạn còn lại đoán tên đồ vật rồi hai bé kiểm tra cùng nhau.",
+      "Đổi vai cho nhau chơi lượt mới.",
+      "Thử thách tiếp: đoán hướng phát ra âm thanh (trái, phải, trước, sau).",
+      "Thử thách cuối: ngửi lọ kín và đoán mùi (vỏ cam, bạc hà, xà phòng)."
+    ],
+    tips: [
+      "Mỗi lần chỉ cho bé tiếp xúc với đồ an toàn, không có cạnh sắc hoặc vật nhỏ dễ nuốt.",
+      "Không cho bé nếm bất cứ thứ gì nếu chưa có người lớn cho phép.",
+      "Khen bé khi mô tả được bằng lời, không chỉ khi đoán đúng."
+    ],
+    quiz: [
+      { q: "Nếu ngửi thấy mùi khói khét hoặc mùi gas, bé nên làm gì?", options: ["Lại gần ngửi kỹ hơn", "Tránh xa và báo ngay cho người lớn", "Bỏ qua vì mùi không nguy hiểm"], answer: 1, why: "Đây là mùi cảnh báo nguy hiểm, cần người lớn xử lý." },
+      { q: "Mỗi ô chữ nổi Braille có bao nhiêu chấm nổi?", options: ["4 chấm", "6 chấm", "10 chấm"], answer: 1, why: "Mỗi ô Braille gồm 6 vị trí chấm nổi, xếp 2 cột × 3 hàng." },
+      { q: "Với đồ vật hoặc thức ăn lạ, bé được phép nếm khi nào?", options: ["Khi tò mò", "Khi bạn bảo nếm thử", "Chỉ khi người lớn cho phép"], answer: 2, why: "Có những thứ trông bình thường nhưng không an toàn khi cho vào miệng." }
+    ]
+  },
+  2: {
+    time: "12 phút",
+    materials: ["Khoảng sân hoặc hành lang rộng, sàn không trơn", "Vạch kẻ đường làm bằng băng keo hoặc thảm", "Thẻ ghi họ tên, địa chỉ, số điện thoại của bố/mẹ để bé luyện đọc", "Một bạn hoặc thầy cô đóng vai người dẫn đường, bảo vệ"],
+    steps: [
+      "Tình huống 1 – Qua đường: bé dừng lại, lắng nghe tiếng xe, chỉ đi khi an toàn và đi trên vạch kẻ.",
+      "Tập dẫn đường: bé nắm nhẹ khuỷu tay hoặc vai người dẫn rồi bước cùng nhịp.",
+      "Tình huống 2 – Bị lạc: bé đứng yên, giữ bình tĩnh, đọc rõ họ tên, địa chỉ và số điện thoại bố/mẹ cho bảo vệ.",
+      "Tình huống 3 – Cái chạm không an toàn: bé gạt tay, lùi lại, hô to \"Không được!\" rồi chạy về phía đông người.",
+      "Cả nhóm nhắc lại các quy tắc: Dừng lại – Lắng nghe, tránh nóng, tránh điện, tránh sắc nhọn."
+    ],
+    tips: [
+      "Chỉ đóng vai trong không gian quen thuộc, không đóng vai ngoài đường thật.",
+      "Chỉ nói về vùng riêng tư bằng từ ngữ đơn giản, bình tĩnh, tránh làm bé sợ.",
+      "Nhắc bé luôn có ít nhất 2–3 người lớn đáng tin để nhờ giúp đỡ."
+    ],
+    quiz: [
+      { q: "Trước khi sang đường, bé cần làm gì đầu tiên?", options: ["Chạy thật nhanh", "Dừng lại và lắng nghe tiếng xe", "Buông tay người dẫn đường"], answer: 1, why: "Nguyên tắc \"Dừng lại – Lắng nghe\" giúp bé nhận biết xe đang đến." },
+      { q: "Khi bị lạc, bé nên làm gì?", options: ["Tự đi tìm đường về", "Bình tĩnh, đọc họ tên, địa chỉ, số điện thoại bố/mẹ cho bảo vệ", "Đi theo bất kỳ người nào mời"], answer: 1, why: "Biết thông tin liên lạc giúp người lớn tin cậy đưa bé về với gia đình." },
+      { q: "Nếu có người chạm vào bé theo cách làm bé khó chịu, bé nên làm gì?", options: ["Im lặng chịu đựng", "Gạt tay, hô \"Không được!\" và chạy về chỗ đông người", "Giữ bí mật không kể với ai"], answer: 1, why: "Bé có quyền từ chối và cần kể ngay cho người lớn đáng tin." }
+    ]
+  }
+};
