@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Cẩm nang kỹ năng sống dành cho trẻ em khiếm thị: giáo án, sách nói tương tác kèm chữ nổi Braille và bảng kiểm thực hành." />
   <meta name="theme-color" content="#1E5F94" />
-  <title>Cẩm Nang Kỹ Năng Sống - Khối 1</title>
+  <title>Cẩm Nang Kỹ Năng Sống - Khối 1 (SVG Chi tiết)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=icon" />
+  <link rel="stylesheet" href="style.css?v=svg2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
@@ -40,7 +40,7 @@
       <div class="a11y-tools" role="group" aria-label="Tùy chỉnh hiển thị">
         <button type="button" class="tool-btn" id="fontDownBtn" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
         <button type="button" class="tool-btn" id="fontUpBtn" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
-        <button type="button" class="tool-btn" id="contrastBtn" aria-pressed="false" aria-label="Bật chế độ tương phản cao" title="Tương phản cao">◐</button>
+        <button type="button" class="tool-btn" id="contrastBtn" aria-pressed="false" aria-label="Bật chế độ nền tối tương phản cao" title="Chế độ tối">◐</button>
       </div>
     </div>
   </header>
@@ -212,8 +212,18 @@
       <div class="footer-members" id="footerMembersList"></div>
     </div>
   </footer>
+  <!-- Hộp phóng to hình minh họa SVG -->
+  <div class="art-modal" id="artModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle" hidden>
+    <div class="art-modal-card">
+      <div class="art-modal-head">
+        <strong id="artModalTitle">Hình minh họa</strong>
+        <button type="button" class="art-modal-close" id="artModalClose" aria-label="Đóng hình phóng to">✕</button>
+      </div>
+      <div class="art-modal-body" id="artModalBody"></div>
+    </div>
+  </div>
 
   <script src="data.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=svg2"></script>
 </body>
 </html>
