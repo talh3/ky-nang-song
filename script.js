@@ -1,18 +1,19 @@
 /* =========================================================================
    CẨM NANG KỸ NĂNG SỐNG – KHỐI 1
-   Nội dung (tên nhóm, bài học, audio...) vẫn sửa trong data.js.
+   Nội dung (tên nhóm, 3 bài học, giáo án, sách nói, chữ Braille, audio...)
+   đều được cấu hình tập trung trong file data.js.
    ========================================================================= */
 
-const STORE_CHECKS = "kns_grade1_checks";   // giữ nguyên key cũ để không mất dấu tích đã lưu
+const STORE_CHECKS = "kns_grade1_checks";
 const STORE_FONT = "kns_font_step";
 const STORE_CONTRAST = "kns_contrast";
 
 let currentLessonIdx = 0;
 let currentPage = 0;
-let currentPart = "theory";      // "theory" | "book"
+let currentPart = "theory";
 let currentRate = 1.0;
 let isPlaying = false;
-let playToken = 0;               // tăng mỗi lần dừng/phát để huỷ các callback cũ
+let playToken = 0;
 let synthTimer = null;
 let firstRoute = true;
 
@@ -30,12 +31,10 @@ function safeUrl(url) {
   return /^https?:\/\//i.test(String(url || "").trim()) ? String(url).trim() : "";
 }
 
-// Nội dung dạng "[Khung chờ ...]" là chỗ trống chưa điền
 function isPlaceholder(text) {
   return /^\s*\[[\s\S]*\]\s*$/.test(String(text || ""));
 }
 
-// Bỏ nhãn "[Khung lời thoại ...]" ở đầu câu, giữ phần chữ thật phía sau
 function stripTag(text) {
   return String(text || "").replace(/^\s*\[[^\]]*\]\s*/, "").trim();
 }
@@ -53,7 +52,7 @@ function readJSON(key, fallback) {
 }
 function writeStore(key, value) {
   try { localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value)); }
-  catch (e) { /* trình duyệt chặn lưu: bỏ qua */ }
+  catch (e) { /* bỏ qua nếu trình duyệt chặn localStorage */ }
 }
 
 let checklistDoneMap = readJSON(STORE_CHECKS, {});
@@ -69,9 +68,14 @@ function clampIdx(i) {
 }
 function checkKey(lesson, idx) { return `g1_b${lesson.id}_s${idx}`; }
 function lessonProgress(lesson) {
-  const total = lesson.checklist.length;
-  const done = lesson.checklist.filter((_, i) => checklistDoneMap[checkKey(lesson, i)]).length;
+  const total = Array.isArray(lesson.checklist) ? lesson.checklist.length : 0;
+  const done = total ? lesson.checklist.filter((_, i) => checklistDoneMap[checkKey(lesson, i)]).length : 0;
   return { done, total };
+}
+
+function setAudioStatus(msg) {
+  const el = $("audioStatus");
+  if (el) el.textContent = msg || "";
 }
 
 /* ---------------- Thông tin nhóm & form nhúng ---------------- */
@@ -103,7 +107,7 @@ function initSiteInfo() {
     <div class="empty-state">
       <div class="empty-ico" aria-hidden="true">💬</div>
       <h3>Mục hỏi đáp sắp mở</h3>
-      <p>Nhóm đang chuẩn bị biểu mẫu để nhận câu hỏi và góp ý. Bạn vui lòng quay lại sau nhé.</p>
+      <p>Nhóm đang chuẩn bị biểu mẫu để nhận câu hỏi và góp ý. Bạn có thể dán link Google Form hoặc Padlet vào biến <code>formQaEmbedUrl</code> trong <strong>data.js</strong>.</p>
     </div>`;
 }
 
@@ -132,7 +136,7 @@ function initA11yTools() {
   $("contrastBtn").addEventListener("click", () => applyContrast(!document.body.classList.contains("hc")));
 }
 
-/* ---------------- Điều hướng bằng hash (#home, #lesson/0/book, #practice/1, #qa) ---------------- */
+/* ---------------- Điều hướng bằng hash ---------------- */
 const TAB_TITLES = {
   home: "Trang chủ",
   lesson: "Giáo án & Sách nói",
@@ -181,7 +185,6 @@ function showTab(tab) {
 
   window.scrollTo({ top: 0, behavior: "auto" });
 
-  // Chuyển focus vào tiêu đề để trình đọc màn hình đọc đúng trang mới (bỏ qua lần tải đầu)
   if (!firstRoute) {
     const headingId = { lesson: "currentLessonHeading", practice: "practiceHeading", qa: "qaHeading" }[tab];
     const target = headingId ? $(headingId) : $("main");
@@ -190,17 +193,32 @@ function showTab(tab) {
   firstRoute = false;
 }
 
-/* ---------------- Trang chủ ---------------- */
+/* ---------------- Trang chủ (Tìm cả tên bài, hoạt động, nội dung giáo án & trang sách) ---------------- */
+function lessonMatches(l, kw) {
+  if (normalize(l.grade).includes(kw)) return true;
+  if (normalize(l.title).includes(kw)) return true;
+  if (normalize(l.shortTitle).includes(kw)) return true;
+  if (normalize(l.activities).includes(kw)) return true;
+  if (normalize(`bai ${l.number}`).includes(kw)) return true;
+  if (normalize(l.materials).includes(kw)) return true;
+  if (Array.isArray(l.pages) && l.pages.some(p => normalize(p.rightTitle + " " + p.script).includes(kw))) return true;
+  if (Array.isArray(l.theory) && l.theory.some(sec => {
+    if (normalize(sec.heading).includes(kw)) return true;
+    if (sec.content && normalize(sec.content).includes(kw)) return true;
+    if (Array.isArray(sec.items) && sec.items.some(it => normalize(it).includes(kw))) return true;
+    if (Array.isArray(sec.stages) && sec.stages.some(st =>
+      normalize(st.heading).includes(kw) || (Array.isArray(st.items) && st.items.some(it => normalize(it).includes(kw)))
+    )) return true;
+    return false;
+  })) return true;
+  return false;
+}
+
 function filteredLessons() {
   const kw = normalize($("keywordSearchInput").value.trim());
   const lessons = getLessons();
   if (!kw) return lessons;
-  return lessons.filter(l =>
-    normalize(l.grade).includes(kw) ||
-    normalize(l.title).includes(kw) ||
-    normalize(l.activities).includes(kw) ||
-    normalize(`bai ${l.number}`).includes(kw)
-  );
+  return lessons.filter(l => lessonMatches(l, kw));
 }
 
 function renderLessonList(list) {
@@ -216,7 +234,7 @@ function renderLessonList(list) {
       <div class="empty-state wide">
         <div class="empty-ico" aria-hidden="true">🔎</div>
         <h3>Không tìm thấy bài phù hợp</h3>
-        <p>Thử từ khóa ngắn hơn, ví dụ "gấp áo" hoặc "gậy".</p>
+        <p>Thử từ khóa khác như "rửa tay", "braille", "ổ điện" hoặc "chiếc hộp bí mật".</p>
         <button type="button" class="btn-outline" id="emptyClearBtn">Xem tất cả bài</button>
       </div>`;
     $("emptyClearBtn").addEventListener("click", clearSearch);
@@ -227,12 +245,15 @@ function renderLessonList(list) {
     const { done, total } = lessonProgress(lesson);
     const pct = total ? Math.round(done / total * 100) : 0;
     const status = done === 0 ? "Chưa bắt đầu" : (done === total ? "Đã hoàn thành" : `Đã làm ${done}/${total} việc`);
+    const pageCount = Array.isArray(lesson.pages) ? lesson.pages.length : 0;
+    const dur = lesson.duration ? ` • ${esc(lesson.duration)}` : "";
     return `
       <a class="lesson-card" href="#lesson/${lesson.id}">
         <span class="lesson-num-circle" aria-hidden="true">${esc(lesson.number)}</span>
         <span class="lesson-card-body">
           <span class="lesson-card-title">${esc(lesson.title)}</span>
           <span class="lesson-card-sub">${esc(lesson.activities)}</span>
+          <span class="lesson-card-meta">${pageCount} trang sách (có Braille)${dur}</span>
           <span class="mini-progress" aria-hidden="true"><span style="width:${pct}%"></span></span>
           <span class="lesson-card-status">${status}</span>
         </span>
@@ -252,7 +273,7 @@ function clearSearch() {
   $("keywordSearchInput").focus();
 }
 
-/* ---------------- Thanh chọn bài (dùng chung cho Giáo án và Thực hành) ---------------- */
+/* ---------------- Thanh chọn bài ---------------- */
 function renderPills(containerId, activeIdx, hashPrefix) {
   $(containerId).innerHTML = getLessons().map(l => `
     <button type="button" class="pill ${l.id === activeIdx ? "active" : ""}" data-id="${l.id}"
@@ -269,14 +290,38 @@ function renderPills(containerId, activeIdx, hashPrefix) {
   });
 
   const active = $(containerId).querySelector(".pill.active");
-  if (active && active.scrollIntoView) {
-    // Chỉ cuộn ngang trong thanh chọn bài, không cuộn cả trang
+  if (active) {
     const wrap = $(containerId);
     wrap.scrollLeft = active.offsetLeft - (wrap.clientWidth - active.clientWidth) / 2;
   }
 }
 
 /* ---------------- Giáo án & Sách nói ---------------- */
+function renderTheorySection(sec) {
+  let inner = "";
+  if (Array.isArray(sec.items) && sec.items.length) {
+    inner += `<ul class="theory-list">${sec.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`;
+  }
+  if (Array.isArray(sec.stages) && sec.stages.length) {
+    inner += `<div class="stage-list">${sec.stages.map(st => `
+      <div class="stage-card">
+        <div class="stage-head">
+          <strong>${esc(st.heading)}</strong>
+          ${st.time ? `<span class="stage-time">${esc(st.time)}</span>` : ""}
+        </div>
+        ${Array.isArray(st.items) && st.items.length
+          ? `<ul class="theory-list">${st.items.map(it => `<li>${esc(it)}</li>`).join("")}</ul>`
+          : ""}
+      </div>`).join("")}</div>`;
+  }
+  if (sec.content) {
+    inner += isPlaceholder(sec.content)
+      ? `<p class="muted-note">Nội dung đang được cập nhật.</p>`
+      : `<p>${esc(sec.content)}</p>`;
+  }
+  return `<article class="theory-block-card"><h4>${esc(sec.heading)}</h4>${inner}</article>`;
+}
+
 function renderLesson(idx) {
   const lessons = getLessons();
   if (!lessons.length) return;
@@ -296,13 +341,15 @@ function renderLesson(idx) {
     ? `<a href="${esc(pdf)}" target="_blank" rel="noopener" class="btn-outline">📥 Tải giáo án PDF</a>`
     : "";
 
-  $("theoryContentArea").innerHTML = lesson.theory.map(sec => `
-    <article class="theory-block-card">
-      <h4>${esc(sec.heading)}</h4>
-      ${isPlaceholder(sec.content)
-        ? `<p class="muted-note">Nội dung đang được cập nhật.</p>`
-        : `<p>${esc(sec.content)}</p>`}
-    </article>`).join("");
+  // Thông tin chung bài học (Đối tượng, Thời lượng, Đồ dùng)
+  const metaCards = [];
+  if (lesson.audience) metaCards.push(`<div class="meta-card"><span class="meta-label">Đối tượng</span>${esc(lesson.audience)}</div>`);
+  if (lesson.duration) metaCards.push(`<div class="meta-card"><span class="meta-label">Thời lượng</span>${esc(lesson.duration)}</div>`);
+  if (lesson.materials) metaCards.push(`<div class="meta-card wide"><span class="meta-label">Đồ dùng chuẩn bị</span>${esc(lesson.materials)}</div>`);
+  $("theoryMetaArea").innerHTML = metaCards.join("");
+  $("theoryMetaArea").hidden = metaCards.length === 0;
+
+  $("theoryContentArea").innerHTML = (lesson.theory || []).map(renderTheorySection).join("");
 
   renderPage(0);
 }
@@ -327,7 +374,8 @@ function setPart(part, updateHash = true) {
 
 function renderPage(idx, direction = 0) {
   const lesson = getLessons()[currentLessonIdx];
-  const pages = lesson.pages;
+  const pages = lesson.pages || [];
+  if (!pages.length) return;
   const total = pages.length;
   const p = pages[idx];
   currentPage = idx;
@@ -338,10 +386,19 @@ function renderPage(idx, direction = 0) {
     : `<span class="art-icon" aria-hidden="true">${esc(p.icon || "📘")}</span>${caption}`;
 
   const scriptText = stripTag(p.script);
-  $("pageTag").textContent = `Trang ${idx + 1} / ${total}`;
+  $("pageTag").textContent = p.label || `Trang ${idx + 1} / ${total}`;
   $("pageTitle").textContent = p.rightTitle;
   $("pageScript").textContent = scriptText || "Nội dung trang này đang được cập nhật.";
   $("pageScript").classList.toggle("muted-note", !scriptText);
+
+  // Chữ nổi Braille
+  const brailleText = String(p.braille || "").trim();
+  $("brailleWrap").hidden = !brailleText;
+  $("pageBraille").textContent = brailleText;
+  $("braillePanel").hidden = true;
+  $("brailleToggleBtn").setAttribute("aria-expanded", "false");
+  $("brailleToggleBtn").textContent = "⠃ Hiện chữ Braille";
+  $("copyBrailleBtn").textContent = "📋 Chép mã Braille trang này";
 
   const card = $("bookCard");
   card.classList.remove("swap-next", "swap-prev");
@@ -353,12 +410,13 @@ function renderPage(idx, direction = 0) {
   $("prevBtn").disabled = idx === 0;
   $("nextBtn").disabled = idx === total - 1;
 
-  $("dotsContainer").innerHTML = pages.map((_, i) => `
+  $("dotsContainer").innerHTML = pages.map((pg, i) => `
     <button type="button" class="dot ${i === idx ? "active" : ""}" data-idx="${i}"
-            aria-label="Trang ${i + 1}" ${i === idx ? 'aria-current="true"' : ""}></button>`).join("");
+            aria-label="${esc(pg.label || ("Trang " + (i + 1)))}" ${i === idx ? 'aria-current="true"' : ""}></button>`).join("");
   $("dotsContainer").querySelectorAll(".dot").forEach(d =>
     d.addEventListener("click", () => goToPage(parseInt(d.dataset.idx, 10))));
 
+  setAudioStatus("");
   updatePlayButton();
 }
 
@@ -372,10 +430,72 @@ function goToPage(target, autoPlay = false) {
 }
 function changePage(delta) { goToPage(currentPage + delta); }
 
+/* ---------------- Sao chép & In bản Braille cả cuốn ---------------- */
+function copyCurrentBraille() {
+  const text = $("pageBraille").textContent || "";
+  if (!text) return;
+  const done = () => {
+    $("copyBrailleBtn").textContent = "✓ Đã chép mã Braille";
+    setTimeout(() => { $("copyBrailleBtn").textContent = "📋 Chép mã Braille trang này"; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); cb(); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function printFullBrailleBook() {
+  const lesson = getLessons()[currentLessonIdx];
+  const win = window.open("", "_blank");
+  if (!win) {
+    alert("Trình duyệt đang chặn cửa sổ bật lên. Bạn hãy cho phép pop-up rồi bấm lại nhé.");
+    return;
+  }
+  const rows = lesson.pages.map(pg => `
+    <section class="pg">
+      <div class="lbl">${esc(pg.label || "")}</div>
+      <h2>${esc(pg.rightTitle)}</h2>
+      <p class="plain">${esc(pg.script)}</p>
+      <p class="brl">${esc(pg.braille || "")}</p>
+    </section>
+  `).join("");
+  win.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8" />
+    <title>Bản in Braille – ${esc(lesson.title)}</title>
+    <style>
+      body { font-family: Arial, sans-serif; color: #000; padding: 20px; max-width: 820px; margin: 0 auto; }
+      h1 { font-size: 20px; margin-bottom: 4px; }
+      .sub { font-size: 13px; color: #444; margin-bottom: 18px; }
+      .pg { border: 1px solid #999; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; page-break-inside: avoid; }
+      .lbl { font-size: 12px; font-weight: bold; text-transform: uppercase; color: #1E5F94; }
+      h2 { font-size: 16px; margin: 4px 0 6px; }
+      .plain { font-size: 14px; white-space: pre-line; margin: 0 0 10px; }
+      .brl { font-size: 24px; line-height: 1.85; letter-spacing: 0.06em; white-space: pre-line; background: #f4f7fb; padding: 10px 12px; border-radius: 6px; margin: 0; }
+      @media print { .no-print { display: none; } .pg { border-color: #000; } .brl { background: none; border: 1px dashed #666; } }
+    </style></head><body>
+    <button class="no-print" onclick="window.print()" style="margin-bottom:14px;padding:8px 16px;font-weight:bold;cursor:pointer;">🖨️ In / Lưu PDF</button>
+    <h1>${esc(lesson.title)}</h1>
+    <p class="sub">Chữ in thường kèm mã Unicode Braille tiếng Việt bậc 0 (Thông tư 15/2019/TT-BGDĐT). Kiểm tra lại trước khi xuất in dập nổi.</p>
+    ${rows}
+  </body></html>`);
+  win.document.close();
+}
+
 /* ---------------- Âm thanh ---------------- */
 function updatePlayButton() {
+  const pg = getLessons()[currentLessonIdx]?.pages?.[currentPage];
+  const shortLbl = pg?.label ? pg.label.split("/")[0].trim().toLowerCase() : `trang ${currentPage + 1}`;
   $("playIcon").textContent = isPlaying ? "⏸" : "▶";
-  const label = isPlaying ? `Dừng trang ${currentPage + 1}` : `Nghe trang ${currentPage + 1}`;
+  const label = isPlaying ? `Dừng ${shortLbl}` : `Nghe ${shortLbl}`;
   $("playBtnText").textContent = label;
   $("playBtn").setAttribute("aria-label", label);
   $("playBtn").classList.toggle("playing", isPlaying);
@@ -389,12 +509,14 @@ function stopVoice() {
   try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (synthTimer) { clearTimeout(synthTimer); synthTimer = null; }
+  setAudioStatus("");
   updatePlayButton();
 }
 
 function onVoiceComplete(token) {
   if (token !== playToken) return;
   isPlaying = false;
+  setAudioStatus("");
   updatePlayButton();
   const total = getLessons()[currentLessonIdx].pages.length;
   if ($("autoFlipCheck").checked && currentPage < total - 1) {
@@ -405,10 +527,11 @@ function onVoiceComplete(token) {
   }
 }
 
-// Phương án 2: trình duyệt tự đọc lời thoại bằng giọng tiếng Việt (khi chưa có file mp3)
 function playSpeech(page, token) {
-  const text = stripTag(page.script);
+  const body = stripTag(page.script).replace(/\n+/g, ". ");
+  const text = [page.rightTitle, body].filter(Boolean).join(". ");
   if (!("speechSynthesis" in window) || !text) {
+    setAudioStatus("Thiết bị chưa hỗ trợ đọc tự động – đang phát âm báo.");
     playBeep(page.testNotes || [523.25, 659.25], token);
     return;
   }
@@ -422,11 +545,11 @@ function playSpeech(page, token) {
     if (token !== playToken) return;
     playBeep(page.testNotes || [523.25, 659.25], token);
   };
+  setAudioStatus("Chưa có file MP3 – đang đọc bằng giọng thiết bị.");
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
 }
 
-// Phương án 3 (cuối cùng): phát vài nốt nhạc báo hiệu
 function playBeep(notes, token) {
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -461,6 +584,7 @@ function playPageVoice() {
 
   if (!url) { fallback(); return; }
 
+  setAudioStatus("Đang phát file thu âm...");
   audioEl.src = url;
   audioEl.playbackRate = currentRate;
   audioEl.onended = () => onVoiceComplete(token);
@@ -560,6 +684,16 @@ function bindEvents() {
   document.querySelectorAll("[data-goto-part]").forEach(b =>
     b.addEventListener("click", () => { setPart(b.dataset.gotoPart); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
+  $("brailleToggleBtn").addEventListener("click", () => {
+    const panel = $("braillePanel");
+    const isHidden = panel.hidden;
+    panel.hidden = !isHidden;
+    $("brailleToggleBtn").setAttribute("aria-expanded", String(isHidden));
+    $("brailleToggleBtn").textContent = isHidden ? "⠃ Ẩn chữ Braille" : "⠃ Hiện chữ Braille";
+  });
+  $("copyBrailleBtn").addEventListener("click", copyCurrentBraille);
+  $("printBrailleBtn").addEventListener("click", printFullBrailleBook);
+
   $("prevBtn").addEventListener("click", () => changePage(-1));
   $("nextBtn").addEventListener("click", () => changePage(1));
   $("playBtn").addEventListener("click", togglePageVoice);
@@ -577,7 +711,6 @@ function bindEvents() {
   $("practiceChecklistRows").addEventListener("change", onChecklistChange);
   $("resetChecklistBtn").addEventListener("click", resetChecklist);
 
-  // Phím mũi tên chuyển trang khi đang ở Sách nói
   document.addEventListener("keydown", (e) => {
     if (!$("sec-lesson").classList.contains("active") || currentPart !== "book") return;
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
@@ -585,7 +718,6 @@ function bindEvents() {
     if (e.key === "ArrowLeft") changePage(-1);
   });
 
-  // Vuốt ngang trên điện thoại
   let touchX = null, touchY = null;
   const card = $("bookCard");
   card.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
@@ -600,7 +732,6 @@ function bindEvents() {
   window.addEventListener("hashchange", route);
   window.addEventListener("pagehide", stopVoice);
 
-  // Giọng đọc của trình duyệt đôi khi nạp chậm
   if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
     window.speechSynthesis.onvoiceschanged = () => {};
   }
