@@ -538,7 +538,7 @@ const GRADE1_LESSONS = [
         "leftTitle": "Khứu giác & Vị giác",
         "rightTitle": "Phần 3: Ngửi và nếm (Khứu giác & Vị giác)",
         "script": "Chiếc mũi giúp em nhận ra mùi hương xung quanh, còn chiếc lưỡi giúp em phân biệt các vị ngon của thức ăn.",
-        "braille": "⠨⠏⠓⠰⠡⠝ ⠼⠉⠒ ⠨⠝⠛⠢⠳⠊ ⠧⠰⠁ ⠝⠔⠣⠍ ⠈⠣⠨⠅⠓⠔⠳⠥ ⠛⠊⠔⠁⠉ & ⠨⠧⠠⠊ ⠛⠊⠔⠁⠉⠈⠜\n⠨⠉⠓⠔⠊⠣⠉ ⠍⠤⠥⠊ ⠛⠊⠔⠥⠏ ⠑⠍ ⠝⠓⠠⠡⠝ ⠗⠁ ⠍⠰⠥⠊ ⠓⠳⠪⠝⠛ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓⠂ ⠉⠰⠕⠝ ⠉⠓⠔⠊⠣⠉ ⠇⠤⠳⠪⠊ ⠛⠊⠔⠥⠏ ⠑⠍ ⠏⠓⠡⠝ ⠃⠠⠊⠣⠞ ⠉⠔⠁⠉ ⠧⠠⠊ ⠝⠛⠕⠝ ⠉⠢⠥⠁ ⠞⠓⠔⠳⠉ ⠜⠝⠲",
+        "braille": "⠨⠏⠓⠰⠡⠝ ⠼⠉⠒ ⠨⠝⠛⠢⠳⠊ ⠧⠰⠁ ⠝⠔⠣⠍ ⠈⠣⠨⠅⠓⠔⠳⠥ ⠛⠊⠔⠁⠉ ⠈⠯ ⠨⠧⠠⠊ ⠛⠊⠔⠁⠉⠈⠜\n⠨⠉⠓⠔⠊⠣⠉ ⠍⠤⠥⠊ ⠛⠊⠔⠥⠏ ⠑⠍ ⠝⠓⠠⠡⠝ ⠗⠁ ⠍⠰⠥⠊ ⠓⠳⠪⠝⠛ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓⠂ ⠉⠰⠕⠝ ⠉⠓⠔⠊⠣⠉ ⠇⠤⠳⠪⠊ ⠛⠊⠔⠥⠏ ⠑⠍ ⠏⠓⠡⠝ ⠃⠠⠊⠣⠞ ⠉⠔⠁⠉ ⠧⠠⠊ ⠝⠛⠕⠝ ⠉⠢⠥⠁ ⠞⠓⠔⠳⠉ ⠜⠝⠲",
         "audioUrl": "audio/bai2-trang16.mp3",
         "testNotes": [
           587.33,
