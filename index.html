@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Cẩm Nang Đi Đường An Toàn (Lớp 4–5): giáo án ATGT, sách nói kèm chữ nổi Braille, câu hỏi tình huống và hướng dẫn sử dụng dành cho phụ huynh và giáo viên." />
+  <meta name="description" content="Cẩm Nang Đi Đường An Toàn: giáo án an toàn giao thông, sách nói kèm chữ nổi Braille, câu hỏi tình huống và hướng dẫn sử dụng dành cho phụ huynh và giáo viên." />
   <meta name="theme-color" content="#1E5F94" />
-  <title>Cẩm Nang Đi Đường An Toàn - Lớp 4–5</title>
+  <title>Cẩm Nang Đi Đường An Toàn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=atgt2" />
+  <link rel="stylesheet" href="style.css?v=atgt3" />
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
@@ -53,8 +53,8 @@
     <!-- ================= TRANG CHỦ ================= -->
     <section id="sec-home" class="tab-section" aria-labelledby="homeTeamTitle">
       <div class="hero">
-        <h1 class="hero-title">Cẩm Nang Đi Đường An Toàn (Lớp 4–5)</h1>
-        <p class="hero-sub">Giáo án ATGT chuẩn Luật 36/2024 & QCVN 41:2024, sách nói kèm chữ nổi Braille, câu hỏi tình huống và bảng kiểm thực hành dành cho phụ huynh và giáo viên.</p>
+        <h1 class="hero-title">Cẩm Nang Đi Đường An Toàn</h1>
+        <p class="hero-sub">Trang hỗ trợ phụ huynh và giáo viên dạy kỹ năng đi đường an toàn cho học sinh khiếm thị lớp 4–5, đi kèm sách chữ nổi, sách nói và câu hỏi ôn tập.</p>
         <div class="team-line">
           <strong id="homeTeamTitle">Nhóm 1 – Cẩm Nang Đi Đường An Toàn</strong>
           <ul class="member-chips" id="homeMembersChips" aria-label="Thành viên nhóm"></ul>
@@ -128,7 +128,7 @@
                   <button type="button" class="btn-link" id="copyBrailleBtn">📋 Chép mã Braille trang này</button>
                   <button type="button" class="btn-link" id="printBrailleBtn">🖨️ Mở bản in Braille cả cuốn</button>
                 </div>
-                <p class="braille-note">Mã Unicode Braille tiếng Việt (không viết tắt, đối chiếu theo Thông tư 15/2019/TT-BGDĐT). Giáo viên nên rà lại khi xuất in dập nổi thực tế.</p>
+                <p class="braille-note">Bản chữ nổi Braille tiếng Việt không viết tắt. Giáo viên nên kiểm tra lại trước khi xuất in dập nổi thực tế.</p>
               </div>
             </div>
           </div>
@@ -182,7 +182,7 @@
       <div class="practice-toolbar" aria-label="Công cụ hỗ trợ thực hành">
         <div class="timer-controls">
           <span class="timer-readout" id="practiceTimerDisplay" aria-live="polite">00:30</span>
-          <button type="button" class="btn-mini" id="timerStartBtn">⏱ Đếm 30s</button>
+          <button type="button" class="btn-mini" id="timerStartBtn">⏱ Bấm giờ 30 giây</button>
           <button type="button" class="btn-mini secondary" id="timerBeatBtn">🔔 Đọc 4 bước qua đường</button>
           <button type="button" class="btn-mini secondary" id="timerResetBtn">Đặt lại</button>
         </div>
@@ -208,6 +208,10 @@
           <span class="quiz-score-pill" id="quizScoreBadge">0/0 câu đúng</span>
         </div>
         <div class="quiz-list" id="practiceQuizList"></div>
+        <div class="quiz-foot">
+          <span class="quiz-lock-note">Mỗi câu chỉ chọn 1 đáp án. Bấm "Làm lại câu hỏi" để luyện tập lại cùng bé.</span>
+          <button type="button" class="btn-link" id="resetQuizBtn">Làm lại câu hỏi</button>
+        </div>
       </div>
 
       <div id="practiceExtraFormArea"></div>
@@ -220,7 +224,7 @@
 
     <!-- ================= HƯỚNG DẪN SỬ DỤNG (VIDEO HDSD) ================= -->
     <section id="sec-guide" class="tab-section" aria-labelledby="guideHeading">
-      <h2 class="section-heading" id="guideHeading" tabindex="-1">Hướng dẫn sử dụng (HDSD)</h2>
+      <h2 class="section-heading" id="guideHeading" tabindex="-1">Hướng dẫn sử dụng</h2>
       <p class="section-sub">Video hướng dẫn sử dụng trang web và sách chữ nổi dành cho giáo viên, phụ huynh.</p>
       <div id="guideDynamicArea"></div>
     </section>
@@ -251,7 +255,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=atgt2"></script>
-  <script src="script.js?v=atgt2"></script>
+  <script src="data.js?v=atgt3"></script>
+  <script src="script.js?v=atgt3"></script>
 </body>
 </html>

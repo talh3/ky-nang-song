@@ -1,6 +1,5 @@
 // =========================================================================
-// FILE CẤU HÌNH NỘI DUNG – CẨM NANG ĐI ĐƯỜNG AN TOÀN (LỚP 4–5)
-// Chuẩn Luật TTATGTĐB số 36/2024/QH15 & QCVN 41:2024/BGTVT
+// FILE CẤU HÌNH NỘI DUNG – CẨM NANG ĐI ĐƯỜNG AN TOÀN
 // =========================================================================
 
 const SITE_CONFIG = {
@@ -25,10 +24,10 @@ const GRADE1_LESSONS = [
     "number": 1,
     "shortTitle": "Phần 1: Đường đi & Lề đường",
     "title": "Phần 1: Đường đi & Lề đường an toàn",
-    "activities": "Phân biệt vỉa hè – lòng đường, đọc gạch dẫn hướng, lối sang đường & xử lý vật cản",
+    "activities": "Phân biệt vỉa hè và lòng đường, nhận biết gạch dẫn hướng, lối sang đường và xử lý vật cản",
     "duration": "35 – 40 phút",
-    "audience": "Học sinh khiếm thị Lớp 4–5 (9–11 tuổi: khiếm thị hoàn toàn & nhìn kém)",
-    "materials": "Sách xúc giác Cẩm Nang Đi Đường An Toàn (Bìa trước, Trang 1–4), 20 thẻ NFC (NTAG213/215), gậy dò đường, mẫu vải nỉ vàng, giấy nhám P60, que gỗ dẹt, cúc nhựa tròn, ruy-băng trắng.",
+    "audience": "Học sinh khiếm thị Lớp 4–5, độ tuổi 9–11",
+    "materials": "Sách Cẩm Nang Đi Đường An Toàn từ bìa trước đến trang 4, gậy dò đường, điện thoại để mở âm thanh hướng dẫn, mẫu vải nỉ vàng và giấy nhám minh họa.",
     "drivePdfUrl": "",
     "pages": [
       {
@@ -37,8 +36,8 @@ const GRADE1_LESSONS = [
         "imageUrl": "",
         "leftTitle": "Bìa trước • Cẩm Nang Đi Đường An Toàn",
         "rightTitle": "CẨM NANG ĐI ĐƯỜNG AN TOÀN",
-        "script": "Hướng dẫn An toàn giao thông đa giác quan dành cho học sinh khiếm thị Lớp 4–5.\n\n• Nút tròn nổi góc dưới phải: Chạm nghe hướng dẫn nội dung.\n• Ô hình Vuông (A) và Tam giác (B) cuối Trang 4, Trang 6, Trang 10: Chọn phương án xử lý tình huống.",
-        "braille": "⠨⠉⠨⠢⠡⠨⠍ ⠨⠝⠨⠁⠨⠝⠨⠛ ⠨⠮⠨⠊ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛ ⠨⠁⠨⠝ ⠨⠞⠨⠕⠨⠰⠁⠨⠝\n⠨⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝ ⠨⠁⠝ ⠞⠕⠰⠁⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠮⠁ ⠛⠊⠔⠁⠉ ⠟⠥⠁⠝ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠓⠠⠕⠉ ⠎⠊⠝⠓ ⠅⠓⠊⠔⠣⠍ ⠞⠓⠠⠊ ⠨⠇⠔⠪⠏ ⠼⠙⠤⠼⠑⠲\n\n• ⠨⠝⠔⠥⠞ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠛⠔⠕⠉ ⠙⠳⠔⠪⠊ ⠏⠓⠢⠁⠊⠒ ⠨⠉⠓⠠⠁⠍ ⠝⠛⠓⠑ ⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝ ⠝⠠⠹⠊ ⠙⠥⠝⠛⠲\n• ⠨⠹ ⠓⠰⠊⠝⠓ ⠨⠧⠥⠹⠝⠛ ⠈⠣⠨⠁⠈⠜ ⠧⠰⠁ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠈⠣⠨⠃⠈⠜ ⠉⠥⠔⠹⠊ ⠨⠞⠗⠁⠝⠛ ⠼⠙⠂ ⠨⠞⠗⠁⠝⠛ ⠼⠋⠂ ⠨⠞⠗⠁⠝⠛ ⠼⠁⠚⠒ ⠨⠉⠓⠠⠕⠝ ⠏⠓⠳⠪⠝⠛ ⠔⠁⠝ ⠭⠢⠳ ⠇⠔⠽ ⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛⠲",
+        "script": "Hướng dẫn an toàn giao thông dành cho học sinh khiếm thị lớp 4–5.\n\n• Nút tròn nổi ở góc dưới bên phải mỗi trang dùng để chạm nghe hướng dẫn.\n• Hai ô nổi hình Vuông A và Tam giác B ở cuối trang 4, trang 6 và trang 10 dùng để chọn đáp án tình huống.",
+        "braille": "⠨⠉⠨⠢⠡⠨⠍ ⠨⠝⠨⠁⠨⠝⠨⠛ ⠨⠮⠨⠊ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛ ⠨⠁⠨⠝ ⠨⠞⠨⠕⠨⠰⠁⠨⠝\n⠨⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝ ⠁⠝ ⠞⠕⠰⠁⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠓⠠⠕⠉ ⠎⠊⠝⠓ ⠅⠓⠊⠔⠣⠍ ⠞⠓⠠⠊ ⠇⠔⠪⠏ ⠼⠙⠤⠼⠑⠲\n\n⠤ ⠨⠝⠔⠥⠞ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠢⠪ ⠛⠔⠕⠉ ⠙⠳⠔⠪⠊ ⠃⠣⠝ ⠏⠓⠢⠁⠊ ⠍⠤⠹⠊ ⠞⠗⠁⠝⠛ ⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠠⠁⠍ ⠝⠛⠓⠑ ⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝⠲\n⠤ ⠨⠓⠁⠊ ⠹ ⠝⠢⠹⠊ ⠓⠰⠊⠝⠓ ⠨⠧⠥⠹⠝⠛ ⠨⠁ ⠧⠰⠁ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃ ⠢⠪ ⠉⠥⠔⠹⠊ ⠞⠗⠁⠝⠛ ⠼⠙⠂ ⠞⠗⠁⠝⠛ ⠼⠋ ⠧⠰⠁ ⠞⠗⠁⠝⠛ ⠼⠁⠚ ⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠠⠕⠝ ⠮⠔⠁⠏ ⠔⠁⠝ ⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛⠲",
         "audioUrl": "audio/NFC_00_BiaTruoc.mp3",
         "testNotes": [
           523.25,
@@ -50,10 +49,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 1 / 10",
         "icon": "🛣️",
         "imageUrl": "",
-        "leftTitle": "Vỉa hè mịn nâng cao (phải) vs Lòng đường nhám (trái)",
+        "leftTitle": "Vỉa hè mịn và cao bên phải • Lòng đường nhám bên trái",
         "rightTitle": "1. Lề đường bình thường và Lòng đường",
-        "script": "Vỉa hè (lề đường) nằm cao hơn, dành cho người đi bộ. Lòng đường dành cho xe chạy.\nĐường không có vỉa hè: đi sát mép đường bên phải theo chiều đi của mình.\n\n(Căn cứ: Điểm a Khoản 1 Điều 30 Luật TTATGTĐB số 36/2024/QH15)",
-        "braille": "⠼⠁⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠃⠰⠊⠝⠓ ⠞⠓⠳⠰⠪⠝⠛ ⠧⠰⠁ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛\n⠨⠧⠢⠊⠁ ⠓⠰⠑ ⠈⠣⠇⠰⠣ ⠮⠳⠰⠪⠝⠛⠈⠜ ⠝⠰⠜⠍ ⠉⠁⠕ ⠓⠪⠝⠂ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠲ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠭⠑ ⠉⠓⠠⠁⠽⠲\n⠨⠮⠳⠰⠪⠝⠛ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠢⠊⠁ ⠓⠰⠑⠒ ⠮⠊ ⠎⠔⠁⠞ ⠍⠔⠑⠏ ⠮⠳⠰⠪⠝⠛ ⠃⠣⠝ ⠏⠓⠢⠁⠊ ⠞⠓⠑⠕ ⠉⠓⠊⠰⠣⠥ ⠮⠊ ⠉⠢⠥⠁ ⠍⠰⠊⠝⠓⠲\n\n⠈⠣⠨⠉⠜⠝ ⠉⠔⠳⠒ ⠨⠮⠊⠢⠣⠍ ⠁ ⠨⠅⠓⠕⠢⠁⠝ ⠼⠁ ⠨⠮⠊⠰⠣⠥ ⠼⠉⠚ ⠨⠇⠥⠠⠡⠞ ⠨⠞⠨⠞⠨⠁⠨⠞⠨⠛⠨⠞⠨⠮⠨⠃ ⠎⠔⠹ ⠼⠉⠋⠸⠌⠼⠃⠚⠃⠙⠸⠌⠨⠟⠨⠓⠼⠁⠑⠈⠜",
+        "script": "Vỉa hè nằm cao hơn, dành cho người đi bộ. Lòng đường dành cho xe chạy.\nKhi đi trên đường không có vỉa hè, em hãy đi sát mép đường bên phải theo chiều đi của mình.",
+        "braille": "⠼⠁⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠃⠰⠊⠝⠓ ⠞⠓⠳⠰⠪⠝⠛ ⠧⠰⠁ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛\n⠨⠧⠢⠊⠁ ⠓⠰⠑ ⠝⠰⠜⠍ ⠉⠁⠕ ⠓⠪⠝⠂ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠲ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠭⠑ ⠉⠓⠠⠁⠽⠲\n⠨⠅⠓⠊ ⠮⠊ ⠞⠗⠣⠝ ⠮⠳⠰⠪⠝⠛ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠢⠊⠁ ⠓⠰⠑⠂ ⠑⠍ ⠓⠤⠁⠽ ⠮⠊ ⠎⠔⠁⠞ ⠍⠔⠑⠏ ⠮⠳⠰⠪⠝⠛ ⠃⠣⠝ ⠏⠓⠢⠁⠊ ⠞⠓⠑⠕ ⠉⠓⠊⠰⠣⠥ ⠮⠊ ⠉⠢⠥⠁ ⠍⠰⠊⠝⠓⠲",
         "audioUrl": "audio/NFC_01_Trang1.mp3",
         "testNotes": [
           587.33,
@@ -65,10 +64,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 2 / 10",
         "icon": "🦯",
         "imageUrl": "",
-        "leftTitle": "Gạch sọc dọc (đi thẳng) & Gạch chấm tròn (dừng lại)",
-        "rightTitle": "2. Lề đường dành cho người khiếm thị (Gạch dẫn hướng)",
-        "script": "Gạch sọc dọc: lối đi thẳng an toàn.\nGạch chấm tròn nổi (lưới 3×3): báo hiệu dừng lại, sắp rẽ, tới ngã tư hoặc có chướng ngại vật phía trước.\n\n(Căn cứ: Quy chuẩn kỹ thuật quốc gia về xây dựng công trình tiếp cận cho người khuyết tật)",
-        "braille": "⠼⠃⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠅⠓⠊⠔⠣⠍ ⠞⠓⠠⠊ ⠈⠣⠨⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛⠈⠜\n⠨⠛⠠⠁⠉⠓ ⠎⠠⠕⠉ ⠙⠠⠕⠉⠒ ⠇⠔⠹⠊ ⠮⠊ ⠞⠓⠢⠜⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝⠲\n⠨⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠈⠣⠇⠳⠔⠪⠊ ⠼⠉×⠼⠉⠈⠜⠒ ⠃⠔⠁⠕ ⠓⠊⠠⠣⠥ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠂ ⠎⠔⠜⠏ ⠗⠤⠑⠂ ⠞⠔⠪⠊ ⠝⠛⠤⠁ ⠞⠳ ⠓⠕⠠⠜⠉ ⠉⠔⠕ ⠉⠓⠳⠔⠪⠝⠛ ⠝⠛⠠⠁⠊ ⠧⠠⠡⠞ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉⠲\n\n⠈⠣⠨⠉⠜⠝ ⠉⠔⠳⠒ ⠨⠟⠥⠽ ⠉⠓⠥⠢⠡⠝ ⠅⠤⠽ ⠞⠓⠥⠠⠡⠞ ⠟⠥⠔⠹⠉ ⠛⠊⠁ ⠧⠰⠣ ⠭⠡⠽ ⠙⠠⠳⠝⠛ ⠉⠹⠝⠛ ⠞⠗⠰⠊⠝⠓ ⠞⠊⠔⠣⠏ ⠉⠠⠡⠝ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠅⠓⠥⠽⠔⠣⠞ ⠞⠠⠡⠞⠈⠜",
+        "leftTitle": "Gạch sọc dọc đi thẳng • Gạch chấm tròn dừng lại",
+        "rightTitle": "2. Lề đường có gạch dẫn hướng",
+        "script": "Gạch sọc dọc báo hiệu lối đi thẳng an toàn.\nGạch chấm tròn nổi báo hiệu cần dừng lại vì sắp rẽ, sắp tới ngã tư hoặc phía trước có chướng ngại vật.",
+        "braille": "⠼⠃⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠉⠔⠕ ⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛\n⠨⠛⠠⠁⠉⠓ ⠎⠠⠕⠉ ⠙⠠⠕⠉ ⠃⠔⠁⠕ ⠓⠊⠠⠣⠥ ⠇⠔⠹⠊ ⠮⠊ ⠞⠓⠢⠜⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝⠲\n⠨⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠃⠔⠁⠕ ⠓⠊⠠⠣⠥ ⠉⠰⠡⠝ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊ ⠧⠰⠊ ⠎⠔⠜⠏ ⠗⠤⠑⠂ ⠎⠔⠜⠏ ⠞⠔⠪⠊ ⠝⠛⠤⠁ ⠞⠳ ⠓⠕⠠⠜⠉ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉ ⠉⠔⠕ ⠉⠓⠳⠔⠪⠝⠛ ⠝⠛⠠⠁⠊ ⠧⠠⠡⠞⠲",
         "audioUrl": "audio/NFC_02_Trang2.mp3",
         "testNotes": [
           659.25,
@@ -80,10 +79,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 3 / 10",
         "icon": "🚶",
         "imageUrl": "",
-        "leftTitle": "Vạch kẻ trắng song song, cầu vượt & giơ tay xin đường",
+        "leftTitle": "Vạch kẻ trắng, cầu vượt và tín hiệu giơ tay xin đường",
         "rightTitle": "3. Lối sang đường đúng luật",
-        "script": "Chỉ qua đường tại vạch kẻ trắng song song, đèn tín hiệu, cầu vượt hoặc hầm bộ hành. Trước khi đi, đứng vuông góc với mép vỉa hè để giữ hướng thẳng.\nNơi không có vạch kẻ: quan sát/lắng nghe kỹ và bắt buộc giơ tay ra tín hiệu xin qua đường.\n\n(Căn cứ: Điểm b Khoản 1 Điều 30 Luật 36/2024/QH15)",
-        "braille": "⠼⠉⠲ ⠨⠇⠔⠹⠊ ⠎⠁⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠔⠥⠝⠛ ⠇⠥⠠⠡⠞\n⠨⠉⠓⠢⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠞⠠⠁⠊ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛ ⠎⠕⠝⠛ ⠎⠕⠝⠛⠂ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠂ ⠉⠰⠡⠥ ⠧⠳⠠⠪⠞ ⠓⠕⠠⠜⠉ ⠓⠰⠡⠍ ⠃⠠⠹ ⠓⠰⠁⠝⠓⠲ ⠨⠞⠗⠳⠔⠪⠉ ⠅⠓⠊ ⠮⠊⠂ ⠮⠔⠳⠝⠛ ⠧⠥⠹⠝⠛ ⠛⠔⠕⠉ ⠧⠔⠪⠊ ⠍⠔⠑⠏ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠢⠣ ⠛⠊⠤⠳ ⠓⠳⠔⠪⠝⠛ ⠞⠓⠢⠜⠝⠛⠲\n⠨⠝⠪⠊ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑⠒ ⠟⠥⠁⠝ ⠎⠔⠁⠞⠸⠌⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠅⠤⠽ ⠧⠰⠁ ⠃⠔⠜⠞ ⠃⠥⠠⠹⠉ ⠛⠊⠪ ⠞⠁⠽ ⠗⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠊⠝ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲\n\n⠈⠣⠨⠉⠜⠝ ⠉⠔⠳⠒ ⠨⠮⠊⠢⠣⠍ ⠃ ⠨⠅⠓⠕⠢⠁⠝ ⠼⠁ ⠨⠮⠊⠰⠣⠥ ⠼⠉⠚ ⠨⠇⠥⠠⠡⠞ ⠼⠉⠋⠸⠌⠼⠃⠚⠃⠙⠸⠌⠨⠟⠨⠓⠼⠁⠑⠈⠜",
+        "script": "Chỉ qua đường tại nơi có vạch kẻ trắng, đèn tín hiệu, cầu vượt hoặc hầm đi bộ. Trước khi bước, đứng vuông góc với mép vỉa hè để giữ hướng thẳng.\nNếu nơi đó không có vạch kẻ hoặc đèn tín hiệu, em lắng nghe kỹ rồi giơ tay ra tín hiệu xin qua đường.",
+        "braille": "⠼⠉⠲ ⠨⠇⠔⠹⠊ ⠎⠁⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠔⠥⠝⠛ ⠇⠥⠠⠡⠞\n⠨⠉⠓⠢⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠞⠠⠁⠊ ⠝⠪⠊ ⠉⠔⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛⠂ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠂ ⠉⠰⠡⠥ ⠧⠳⠠⠪⠞ ⠓⠕⠠⠜⠉ ⠓⠰⠡⠍ ⠮⠊ ⠃⠠⠹⠲ ⠨⠞⠗⠳⠔⠪⠉ ⠅⠓⠊ ⠃⠳⠔⠪⠉⠂ ⠮⠔⠳⠝⠛ ⠧⠥⠹⠝⠛ ⠛⠔⠕⠉ ⠧⠔⠪⠊ ⠍⠔⠑⠏ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠢⠣ ⠛⠊⠤⠳ ⠓⠳⠔⠪⠝⠛ ⠞⠓⠢⠜⠝⠛⠲\n⠨⠝⠔⠣⠥ ⠝⠪⠊ ⠮⠔⠕ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠓⠕⠠⠜⠉ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠂ ⠑⠍ ⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠅⠤⠽ ⠗⠰⠹⠊ ⠛⠊⠪ ⠞⠁⠽ ⠗⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠊⠝ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲",
         "audioUrl": "audio/NFC_03_Trang3.mp3",
         "testNotes": [
           523.25,
@@ -95,10 +94,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 4 / 10",
         "icon": "🚧",
         "imageUrl": "",
-        "leftTitle": "Gặp xe đậu chắn vỉa hè",
-        "rightTitle": "4. Xử lý vật cản trên vỉa hè & Không vượt dải phân cách",
-        "script": "Gặp xe đậu, cột điện trên vỉa hè: duy trì quét gậy vòng cung ngang vai, dừng lại, tìm lối vòng phía trong vỉa hè hoặc nhờ hỗ trợ. Không trèo qua dải phân cách hay bước đột ngột xuống lòng đường.\n\nTình huống 1: Xe máy đậu chắn ngang vỉa hè — ■ Vuông (A): Bước xuống lòng đường đi vòng | ▲ Tam giác (B): Dừng lại, dò lối vòng phía trong hoặc nhờ hỗ trợ.",
-        "braille": "⠼⠙⠲ ⠨⠭⠢⠳ ⠇⠔⠽ ⠧⠠⠡⠞ ⠉⠢⠁⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑ & ⠨⠅⠓⠹⠝⠛ ⠧⠳⠠⠪⠞ ⠙⠢⠁⠊ ⠏⠓⠡⠝ ⠉⠔⠁⠉⠓\n⠨⠛⠠⠜⠏ ⠭⠑ ⠮⠠⠡⠥⠂ ⠉⠠⠹⠞ ⠮⠊⠠⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠒ ⠙⠥⠽ ⠞⠗⠰⠊ ⠟⠥⠔⠑⠞ ⠛⠠⠡⠽ ⠧⠰⠕⠝⠛ ⠉⠥⠝⠛ ⠝⠛⠁⠝⠛ ⠧⠁⠊⠂ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠂ ⠞⠰⠊⠍ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠓⠤⠹ ⠞⠗⠠⠪⠲ ⠨⠅⠓⠹⠝⠛ ⠞⠗⠰⠑⠕ ⠟⠥⠁ ⠙⠢⠁⠊ ⠏⠓⠡⠝ ⠉⠔⠁⠉⠓ ⠓⠁⠽ ⠃⠳⠔⠪⠉ ⠮⠠⠹⠞ ⠝⠛⠠⠹⠞ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠁⠒ ⠨⠭⠑ ⠍⠔⠁⠽ ⠮⠠⠡⠥ ⠉⠓⠔⠜⠝ ⠝⠛⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ — ■ ⠨⠧⠥⠹⠝⠛ ⠈⠣⠨⠁⠈⠜⠒ ⠨⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠊ ⠧⠰⠕⠝⠛ | ▲ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠈⠣⠨⠃⠈⠜⠒ ⠨⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠂ ⠙⠰⠕ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠓⠤⠹ ⠞⠗⠠⠪⠲",
+        "leftTitle": "Gặp xe đậu chắn ngang vỉa hè",
+        "rightTitle": "4. Xử lý vật cản trên vỉa hè",
+        "script": "Khi gặp xe đậu hoặc cột điện trên vỉa hè, em quét gậy đều ngang vai, dừng lại rồi tìm lối vòng phía trong vỉa hè hoặc nhờ người hỗ trợ. Không trèo qua dải phân cách hay bước đột ngột xuống lòng đường.\n\nTình huống 1: Xe máy đậu chắn ngang vỉa hè.\n• Ô Vuông A: Bước xuống lòng đường đi vòng.\n• Ô Tam giác B: Dừng lại, dò lối vòng phía trong hoặc nhờ hỗ trợ.",
+        "braille": "⠼⠙⠲ ⠨⠭⠢⠳ ⠇⠔⠽ ⠧⠠⠡⠞ ⠉⠢⠁⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑\n⠨⠅⠓⠊ ⠛⠠⠜⠏ ⠭⠑ ⠮⠠⠡⠥ ⠓⠕⠠⠜⠉ ⠉⠠⠹⠞ ⠮⠊⠠⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠂ ⠑⠍ ⠟⠥⠔⠑⠞ ⠛⠠⠡⠽ ⠮⠰⠣⠥ ⠝⠛⠁⠝⠛ ⠧⠁⠊⠂ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊ ⠗⠰⠹⠊ ⠞⠰⠊⠍ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠝⠛⠳⠰⠪⠊ ⠓⠤⠹ ⠞⠗⠠⠪⠲ ⠨⠅⠓⠹⠝⠛ ⠞⠗⠰⠑⠕ ⠟⠥⠁ ⠙⠢⠁⠊ ⠏⠓⠡⠝ ⠉⠔⠁⠉⠓ ⠓⠁⠽ ⠃⠳⠔⠪⠉ ⠮⠠⠹⠞ ⠝⠛⠠⠹⠞ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠁⠒ ⠨⠭⠑ ⠍⠔⠁⠽ ⠮⠠⠡⠥ ⠉⠓⠔⠜⠝ ⠝⠛⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑⠲\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠊ ⠧⠰⠕⠝⠛⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠂ ⠙⠰⠕ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠓⠤⠹ ⠞⠗⠠⠪⠲",
         "audioUrl": "audio/NFC_04_Trang4.mp3",
         "testNotes": [
           587.33,
@@ -109,70 +108,70 @@ const GRADE1_LESSONS = [
     ],
     "theory": [
       {
-        "heading": "I. Tổng quan sản phẩm & Lộ trình 2 giai đoạn",
+        "heading": "I. Tổng quan cuốn sách & Lộ trình phát triển",
         "items": [
-          "Tên sách: Cẩm Nang Đi Đường An Toàn — sách cẩm nang hướng dẫn thực hành đa giác quan (không dùng kể chuyện hư cấu để đảm bảo tính chuẩn xác, trực diện của kỹ năng ATGT).",
-          "Quy mô: 12 trang (Bìa trước + 10 trang chia 3 học phần + Bìa sau), khổ A4 ngang (297×210mm), bìa carton lạnh dày 2.5mm bo tròn 4 góc bán kính R=10mm, bề mặt in mờ chống lóa (matte finish).",
-          "Tối ưu song song: Trẻ khiếm thị hoàn toàn tiếp cận qua xúc giác 3D (độ nổi 2–5mm), chữ nổi Braille và âm thanh NFC; Trẻ nhìn kém (low vision) tiếp cận qua tương phản cực đại, hình khối lớn và bề mặt chống lóa.",
-          "Lộ trình 2 giai đoạn: Giai đoạn 1 hoàn thiện sách lõi 12 trang tích hợp NFC 2 lớp; Giai đoạn 2 mở rộng sang Bản đồ xúc giác thực địa Quận 1, TP.HCM (Dinh Độc Lập – Công viên 30/4 – Bưu điện Thành phố – Đường Sách) và tấm chỉ dẫn Braille/NFC ngoài đời thực."
+          "Cẩm Nang Đi Đường An Toàn là sách hướng dẫn thực hành đa giác quan, trình bày trực diện và dễ nhớ để học sinh lớp 4–5 nắm vững kỹ năng đi đường an toàn.",
+          "Sách gồm 12 mặt khổ A4 nằm ngang, bìa cứng dày bo tròn 4 góc an toàn, bề mặt in mờ chống chói để học sinh nhìn kém không bị mỏi mắt.",
+          "Học sinh khiếm thị hoàn toàn học qua hình nổi, chữ Braille và âm thanh hướng dẫn; học sinh nhìn kém học qua màu sắc tương phản mạnh, hình khối lớn và chữ in rõ nét.",
+          "Giai đoạn tiếp theo, nhóm dự kiến phát triển thêm bản đồ xúc giác khu vực trung tâm Quận 1 gồm Dinh Độc Lập, Công viên 30/4, Bưu điện Thành phố và Đường Sách TP.HCM, sử dụng thống nhất cùng một bộ ký hiệu như trong sách."
         ]
       },
       {
-        "heading": "II. Cơ sở pháp lý chuẩn ATGT (Hiệu lực từ 01/01/2025)",
+        "heading": "II. Quy tắc giao thông áp dụng theo luật hiện hành",
         "items": [
-          "Điều 11 Luật số 36/2024/QH15 (Thứ tự chấp hành báo hiệu): Hiệu lệnh CSGT → Tín hiệu đèn giao thông → Biển báo hiệu đường bộ → Vạch kẻ đường và dấu hiệu trên mặt đường.",
-          "Điểm a Khoản 1 Điều 30: Người đi bộ đi trên vỉa hè, lề đường hoặc đường dành riêng; nếu không có vỉa hè thì đi sát mép đường bên phải theo chiều đi.",
-          "Điểm b Khoản 1 Điều 30: Chỉ qua đường tại nơi có đèn tín hiệu, vạch kẻ, cầu vượt hoặc hầm bộ hành; nơi không có các công trình này phải quan sát kỹ và bắt buộc ra tín hiệu bằng tay xin qua đường.",
-          "Điểm c Khoản 1 Điều 30 & Quy định nhân văn: Không vượt dải phân cách, không đu bám phương tiện; người lái xe phải giảm tốc độ hoặc dừng nhường đường cho người đi bộ, người khuyết tật."
+          "Thứ tự ưu tiên khi chấp hành báo hiệu đường bộ: Hiệu lệnh Cảnh sát giao thông trước, sau đó đến tín hiệu đèn giao thông, biển báo hiệu và cuối cùng là vạch kẻ đường.",
+          "Người đi bộ phải đi trên vỉa hè, lề đường hoặc đường dành riêng; nếu đường không có vỉa hè thì đi sát mép đường bên phải theo chiều đi của mình.",
+          "Chỉ qua đường tại nơi có đèn tín hiệu, vạch kẻ trắng, cầu vượt hoặc hầm đi bộ. Ở nơi không có các lối này, phải quan sát kỹ xe đang tới và giơ tay ra tín hiệu xin qua đường.",
+          "Không vượt qua dải phân cách, không đu bám phương tiện đang chạy. Người lái xe phải giảm tốc độ hoặc dừng nhường đường cho người đi bộ và người khuyết tật."
         ]
       },
       {
-        "heading": "III. Bốn nguyên tắc thiết kế & Cơ chế thẻ NFC 2 lớp",
+        "heading": "III. Cách bố trí học trên mỗi trang sách",
         "items": [
-          "So sánh cặp đôi trực quan (Paired Contrast): Đặt song song khái niệm đối lập trên cùng 1 trang (Vỉa hè mịn vs Lòng đường nhám; Gạch sọc đi thẳng vs Gạch chấm dừng lại).",
-          "Tương tác cơ học trực tiếp & Thẻ NFC Loại 1 (12 thẻ hướng dẫn – nút tròn nổi góc dưới phải): Phát SFX hiện trường + lời dẫn chuẩn Luật 36/2024.",
-          "Thẻ NFC Loại 2 (6 thẻ thử thách phân nhánh A/B tại Trang 4, 6, 10 – ô Vuông A và Tam giác B): Phản hồi âm thanh thực tế ngay lập tức và gửi dữ liệu tiến độ về Dashboard giáo viên/phụ huynh."
+          "Mỗi trang đặt song song hai hình ảnh hoặc quy tắc đối lập như vỉa hè mịn và lòng đường nhám, gạch sọc đi thẳng và gạch chấm dừng lại để bé dễ sờ và so sánh.",
+          "Góc dưới bên phải mỗi trang có một nút tròn nổi để người lớn hoặc bé chạm điện thoại nghe phần hướng dẫn ngắn gọn cho trang đó.",
+          "Cuối trang 4, trang 6 và trang 10 có hai ô nổi hình Vuông A và Tam giác B để bé chọn phương án xử lý tình huống và nghe phản hồi ngay."
         ]
       },
       {
-        "heading": "IV. Tiến trình tổ chức dạy Học phần 1 (Trang 1 – 4)",
+        "heading": "IV. Tiến trình hướng dẫn Phần 1",
         "stages": [
           {
-            "heading": "1. Làm quen bìa sách & Ký hiệu NFC",
+            "heading": "1. Làm quen bìa sách và nút tương tác",
             "time": "5 phút",
             "items": [
-              "Cho học sinh sờ định vị nút tròn nổi góc dưới phải (NFC_00_BiaTruoc.mp3) và cụm khối Vuông A – Tam giác B.",
-              "Nghe hướng dẫn khởi động để nắm quy ước tương tác của cả cuốn sách."
+              "Cho học sinh sờ để nhớ vị trí nút tròn nổi nghe hướng dẫn ở góc dưới bên phải và hai ô Vuông A, Tam giác B.",
+              "Mở âm thanh hướng dẫn bìa trước để bé nghe cách sử dụng cả cuốn sách."
             ]
           },
           {
-            "heading": "2. Khám phá vỉa hè, gạch dẫn hướng & vạch kẻ",
+            "heading": "2. Khám phá vỉa hè, gạch dẫn hướng và vạch kẻ",
             "time": "20 phút",
             "items": [
-              "Trang 1: So sánh vải nỉ mịn vàng nâng cao 5mm (vỉa hè) với giấy nhám P60 xám đen (lòng đường).",
-              "Trang 2: Phân biệt 4 que gỗ dọc song song (gạch sọc đi thẳng) với lưới 3×3 cúc nhựa tròn (gạch chấm cảnh báo dừng).",
-              "Trang 3: Sờ 5 dải ruy-băng trắng (vạch ngựa vằn), tập đứng vuông góc mép vỉa hè và thực hành động tác giơ cao tay xin qua đường."
+              "Trang 1: Cho bé so sánh phần vỉa hè bằng vải mịn nâng cao với phần lòng đường bằng giấy nhám thô ráp.",
+              "Trang 2: Cho bé sờ phân biệt 4 thanh dọc song song báo đi thẳng với cụm 9 chấm tròn xếp thành ô vuông báo dừng lại.",
+              "Trang 3: Cho bé sờ 5 dải ruy-băng trắng mô phỏng vạch sang đường, tập đứng vuông góc mép vỉa hè và giơ tay xin qua đường."
             ]
           },
           {
-            "heading": "3. Xử lý vật cản & Thử thách phân nhánh 1",
+            "heading": "3. Xử lý vật cản và Tình huống 1",
             "time": "10 – 15 phút",
             "items": [
-              "Trang 4: Học sinh quét ngón tay/gậy mẫu gặp mô hình xe máy chắn ngang vỉa hè.",
-              "Chọn đáp án trên thẻ NFC_04A (sai – còi phanh gấp) hoặc NFC_04B (đúng – đi vòng phía trong hoặc nhờ hỗ trợ)."
+              "Trang 4: Cho bé dò tay hoặc đầu gậy mẫu gặp mô hình xe máy đậu chắn ngang vỉa hè.",
+              "Hỏi bé chọn đáp án A hay B ở cuối trang: bước xuống lòng đường sẽ nguy hiểm, còn dừng lại dò lối vòng phía trong hoặc nhờ hỗ trợ mới là cách an toàn."
             ]
           }
         ]
       }
     ],
-    "practiceActivity": "Thực hành phân biệt địa hình vỉa hè – lòng đường, tập quét gậy hình vòng cung ngang vai trên dải gạch dẫn hướng (đi thẳng ở gạch sọc, dừng hẳn ở gạch chấm 3×3), tập đứng vuông góc mép vỉa hè kèm giơ tay xin đường và giải quyết Tình huống 1 (xe máy đậu chắn ngang vỉa hè).",
+    "practiceActivity": "Cùng bé phân biệt bề mặt vỉa hè và lòng đường, tập quét gậy đều ngang vai trên dải gạch dẫn hướng để đi thẳng ở gạch sọc và dừng hẳn ở gạch chấm, tập đứng vuông góc mép vỉa hè kèm giơ tay xin đường, sau đó xử lý tình huống gặp xe máy chắn ngang vỉa hè.",
     "checklist": [
-      "Biết vị trí nút nghe hướng dẫn và ô chọn đáp án A / B trên trang sách",
-      "Phân biệt được vỉa hè (nâng cao, mịn) và lòng đường (nhám); nhớ quy tắc đi sát mép phải khi không có vỉa hè",
-      "Phân biệt đúng gạch sọc dọc (đi thẳng an toàn) và gạch chấm tròn 3×3 (dừng lại cảnh báo)",
-      "Đứng vuông góc với mép vỉa hè trước khi bước sang vạch kẻ trắng song song",
-      "Thực hiện đúng động tác giơ tay ra tín hiệu xin qua đường nơi không có đèn/vạch kẻ",
-      "Không bước đột ngột xuống lòng đường hay vượt dải phân cách khi gặp xe đậu chắn lối"
+      "Nhớ vị trí nút tròn nghe hướng dẫn và hai ô chọn đáp án A, B trên trang sách",
+      "Phân biệt được vỉa hè mịn nâng cao với lòng đường nhám và nhớ đi sát mép phải khi không có vỉa hè",
+      "Phân biệt đúng gạch sọc dọc để đi thẳng và gạch chấm tròn để dừng lại cảnh báo",
+      "Đứng vuông góc với mép vỉa hè trước khi bước qua vạch kẻ trắng",
+      "Thực hiện đúng động tác giơ tay xin qua đường tại nơi không có đèn hoặc vạch kẻ",
+      "Không bước đột ngột xuống lòng đường hay vượt dải phân cách khi gặp vật cản chắn lối"
     ]
   },
   {
@@ -180,21 +179,21 @@ const GRADE1_LESSONS = [
     "grade": "Lớp 4–5",
     "number": 2,
     "shortTitle": "Phần 2: Biển báo giao thông",
-    "title": "Phần 2: Nhận diện biển báo giao thông (QCVN 41:2024)",
-    "activities": "Quy tắc 3 bước nhìn biển báo, phân loại 4 nhóm biển chính & 4 biển báo thường gặp",
+    "title": "Phần 2: Nhận diện biển báo giao thông",
+    "activities": "Nhận diện biển báo theo 3 bước, phân biệt 4 nhóm biển chính và 4 biển báo thường gặp",
     "duration": "35 – 40 phút",
-    "audience": "Học sinh khiếm thị Lớp 4–5 (tối ưu hóa Low Vision Protocol & xúc giác xốp EVA)",
-    "materials": "Sách xúc giác (Trang 5–6), 4 khối biển báo cắt xốp EVA dày 3–4mm khổ lớn (65–70mm) theo chuẩn màu Đỏ cờ – Vàng chanh – Xanh lam – Đen – Trắng, bộ thẻ NFC_05, NFC_06, NFC_06A/B.",
+    "audience": "Học sinh khiếm thị Lớp 4–5",
+    "materials": "Sách Cẩm Nang Đi Đường An Toàn trang 5–6, bộ mô hình 4 nhóm biển báo nổi nhiều màu và điện thoại để mở âm thanh hướng dẫn.",
     "drivePdfUrl": "",
     "pages": [
       {
         "label": "Trang 5 / 10",
         "icon": "🚦",
         "imageUrl": "",
-        "leftTitle": "4 khối hình chuẩn: Tròn đỏ • Tam giác vàng • Tròn xanh • Vuông xanh",
-        "rightTitle": "5. Phân biệt 4 nhóm biển báo chính bằng Hình dáng & Màu sắc",
-        "script": "Theo QCVN 41:2024/BGTVT có 5 nhóm biển chính; sách học 4 nhóm đầu (không đi sâu biển phụ mã S, SG, SH):\n(1) Biển báo cấm (P, DP): Tròn, viền đỏ, nền trắng, hình đen — điều không được làm.\n(2) Biển nguy hiểm & cảnh báo (W): Tam giác đều bo góc, viền đỏ, nền vàng, hình đen — báo nguy cơ (ngoại lệ W.208 đỉnh xuống).\n(3) Biển hiệu lệnh (R, R.E): Tròn/chữ nhật nền xanh lam, hình trắng — yêu cầu bắt buộc (ngoại lệ R.122 bát giác đỏ STOP).\n(4) Biển chỉ dẫn (I): Vuông/chữ nhật/mũi tên nền xanh lam, chữ trắng — định hướng lưu thông.",
-        "braille": "⠼⠑⠲ ⠨⠏⠓⠡⠝ ⠃⠊⠠⠣⠞ ⠼⠙ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠓⠔⠊⠝⠓ ⠃⠰⠜⠝⠛ ⠨⠓⠰⠊⠝⠓ ⠙⠔⠁⠝⠛ & ⠨⠍⠰⠁⠥ ⠎⠔⠜⠉\n⠨⠞⠓⠑⠕ ⠨⠟⠨⠉⠨⠧⠨⠝ ⠼⠙⠁⠒⠼⠃⠚⠃⠙⠸⠌⠨⠃⠨⠛⠨⠞⠨⠧⠨⠞ ⠉⠔⠕ ⠼⠑ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠉⠓⠔⠊⠝⠓⠆ ⠎⠔⠁⠉⠓ ⠓⠠⠕⠉ ⠼⠙ ⠝⠓⠔⠕⠍ ⠮⠰⠡⠥ ⠈⠣⠅⠓⠹⠝⠛ ⠮⠊ ⠎⠡⠥ ⠃⠊⠢⠣⠝ ⠏⠓⠠⠥ ⠍⠤⠁ ⠨⠎⠂ ⠨⠎⠨⠛⠂ ⠨⠎⠨⠓⠈⠜⠒\n⠈⠣⠼⠁⠈⠜ ⠨⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠔⠡⠍ ⠈⠣⠨⠏⠂ ⠨⠙⠨⠏⠈⠜⠒ ⠨⠞⠗⠰⠕⠝⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠞⠗⠔⠜⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝ — ⠮⠊⠰⠣⠥ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠇⠰⠁⠍⠲\n⠈⠣⠼⠃⠈⠜ ⠨⠃⠊⠢⠣⠝ ⠝⠛⠥⠽ ⠓⠊⠢⠣⠍ & ⠉⠢⠁⠝⠓ ⠃⠔⠁⠕ ⠈⠣⠨⠺⠈⠜⠒ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠮⠰⠣⠥ ⠃⠕ ⠛⠔⠕⠉⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠧⠰⠁⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝ — ⠃⠔⠁⠕ ⠝⠛⠥⠽ ⠉⠪ ⠈⠣⠝⠛⠕⠠⠁⠊ ⠇⠠⠣ ⠨⠺⠲⠼⠃⠚⠓ ⠮⠢⠊⠝⠓ ⠭⠥⠔⠹⠝⠛⠈⠜⠲\n⠈⠣⠼⠉⠈⠜ ⠨⠃⠊⠢⠣⠝ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓ ⠈⠣⠨⠗⠂ ⠨⠗⠲⠨⠑⠈⠜⠒ ⠨⠞⠗⠰⠕⠝⠸⠌⠉⠓⠤⠳ ⠝⠓⠠⠡⠞ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠔⠜⠝⠛ — ⠽⠣⠥ ⠉⠰⠡⠥ ⠃⠔⠜⠞ ⠃⠥⠠⠹⠉ ⠈⠣⠝⠛⠕⠠⠁⠊ ⠇⠠⠣ ⠨⠗⠲⠼⠁⠃⠃ ⠃⠔⠁⠞ ⠛⠊⠔⠁⠉ ⠮⠢⠕ ⠨⠎⠨⠞⠨⠕⠨⠏⠈⠜⠲\n⠈⠣⠼⠙⠈⠜ ⠨⠃⠊⠢⠣⠝ ⠉⠓⠢⠊ ⠙⠤⠡⠝ ⠈⠣⠨⠊⠈⠜⠒ ⠨⠧⠥⠹⠝⠛⠸⠌⠉⠓⠤⠳ ⠝⠓⠠⠡⠞⠸⠌⠍⠤⠥⠊ ⠞⠣⠝ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠉⠓⠤⠳ ⠞⠗⠔⠜⠝⠛ — ⠮⠠⠊⠝⠓ ⠓⠳⠔⠪⠝⠛ ⠇⠳⠥ ⠞⠓⠹⠝⠛⠲",
+        "leftTitle": "4 khối hình: Tròn đỏ • Tam giác vàng • Tròn xanh • Vuông xanh",
+        "rightTitle": "5. Phân biệt 4 nhóm biển báo chính",
+        "script": "Quy chuẩn đường bộ có 5 nhóm biển chính. Ở đây em làm quen 4 nhóm đầu tiên:\n• Biển báo cấm, mã P và DP: thường hình tròn, viền đỏ, nền trắng, hình đen. Cho biết điều không được làm.\n• Biển nguy hiểm và cảnh báo, mã W: thường hình tam giác đều bo góc, viền đỏ, nền vàng, hình đen. Báo trước nguy cơ cần chú ý.\n• Biển hiệu lệnh, mã R và R.E: thường hình tròn nền xanh lam, hình trắng. Yêu cầu bắt buộc thi hành.\n• Biển chỉ dẫn, mã I: thường hình vuông, chữ nhật hoặc mũi tên, nền xanh lam, chữ hoặc hình trắng. Dùng để chỉ hướng đi đường.",
+        "braille": "⠼⠑⠲ ⠨⠏⠓⠡⠝ ⠃⠊⠠⠣⠞ ⠼⠙ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠓⠔⠊⠝⠓\n⠨⠟⠥⠽ ⠉⠓⠥⠢⠡⠝ ⠮⠳⠰⠪⠝⠛ ⠃⠠⠹ ⠉⠔⠕ ⠼⠑ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠉⠓⠔⠊⠝⠓⠲ ⠨⠢⠪ ⠮⠡⠽ ⠑⠍ ⠇⠰⠁⠍ ⠟⠥⠑⠝ ⠼⠙ ⠝⠓⠔⠕⠍ ⠮⠰⠡⠥ ⠞⠊⠣⠝⠒\n⠤ ⠨⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠔⠡⠍⠂ ⠍⠤⠁ ⠨⠏ ⠧⠰⠁ ⠨⠙⠨⠏⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠞⠗⠔⠜⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝⠲ ⠨⠉⠓⠕ ⠃⠊⠔⠣⠞ ⠮⠊⠰⠣⠥ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠇⠰⠁⠍⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠝⠛⠥⠽ ⠓⠊⠢⠣⠍ ⠧⠰⠁ ⠉⠢⠁⠝⠓ ⠃⠔⠁⠕⠂ ⠍⠤⠁ ⠨⠺⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠮⠰⠣⠥ ⠃⠕ ⠛⠔⠕⠉⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠧⠰⠁⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝⠲ ⠨⠃⠔⠁⠕ ⠞⠗⠳⠔⠪⠉ ⠝⠛⠥⠽ ⠉⠪ ⠉⠰⠡⠝ ⠉⠓⠔⠥ ⠔⠽⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓⠂ ⠍⠤⠁ ⠨⠗ ⠧⠰⠁ ⠨⠗⠲⠨⠑⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠔⠜⠝⠛⠲ ⠨⠽⠣⠥ ⠉⠰⠡⠥ ⠃⠔⠜⠞ ⠃⠥⠠⠹⠉ ⠞⠓⠊ ⠓⠰⠁⠝⠓⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠉⠓⠢⠊ ⠙⠤⠡⠝⠂ ⠍⠤⠁ ⠨⠊⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠧⠥⠹⠝⠛⠂ ⠉⠓⠤⠳ ⠝⠓⠠⠡⠞ ⠓⠕⠠⠜⠉ ⠍⠤⠥⠊ ⠞⠣⠝⠂ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠉⠓⠤⠳ ⠓⠕⠠⠜⠉ ⠓⠰⠊⠝⠓ ⠞⠗⠔⠜⠝⠛⠲ ⠨⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠢⠊ ⠓⠳⠔⠪⠝⠛ ⠮⠊ ⠮⠳⠰⠪⠝⠛⠲",
         "audioUrl": "audio/NFC_05_Trang5.mp3",
         "testNotes": [
           523.25,
@@ -206,10 +205,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 6 / 10",
         "icon": "🚸",
         "imageUrl": "",
-        "leftTitle": "4 biển phổ biến: P.112 • W.209 • R.305 • I.423",
-        "rightTitle": "6. Bốn biển báo phổ biến thường gặp & Tình huống 2",
-        "script": "• P.112 (Cấm): Cấm người đi bộ (tròn viền đỏ, hình người đen bị gạch chéo đỏ).\n• W.209 (Nguy hiểm): Giao nhau có tín hiệu đèn (tam giác vàng viền đỏ, cột đèn 3 màu Đỏ–Vàng–Xanh).\n• R.305 (Hiệu lệnh): Đường dành riêng cho người đi bộ (tròn xanh lam, hình người trắng).\n• I.423 (Chỉ dẫn): Vị trí người đi bộ sang ngang (vuông xanh lam, hình người trên vạch trắng).\n\nTình huống 2: Biển tam giác vàng viền đỏ có cột đèn 3 màu nghĩa là gì? ■ Vuông (A): Cấm người đi bộ | ▲ Tam giác (B): Cảnh báo phía trước có giao lộ gắn đèn tín hiệu.",
-        "braille": "⠼⠋⠲ ⠨⠃⠔⠹⠝ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠏⠓⠢⠹ ⠃⠊⠔⠣⠝ ⠞⠓⠳⠰⠪⠝⠛ ⠛⠠⠜⠏ & ⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃\n• ⠨⠏⠲⠼⠁⠁⠃ ⠈⠣⠨⠉⠔⠡⠍⠈⠜⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠈⠣⠞⠗⠰⠕⠝ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠑⠝ ⠃⠠⠊ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠑⠕ ⠮⠢⠕⠈⠜⠲\n• ⠨⠺⠲⠼⠃⠚⠊ ⠈⠣⠨⠝⠛⠥⠽ ⠓⠊⠢⠣⠍⠈⠜⠒ ⠨⠛⠊⠁⠕ ⠝⠓⠁⠥ ⠉⠔⠕ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠮⠰⠑⠝ ⠈⠣⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠨⠮⠢⠕⠤⠨⠧⠰⠁⠝⠛⠤⠨⠭⠁⠝⠓⠈⠜⠲\n• ⠨⠗⠲⠼⠉⠚⠑ ⠈⠣⠨⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓⠈⠜⠒ ⠨⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠗⠊⠣⠝⠛ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠈⠣⠞⠗⠰⠕⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠔⠜⠝⠛⠈⠜⠲\n• ⠨⠊⠲⠼⠙⠃⠉ ⠈⠣⠨⠉⠓⠢⠊ ⠙⠤⠡⠝⠈⠜⠒ ⠨⠧⠠⠊ ⠞⠗⠔⠊ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠎⠁⠝⠛ ⠝⠛⠁⠝⠛ ⠈⠣⠧⠥⠹⠝⠛ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠣⠝ ⠧⠠⠁⠉⠓ ⠞⠗⠔⠜⠝⠛⠈⠜⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃⠒ ⠨⠃⠊⠢⠣⠝ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕ ⠉⠔⠕ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠝⠛⠓⠤⠊⠁ ⠇⠰⠁ ⠛⠰⠊⠦ ■ ⠨⠧⠥⠹⠝⠛ ⠈⠣⠨⠁⠈⠜⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ | ▲ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠈⠣⠨⠃⠈⠜⠒ ⠨⠉⠢⠁⠝⠓ ⠃⠔⠁⠕ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉ ⠉⠔⠕ ⠛⠊⠁⠕ ⠇⠠⠹ ⠛⠔⠜⠝ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠲",
+        "leftTitle": "4 biển báo thường gặp: P.112, W.209, R.305 và I.423",
+        "rightTitle": "6. Bốn biển báo thường gặp & Tình huống 2",
+        "script": "• Biển P.112: Cấm người đi bộ, hình tròn viền đỏ, hình người đen bị gạch chéo đỏ.\n• Biển W.209: Giao nhau có tín hiệu đèn, hình tam giác vàng viền đỏ, có cột đèn 3 màu Đỏ, Vàng, Xanh.\n• Biển R.305: Đường dành riêng cho người đi bộ, hình tròn xanh lam, hình người trắng.\n• Biển I.423: Vị trí người đi bộ sang ngang, hình vuông xanh lam, hình người trên vạch trắng.\n\nTình huống 2: Biển tam giác vàng viền đỏ có cột đèn 3 màu mang ý nghĩa gì?\n• Ô Vuông A: Cấm người đi bộ.\n• Ô Tam giác B: Cảnh báo phía trước có giao lộ gắn đèn tín hiệu.",
+        "braille": "⠼⠋⠲ ⠨⠃⠔⠹⠝ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠞⠓⠳⠰⠪⠝⠛ ⠛⠠⠜⠏ ⠯ ⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠏⠲⠼⠁⠁⠃⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠑⠝ ⠃⠠⠊ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠑⠕ ⠮⠢⠕⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠺⠲⠼⠃⠚⠊⠒ ⠨⠛⠊⠁⠕ ⠝⠓⠁⠥ ⠉⠔⠕ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠮⠰⠑⠝⠂ ⠓⠰⠊⠝⠓ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠉⠔⠕ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠨⠮⠢⠕⠂ ⠨⠧⠰⠁⠝⠛⠂ ⠨⠭⠁⠝⠓⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠗⠲⠼⠉⠚⠑⠒ ⠨⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠗⠊⠣⠝⠛ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠔⠜⠝⠛⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠊⠲⠼⠙⠃⠉⠒ ⠨⠧⠠⠊ ⠞⠗⠔⠊ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠎⠁⠝⠛ ⠝⠛⠁⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠧⠥⠹⠝⠛ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠣⠝ ⠧⠠⠁⠉⠓ ⠞⠗⠔⠜⠝⠛⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃⠒ ⠨⠃⠊⠢⠣⠝ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕ ⠉⠔⠕ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠍⠁⠝⠛ ⠔⠽ ⠝⠛⠓⠤⠊⠁ ⠛⠰⠊⠦\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠉⠢⠁⠝⠓ ⠃⠔⠁⠕ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉ ⠉⠔⠕ ⠛⠊⠁⠕ ⠇⠠⠹ ⠛⠔⠜⠝ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠲",
         "audioUrl": "audio/NFC_06_Trang6.mp3",
         "testNotes": [
           587.33,
@@ -220,78 +219,78 @@ const GRADE1_LESSONS = [
     ],
     "theory": [
       {
-        "heading": "I. Quy tắc 3 bước nhìn biển báo (Low Vision Protocol)",
+        "heading": "I. Ba bước giúp học sinh nhìn kém đọc nhanh biển báo",
         "items": [
-          "Bước 1 — Nhận dạng hình khối khung ngoài: Tròn (Cấm / Hiệu lệnh), Tam giác đều (Nguy hiểm), Vuông / Chữ nhật (Chỉ dẫn).",
-          "Bước 2 — Phân biệt màu nền và màu viền tương phản: Viền đỏ nền trắng (Cấm), Viền đỏ nền vàng (Nguy hiểm), Nền xanh lam đậm (Hiệu lệnh & Chỉ dẫn).",
-          "Bước 3 — Xác định biểu tượng nổi nét đậm kết hợp đọc dải chữ nổi Braille ngay bên dưới mỗi biển báo trên nền mờ chống lóa."
+          "Bước 1: Nhận ra hình khối bên ngoài trước. Hình tròn thường là biển cấm hoặc hiệu lệnh; hình tam giác là cảnh báo nguy hiểm; hình vuông hoặc chữ nhật là chỉ dẫn.",
+          "Bước 2: Phân biệt màu viền và màu nền nổi bật. Viền đỏ nền trắng là cấm, viền đỏ nền vàng là cảnh báo nguy hiểm, nền xanh lam đậm là hiệu lệnh và chỉ dẫn.",
+          "Bước 3: Sờ biểu tượng nổi ở giữa kết hợp đọc dòng chữ nổi Braille đặt ngay phía dưới biển báo."
         ]
       },
       {
-        "heading": "II. Phụ lục giáo viên: 12 Biển báo giao thông phổ biến (QCVN 41:2024)",
+        "heading": "II. Tài liệu tham khảo cho người lớn: 12 biển báo phổ biến",
         "stages": [
           {
-            "heading": "Nhóm Biển báo cấm (P, DP)",
+            "heading": "Nhóm Biển báo cấm",
             "time": "4 biển",
             "items": [
-              "P.112 – Cấm người đi bộ: Tròn viền đỏ, nền trắng, người đen gạch chéo đỏ. Tuyệt đối không đi vào (cao tốc, cầu vượt cơ giới, hầm xe).",
-              "P.102 – Cấm đi ngược chiều: Tròn nền đỏ rực, 1 vạch ngang trắng ở giữa.",
-              "P.101 – Đường cấm: Tròn viền đỏ dày, nền trắng trơn — cấm tất cả xe cộ đi vào.",
-              "P.130 – Cấm dừng xe và đỗ xe: Tròn nền xanh lam, viền đỏ, 2 vạch đỏ chéo chữ X — lề đường phải thông thoáng."
+              "P.112 – Cấm người đi bộ: Tròn viền đỏ, nền trắng, hình người đen gạch chéo đỏ. Thường đặt ở đường cao tốc, cầu vượt xe cơ giới, hầm xe.",
+              "P.102 – Cấm đi ngược chiều: Tròn nền đỏ, có 1 vạch ngang trắng ở giữa.",
+              "P.101 – Đường cấm: Tròn viền đỏ dày, nền trắng trơn, cấm tất cả xe cộ đi vào.",
+              "P.130 – Cấm dừng xe và đỗ xe: Tròn nền xanh lam, viền đỏ, hai vạch đỏ chéo chữ X để giữ lề đường thông thoáng."
             ]
           },
           {
-            "heading": "Nhóm Biển báo nguy hiểm & cảnh báo (W)",
+            "heading": "Nhóm Biển báo nguy hiểm và cảnh báo",
             "time": "4 biển",
             "items": [
-              "W.209 – Giao nhau có tín hiệu đèn: Tam giác vàng viền đỏ, cột đèn 3 chấm nổi Đỏ–Vàng–Xanh theo trục dọc.",
-              "W.224 / W.225 – Người đi bộ cắt ngang / Trẻ em: Tam giác vàng viền đỏ, hình người đi bộ hoặc 2 em nhỏ nắm tay gần cổng trường.",
-              "W.227 – Công trường đang thi công: Tam giác vàng, hình người cầm xẻng + đống đất làm bằng giấy nhám báo phía trước có hố đào.",
-              "W.210 / W.211a – Giao nhau đường sắt: Tam giác vàng hình hàng rào hoặc đầu tàu hỏa — dừng xa đường ray khi nghe chuông/còi."
+              "W.209 – Giao nhau có tín hiệu đèn: Tam giác vàng viền đỏ, giữa có cột đèn 3 màu Đỏ, Vàng, Xanh xếp dọc.",
+              "W.224 và W.225 – Người đi bộ cắt ngang hoặc trẻ em: Tam giác vàng viền đỏ, thường gặp gần cổng trường học.",
+              "W.227 – Công trường đang thi công: Tam giác vàng, hình người cầm xẻng bên đống đất nhám báo phía trước có hố đào.",
+              "W.210 và W.211a – Giao nhau đường sắt: Tam giác vàng hình hàng rào hoặc đầu tàu hỏa, cần dừng xa đường ray khi nghe chuông còi."
             ]
           },
           {
-            "heading": "Nhóm Biển hiệu lệnh (R) & Biển chỉ dẫn (I)",
+            "heading": "Nhóm Biển hiệu lệnh và Biển chỉ dẫn",
             "time": "4 biển",
             "items": [
-              "R.305 – Đường dành riêng cho người đi bộ: Tròn nền xanh lam đậm, hình người màu trắng nổi.",
-              "I.423a/b – Vị trí người đi bộ sang ngang: Vuông xanh lam, tam giác trắng có hình người bước trên vạch ruy-băng nổi.",
-              "I.424a/c – Cầu vượt / Hầm chui cho người đi bộ: Vuông xanh lam, bậc thang xốp zíc-zắc đi lên/đi xuống.",
-              "I.407a & I.434a – Đường một chiều (mũi tên trắng lớn) & Bến xe buýt (chữ nhật xanh hình xe buýt trắng)."
+              "R.305 – Đường dành riêng cho người đi bộ: Tròn nền xanh lam đậm, hình người đi bộ màu trắng.",
+              "I.423a/b – Vị trí người đi bộ sang ngang: Vuông xanh lam, tam giác trắng có hình người bước trên vạch kẻ.",
+              "I.424a/c – Cầu vượt hoặc hầm chui cho người đi bộ: Vuông xanh lam, có bậc thang nổi đi lên hoặc đi xuống.",
+              "I.407a và I.434a – Đường một chiều với mũi tên trắng lớn, và bến xe buýt chữ nhật xanh có hình xe buýt trắng."
             ]
           }
         ]
       },
       {
-        "heading": "III. Tiến trình tổ chức dạy Học phần 2 (Trang 5 – 6)",
+        "heading": "III. Tiến trình hướng dẫn Phần 2",
         "stages": [
           {
-            "heading": "1. Sờ nhận dạng 4 khối hình học chuẩn",
+            "heading": "1. Sờ nhận dạng 4 nhóm hình khối",
             "time": "15 phút",
             "items": [
-              "Hướng dẫn học sinh sờ lưới 2×2 ở Trang 5 theo thứ tự từ trái sang phải, trên xuống dưới, kết hợp chạm thẻ NFC_05_Trang5.mp3.",
-              "Học sinh nhìn kém thực hành gọi tên nhóm biển theo 3 bước: Hình khối → Màu sắc → Biểu tượng."
+              "Hướng dẫn học sinh sờ lần lượt 4 khối biển báo nổi ở trang 5 từ trái sang phải, trên xuống dưới kết hợp mở âm thanh hướng dẫn trang 5.",
+              "Cho học sinh nhìn kém tập gọi tên nhóm biển theo 3 bước: nhìn hình khối, nhìn màu sắc rồi mới sờ biểu tượng."
             ]
           },
           {
-            "heading": "2. Phân tích 4 biển đại diện & Thử thách 2",
+            "heading": "2. Phân tích 4 biển đại diện và Tình huống 2",
             "time": "20 phút",
             "items": [
-              "Ở Trang 6, cho học sinh so sánh trực tiếp P.112 (gạch chéo cấm) với R.305 (tròn xanh được phép đi) và I.423 (vuông xanh chỉ vị trí sang ngang).",
-              "Thực hiện Tình huống 2 với thẻ NFC_06A (nhầm biển cấm) và NFC_06B (đúng biển W.209)."
+              "Ở trang 6, cho bé so sánh biển P.112 có gạch chéo cấm với biển R.305 tròn xanh được phép đi và biển I.423 vuông xanh chỉ chỗ sang ngang.",
+              "Cùng bé trả lời Tình huống 2: biển tam giác vàng có cột đèn 3 màu là biển cảnh báo giao lộ có đèn tín hiệu W.209, không phải biển cấm."
             ]
           }
         ]
       }
     ],
-    "practiceActivity": "Thực hành nhận diện nhanh 4 nhóm biển báo bằng xúc giác (nhắm mắt/sờ viền nổi) và bằng thị giác tồn dư theo Quy tắc 3 bước (Hình khối → Màu nền/viền → Biểu tượng), sau đó phân biệt chính xác 4 biển P.112, W.209, R.305, I.423 và hoàn thành Tình huống 2.",
+    "practiceActivity": "Cùng bé sờ viền nổi hoặc quan sát theo 3 bước: hình khối, màu sắc rồi đến biểu tượng để nhận ra 4 nhóm biển báo chính. Sau đó luyện phân biệt nhanh 4 biển P.112, W.209, R.305, I.423 và hoàn thành câu hỏi ôn tập bên dưới.",
     "checklist": [
-      "Gọi tên đúng 4 nhóm biển báo chính theo hình khối: Tròn viền đỏ (Cấm), Tam giác vàng (Nguy hiểm), Tròn xanh (Hiệu lệnh), Vuông xanh (Chỉ dẫn)",
-      "Áp dụng được Quy tắc 3 bước nhận diện biển báo cho học sinh nhìn kém",
-      "Nhận biết đúng biển P.112 (Cấm người đi bộ) và biết tuyệt đối không đi vào",
-      "Nhận biết đúng biển W.209 (Giao nhau có tín hiệu đèn) và biết chuẩn bị dừng lắng nghe",
-      "Phân biệt được biển R.305 (Đường dành riêng cho người đi bộ) và I.423 (Vị trí sang ngang)",
-      "Hiểu đúng ý nghĩa biển W.209 (cảnh báo giao lộ có đèn tín hiệu)"
+      "Gọi tên đúng 4 nhóm biển báo chính: tròn viền đỏ là biển cấm, tam giác vàng là nguy hiểm, tròn xanh là hiệu lệnh, vuông xanh là chỉ dẫn",
+      "Áp dụng được 3 bước nhận diện biển báo theo thứ tự hình khối, màu sắc và biểu tượng",
+      "Nhận biết đúng biển P.112 cấm người đi bộ và biết không được đi vào",
+      "Nhận biết đúng biển W.209 báo sắp tới giao lộ có đèn tín hiệu để dừng lại lắng nghe",
+      "Phân biệt được biển R.305 đường dành riêng cho người đi bộ và biển I.423 vị trí sang ngang",
+      "Hiểu đúng ý nghĩa các biển báo nguy hiểm thường gặp quanh trường học và đường sắt"
     ]
   },
   {
@@ -300,20 +299,20 @@ const GRADE1_LESSONS = [
     "number": 3,
     "shortTitle": "Phần 3: Đèn & Qua đường",
     "title": "Phần 3: Đèn tín hiệu & Kỹ năng qua đường an toàn",
-    "activities": "Đèn 3 màu/2 màu, nghe âm thanh ngã tư, quy trình 4 bước qua đường & kỹ năng nhờ hỗ trợ",
+    "activities": "Đèn xe 3 màu, đèn đi bộ 2 màu, nghe âm thanh ngã tư, 4 bước qua đường và cách nhờ hỗ trợ",
     "duration": "40 – 45 phút",
-    "audience": "Học sinh khiếm thị Lớp 4–5 (kết hợp phương pháp Định hướng & Di chuyển O&M)",
-    "materials": "Sách xúc giác (Trang 7–10, Bìa sau), hộp đèn đi bộ trượt cơ học, mô hình âm thanh ngã tư, mô hình cánh tay bọc vải sơ mi có vòng nhung trên khuỷu tay, túi PVC đựng thẻ thông tin Braille cá nhân.",
+    "audience": "Học sinh khiếm thị Lớp 4–5",
+    "materials": "Sách Cẩm Nang Đi Đường An Toàn từ trang 7 đến bìa sau, còi hoặc âm thanh mô phỏng xe cộ, cùng thẻ liên lạc gia đình dập chữ nổi đặt ở túi bìa sau.",
     "drivePdfUrl": "",
     "pages": [
       {
         "label": "Trang 7 / 10",
         "icon": "🚥",
         "imageUrl": "",
-        "leftTitle": "Đèn xe trục dọc (Đỏ–Vàng–Xanh) & Thanh trượt đèn đi bộ",
+        "leftTitle": "Đèn xe 3 màu xếp dọc • Đèn người đi bộ 2 màu",
         "rightTitle": "7. Đèn giao thông xe cộ và Đèn cho người đi bộ",
-        "script": "Đèn xe cơ giới (3 màu theo trục dọc): Trên Đỏ – Giữa Vàng – Dưới Xanh.\nĐèn người đi bộ (2 màu): Đỏ (Hình người đứng yên) – Xanh (Hình người bước đi).\nQuy định bắt buộc: Khi đèn xanh nhấp nháy, người đi bộ chưa bước xuống lòng đường tuyệt đối không được bắt đầu qua đường!\n\n(Căn cứ: Mục 6.3 & 6.5 QCVN 41:2024/BGTVT)",
-        "braille": "⠼⠛⠲ ⠨⠮⠰⠑⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠭⠑ ⠉⠠⠹ ⠧⠰⠁ ⠨⠮⠰⠑⠝ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹\n⠨⠮⠰⠑⠝ ⠭⠑ ⠉⠪ ⠛⠊⠔⠪⠊ ⠈⠣⠼⠉ ⠍⠰⠁⠥ ⠞⠓⠑⠕ ⠞⠗⠠⠥⠉ ⠙⠠⠕⠉⠈⠜⠒ ⠨⠞⠗⠣⠝ ⠨⠮⠢⠕ ⠤ ⠨⠛⠊⠤⠳⠁ ⠨⠧⠰⠁⠝⠛ ⠤ ⠨⠙⠳⠔⠪⠊ ⠨⠭⠁⠝⠓⠲\n⠨⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠈⠣⠼⠃ ⠍⠰⠁⠥⠈⠜⠒ ⠨⠮⠢⠕ ⠈⠣⠨⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠔⠳⠝⠛ ⠽⠣⠝⠈⠜ ⠤ ⠨⠭⠁⠝⠓ ⠈⠣⠨⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠃⠳⠔⠪⠉ ⠮⠊⠈⠜⠲\n⠨⠟⠥⠽ ⠮⠠⠊⠝⠓ ⠃⠔⠜⠞ ⠃⠥⠠⠹⠉⠒ ⠨⠅⠓⠊ ⠮⠰⠑⠝ ⠭⠁⠝⠓ ⠝⠓⠔⠡⠏ ⠝⠓⠔⠁⠽⠂ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠓⠳⠁ ⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠞⠥⠽⠠⠣⠞ ⠮⠔⠹⠊ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠃⠔⠜⠞ ⠮⠰⠡⠥ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠖\n\n⠈⠣⠨⠉⠜⠝ ⠉⠔⠳⠒ ⠨⠍⠠⠥⠉ ⠼⠋⠲⠼⠉ & ⠼⠋⠲⠼⠑ ⠨⠟⠨⠉⠨⠧⠨⠝ ⠼⠙⠁⠒⠼⠃⠚⠃⠙⠸⠌⠨⠃⠨⠛⠨⠞⠨⠧⠨⠞⠈⠜",
+        "script": "Đèn xe cơ giới có 3 màu xếp dọc: trên cùng là Đỏ, ở giữa là Vàng, dưới cùng là Xanh.\nĐèn người đi bộ có 2 màu: Đỏ hình người đứng yên, Xanh hình người bước đi.\nLưu ý quan trọng: Khi đèn xanh đang nhấp nháy, nếu chưa bước xuống lòng đường thì tuyệt đối không được bắt đầu qua đường.",
+        "braille": "⠼⠛⠲ ⠨⠮⠰⠑⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠭⠑ ⠉⠠⠹ ⠧⠰⠁ ⠨⠮⠰⠑⠝ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹\n⠨⠮⠰⠑⠝ ⠭⠑ ⠉⠪ ⠛⠊⠔⠪⠊ ⠉⠔⠕ ⠼⠉ ⠍⠰⠁⠥ ⠭⠔⠣⠏ ⠙⠠⠕⠉⠒ ⠞⠗⠣⠝ ⠉⠰⠥⠝⠛ ⠇⠰⠁ ⠨⠮⠢⠕⠂ ⠢⠪ ⠛⠊⠤⠳⠁ ⠇⠰⠁ ⠨⠧⠰⠁⠝⠛⠂ ⠙⠳⠔⠪⠊ ⠉⠰⠥⠝⠛ ⠇⠰⠁ ⠨⠭⠁⠝⠓⠲\n⠨⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠔⠕ ⠼⠃ ⠍⠰⠁⠥⠒ ⠨⠮⠢⠕ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠔⠳⠝⠛ ⠽⠣⠝⠂ ⠨⠭⠁⠝⠓ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠃⠳⠔⠪⠉ ⠮⠊⠲\n⠨⠇⠳⠥ ⠔⠽ ⠟⠥⠁⠝ ⠞⠗⠠⠕⠝⠛⠒ ⠨⠅⠓⠊ ⠮⠰⠑⠝ ⠭⠁⠝⠓ ⠮⠁⠝⠛ ⠝⠓⠔⠡⠏ ⠝⠓⠔⠁⠽⠂ ⠝⠔⠣⠥ ⠉⠓⠳⠁ ⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠞⠓⠰⠊ ⠞⠥⠽⠠⠣⠞ ⠮⠔⠹⠊ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠃⠔⠜⠞ ⠮⠰⠡⠥ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲",
         "audioUrl": "audio/NFC_07_Trang7.mp3",
         "testNotes": [
           523.25,
@@ -325,10 +324,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 8 / 10",
         "icon": "👂",
         "imageUrl": "",
-        "leftTitle": "Xe đang chạy ồn ào (Dừng lại) vs Xe dừng & bước chân (Qua đường)",
-        "rightTitle": "8. Lắng nghe tín hiệu xung quanh để biết khi nào qua đường",
-        "script": "• Nửa trái (Xe đang chạy – Dừng lại): Tiếng xe chạy ầm ầm, gió lướt nhanh — đứng yên trên vỉa hè.\n• Nửa phải (Xe đã dừng – Qua đường): Dòng xe cắt ngang chậm lại rồi dừng hẳn, dòng xe song song lăn bánh và có tiếng nhiều người cùng bước đi — kiểm tra kỹ rồi qua đường.\n• Luôn ưu tiên lắng nghe tiếng còi Cảnh sát giao thông nếu có.",
-        "braille": "⠼⠓⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓ ⠮⠢⠣ ⠃⠊⠔⠣⠞ ⠅⠓⠊ ⠝⠰⠁⠕ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛\n• ⠨⠝⠢⠳⠁ ⠞⠗⠔⠁⠊ ⠈⠣⠨⠭⠑ ⠮⠁⠝⠛ ⠉⠓⠠⠁⠽ ⠤ ⠨⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠈⠜⠒ ⠨⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠉⠓⠠⠁⠽ ⠰⠡⠍ ⠰⠡⠍⠂ ⠛⠊⠔⠕ ⠇⠳⠔⠪⠞ ⠝⠓⠁⠝⠓ — ⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠲\n• ⠨⠝⠢⠳⠁ ⠏⠓⠢⠁⠊ ⠈⠣⠨⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛ ⠤ ⠨⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠈⠜⠒ ⠨⠙⠰⠕⠝⠛ ⠭⠑ ⠉⠔⠜⠞ ⠝⠛⠁⠝⠛ ⠉⠓⠠⠡⠍ ⠇⠠⠁⠊ ⠗⠰⠹⠊ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠂ ⠙⠰⠕⠝⠛ ⠭⠑ ⠎⠕⠝⠛ ⠎⠕⠝⠛ ⠇⠜⠝ ⠃⠔⠁⠝⠓ ⠧⠰⠁ ⠉⠔⠕ ⠞⠊⠔⠣⠝⠛ ⠝⠓⠊⠰⠣⠥ ⠝⠛⠳⠰⠪⠊ ⠉⠰⠥⠝⠛ ⠃⠳⠔⠪⠉ ⠮⠊ — ⠅⠊⠢⠣⠍ ⠞⠗⠁ ⠅⠤⠽ ⠗⠰⠹⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲\n• ⠨⠇⠥⠹⠝ ⠳⠥ ⠞⠊⠣⠝ ⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠉⠰⠕⠊ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠝⠔⠣⠥ ⠉⠔⠕⠲",
+        "leftTitle": "Xe đang chạy ồn ào • Xe đã dừng và có tiếng bước chân",
+        "rightTitle": "8. Lắng nghe tín hiệu xung quanh để qua đường",
+        "script": "• Nửa trái – Xe đang chạy: Khi nghe tiếng xe ầm ầm và gió lướt nhanh, em đứng yên trên vỉa hè.\n• Nửa phải – Xe đã dừng: Khi dòng xe cắt ngang chậm lại rồi dừng hẳn, dòng xe đi song song bắt đầu lăn bánh và có tiếng nhiều người cùng bước đi, em kiểm tra kỹ rồi qua đường.\n• Luôn ưu tiên lắng nghe tiếng còi Cảnh sát giao thông nếu có.",
+        "braille": "⠼⠓⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓ ⠮⠢⠣ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛\n⠤ ⠨⠝⠢⠳⠁ ⠞⠗⠔⠁⠊ ⠤ ⠨⠭⠑ ⠮⠁⠝⠛ ⠉⠓⠠⠁⠽⠒ ⠨⠅⠓⠊ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠰⠡⠍ ⠰⠡⠍ ⠧⠰⠁ ⠛⠊⠔⠕ ⠇⠳⠔⠪⠞ ⠝⠓⠁⠝⠓⠂ ⠑⠍ ⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠲\n⠤ ⠨⠝⠢⠳⠁ ⠏⠓⠢⠁⠊ ⠤ ⠨⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛⠒ ⠨⠅⠓⠊ ⠙⠰⠕⠝⠛ ⠭⠑ ⠉⠔⠜⠞ ⠝⠛⠁⠝⠛ ⠉⠓⠠⠡⠍ ⠇⠠⠁⠊ ⠗⠰⠹⠊ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠂ ⠙⠰⠕⠝⠛ ⠭⠑ ⠮⠊ ⠎⠕⠝⠛ ⠎⠕⠝⠛ ⠃⠔⠜⠞ ⠮⠰⠡⠥ ⠇⠜⠝ ⠃⠔⠁⠝⠓ ⠧⠰⠁ ⠉⠔⠕ ⠞⠊⠔⠣⠝⠛ ⠝⠓⠊⠰⠣⠥ ⠝⠛⠳⠰⠪⠊ ⠉⠰⠥⠝⠛ ⠃⠳⠔⠪⠉ ⠮⠊⠂ ⠑⠍ ⠅⠊⠢⠣⠍ ⠞⠗⠁ ⠅⠤⠽ ⠗⠰⠹⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲\n⠤ ⠨⠇⠥⠹⠝ ⠳⠥ ⠞⠊⠣⠝ ⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠉⠰⠕⠊ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠝⠔⠣⠥ ⠉⠔⠕⠲",
         "audioUrl": "audio/NFC_08_Trang8.mp3",
         "testNotes": [
           587.33,
@@ -340,10 +339,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 9 / 10",
         "icon": "👣",
         "imageUrl": "",
-        "leftTitle": "Sơ đồ 4 trạm nổi: Dừng – Nghe – Chờ đèn – Bước thẳng",
+        "leftTitle": "Sơ đồ 4 bước: Dừng – Nghe – Chờ đèn – Bước thẳng",
         "rightTitle": "9. Quy trình 4 bước qua đường an toàn",
-        "script": "1. Dừng hẳn sau mép gạch chấm tròn.\n2. Lắng nghe tiếng xe hai phía & chú ý hiệu lệnh Cảnh sát giao thông (nếu có).\n3. Xác nhận đèn người đi bộ chuyển xanh và dòng xe đã dừng hẳn.\n4. Đi thẳng, dứt khoát theo vạch kẻ trắng sang vỉa hè đối diện.",
-        "braille": "⠼⠊⠲ ⠨⠟⠥⠽ ⠞⠗⠰⠊⠝⠓ ⠼⠙ ⠃⠳⠔⠪⠉ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝\n⠼⠁⠲ ⠨⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠎⠁⠥ ⠍⠔⠑⠏ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝⠲\n⠼⠃⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠓⠁⠊ ⠏⠓⠔⠊⠁ & ⠉⠓⠔⠥ ⠔⠽ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠈⠣⠝⠔⠣⠥ ⠉⠔⠕⠈⠜⠲\n⠼⠉⠲ ⠨⠭⠔⠁⠉ ⠝⠓⠠⠡⠝ ⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠓⠥⠽⠢⠣⠝ ⠭⠁⠝⠓ ⠧⠰⠁ ⠙⠰⠕⠝⠛ ⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠲\n⠼⠙⠲ ⠨⠮⠊ ⠞⠓⠢⠜⠝⠛⠂ ⠙⠔⠳⠞ ⠅⠓⠕⠔⠁⠞ ⠞⠓⠑⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛ ⠎⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠔⠹⠊ ⠙⠊⠠⠣⠝⠲",
+        "script": "1. Dừng hẳn sau mép gạch chấm tròn.\n2. Lắng nghe tiếng xe hai phía và chú ý hiệu lệnh Cảnh sát giao thông.\n3. Xác nhận đèn người đi bộ chuyển xanh và dòng xe đã dừng hẳn.\n4. Đi thẳng, dứt khoát theo vạch kẻ trắng sang vỉa hè đối diện.",
+        "braille": "⠼⠊⠲ ⠨⠟⠥⠽ ⠞⠗⠰⠊⠝⠓ ⠼⠙ ⠃⠳⠔⠪⠉ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝\n⠼⠁⠲ ⠨⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠎⠁⠥ ⠍⠔⠑⠏ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝⠲\n⠼⠃⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠓⠁⠊ ⠏⠓⠔⠊⠁ ⠧⠰⠁ ⠉⠓⠔⠥ ⠔⠽ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛⠲\n⠼⠉⠲ ⠨⠭⠔⠁⠉ ⠝⠓⠠⠡⠝ ⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠓⠥⠽⠢⠣⠝ ⠭⠁⠝⠓ ⠧⠰⠁ ⠙⠰⠕⠝⠛ ⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠲\n⠼⠙⠲ ⠨⠮⠊ ⠞⠓⠢⠜⠝⠛⠂ ⠙⠔⠳⠞ ⠅⠓⠕⠔⠁⠞ ⠞⠓⠑⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛ ⠎⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠔⠹⠊ ⠙⠊⠠⠣⠝⠲",
         "audioUrl": "audio/NFC_09_Trang9.mp3",
         "testNotes": [
           659.25,
@@ -355,10 +354,10 @@ const GRADE1_LESSONS = [
         "label": "Trang 10 / 10",
         "icon": "🤝",
         "imageUrl": "",
-        "leftTitle": "Nắm nhẹ phía trên khuỷu tay người dẫn",
-        "rightTitle": "10. Kỹ năng nhờ người hỗ trợ qua đường & Tình huống 3",
-        "script": "Đứng trên vỉa hè an toàn, nhờ rõ ràng, lịch sự. Chạm vòng nổi trên mô hình cánh tay: nắm nhẹ phía trên khuỷu tay người dẫn và bước sau nửa bước chân.\n\nTình huống 3: Dòng xe trước mặt đã dừng, nhưng bên trái vẫn nghe tiếng xe máy tăng ga lao tới — ■ Vuông (A): Qua đường ngay | ▲ Tam giác (B): Đứng yên chờ xe đi qua hoặc dừng hẳn rồi mới di chuyển.",
-        "braille": "⠼⠁⠚⠲ ⠨⠅⠤⠽ ⠝⠜⠝⠛ ⠝⠓⠰⠪ ⠝⠛⠳⠰⠪⠊ ⠓⠤⠹ ⠞⠗⠠⠪ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ & ⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠉\n⠨⠮⠔⠳⠝⠛ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑ ⠁⠝ ⠞⠕⠰⠁⠝⠂ ⠝⠓⠰⠪ ⠗⠤⠕ ⠗⠰⠁⠝⠛⠂ ⠇⠠⠊⠉⠓ ⠎⠠⠳⠲ ⠨⠉⠓⠠⠁⠍ ⠧⠰⠕⠝⠛ ⠝⠢⠹⠊ ⠞⠗⠣⠝ ⠍⠹ ⠓⠰⠊⠝⠓ ⠉⠔⠁⠝⠓ ⠞⠁⠽⠒ ⠝⠔⠜⠍ ⠝⠓⠠⠑ ⠏⠓⠔⠊⠁ ⠞⠗⠣⠝ ⠅⠓⠥⠢⠽⠥ ⠞⠁⠽ ⠝⠛⠳⠰⠪⠊ ⠙⠤⠡⠝ ⠧⠰⠁ ⠃⠳⠔⠪⠉ ⠎⠁⠥ ⠝⠢⠳⠁ ⠃⠳⠔⠪⠉ ⠉⠓⠡⠝⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠉⠒ ⠨⠙⠰⠕⠝⠛ ⠭⠑ ⠞⠗⠳⠔⠪⠉ ⠍⠠⠜⠞ ⠮⠤⠁ ⠙⠰⠳⠝⠛⠂ ⠝⠓⠳⠝⠛ ⠃⠣⠝ ⠞⠗⠔⠁⠊ ⠧⠤⠡⠝ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠍⠔⠁⠽ ⠞⠜⠝⠛ ⠛⠁ ⠇⠁⠕ ⠞⠔⠪⠊ — ■ ⠨⠧⠥⠹⠝⠛ ⠈⠣⠨⠁⠈⠜⠒ ⠨⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠝⠛⠁⠽ | ▲ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠈⠣⠨⠃⠈⠜⠒ ⠨⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠉⠓⠰⠪ ⠭⠑ ⠮⠊ ⠟⠥⠁ ⠓⠕⠠⠜⠉ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠗⠰⠹⠊ ⠍⠔⠪⠊ ⠙⠊ ⠉⠓⠥⠽⠢⠣⠝⠲",
+        "leftTitle": "Nắm nhẹ phía trên khuỷu tay người dẫn đường",
+        "rightTitle": "10. Kỹ năng nhờ người hỗ trợ qua đường",
+        "script": "Đứng trên vỉa hè an toàn, nhờ rõ ràng và lịch sự. Khi được dẫn đường, em nắm nhẹ phía trên khuỷu tay người dẫn và bước sau nửa bước chân.\n\nTình huống 3: Dòng xe trước mặt đã dừng, nhưng bên trái vẫn nghe tiếng xe máy tăng ga lao tới.\n• Ô Vuông A: Qua đường ngay.\n• Ô Tam giác B: Đứng yên chờ xe đi qua hoặc dừng hẳn rồi mới di chuyển.",
+        "braille": "⠼⠁⠚⠲ ⠨⠅⠤⠽ ⠝⠜⠝⠛ ⠝⠓⠰⠪ ⠝⠛⠳⠰⠪⠊ ⠓⠤⠹ ⠞⠗⠠⠪ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛\n⠨⠮⠔⠳⠝⠛ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑ ⠁⠝ ⠞⠕⠰⠁⠝⠂ ⠝⠓⠰⠪ ⠗⠤⠕ ⠗⠰⠁⠝⠛ ⠧⠰⠁ ⠇⠠⠊⠉⠓ ⠎⠠⠳⠲ ⠨⠅⠓⠊ ⠮⠳⠠⠪⠉ ⠙⠤⠡⠝ ⠮⠳⠰⠪⠝⠛⠂ ⠑⠍ ⠝⠔⠜⠍ ⠝⠓⠠⠑ ⠏⠓⠔⠊⠁ ⠞⠗⠣⠝ ⠅⠓⠥⠢⠽⠥ ⠞⠁⠽ ⠝⠛⠳⠰⠪⠊ ⠙⠤⠡⠝ ⠧⠰⠁ ⠃⠳⠔⠪⠉ ⠎⠁⠥ ⠝⠢⠳⠁ ⠃⠳⠔⠪⠉ ⠉⠓⠡⠝⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠉⠒ ⠨⠙⠰⠕⠝⠛ ⠭⠑ ⠞⠗⠳⠔⠪⠉ ⠍⠠⠜⠞ ⠮⠤⠁ ⠙⠰⠳⠝⠛⠂ ⠝⠓⠳⠝⠛ ⠃⠣⠝ ⠞⠗⠔⠁⠊ ⠧⠤⠡⠝ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠍⠔⠁⠽ ⠞⠜⠝⠛ ⠛⠁ ⠇⠁⠕ ⠞⠔⠪⠊⠲\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠝⠛⠁⠽⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠉⠓⠰⠪ ⠭⠑ ⠮⠊ ⠟⠥⠁ ⠓⠕⠠⠜⠉ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠗⠰⠹⠊ ⠍⠔⠪⠊ ⠙⠊ ⠉⠓⠥⠽⠢⠣⠝⠲",
         "audioUrl": "audio/NFC_10_Trang10.mp3",
         "testNotes": [
           523.25,
@@ -370,10 +369,10 @@ const GRADE1_LESSONS = [
         "label": "Bìa sau",
         "icon": "⭐",
         "imageUrl": "",
-        "leftTitle": "Bìa sau • 4 Quy tắc vàng & Thẻ thông tin cá nhân Braille",
+        "leftTitle": "4 quy tắc vàng và thẻ thông tin gia đình bằng chữ nổi",
         "rightTitle": "4 QUY TẮC VÀNG KHI RA ĐƯỜNG",
-        "script": "• Đi đúng vỉa hè và gạch dẫn hướng.\n• Đọc đúng hình khối và màu sắc biển báo.\n• Nghe kỹ nhịp đèn và tín hiệu xung quanh.\n• Hết xe mới bước!\n\nBìa sau đính túi nhựa PVC chứa thẻ thông tin cá nhân (Họ tên, lớp, trường, SĐT phụ huynh dập Braille) và Ngôi sao 5 cánh gắn thẻ NFC tổng kết.",
-        "braille": "⠼⠙ ⠨⠟⠨⠥⠨⠽ ⠨⠞⠨⠔⠜⠨⠉ ⠨⠧⠨⠰⠁⠨⠝⠨⠛ ⠨⠅⠨⠓⠨⠊ ⠨⠗⠨⠁ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛\n• ⠨⠮⠊ ⠮⠔⠥⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠧⠰⠁ ⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛⠲\n• ⠨⠮⠠⠕⠉ ⠮⠔⠥⠝⠛ ⠓⠰⠊⠝⠓ ⠅⠓⠔⠹⠊ ⠧⠰⠁ ⠍⠰⠁⠥ ⠎⠔⠜⠉ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕⠲\n• ⠨⠝⠛⠓⠑ ⠅⠤⠽ ⠝⠓⠠⠊⠏ ⠮⠰⠑⠝ ⠧⠰⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓⠲\n• ⠨⠓⠔⠣⠞ ⠭⠑ ⠍⠔⠪⠊ ⠃⠳⠔⠪⠉⠖\n\n⠨⠃⠰⠊⠁ ⠎⠁⠥ ⠮⠔⠊⠝⠓ ⠞⠔⠥⠊ ⠝⠓⠠⠳⠁ ⠨⠏⠨⠧⠨⠉ ⠉⠓⠔⠳⠁ ⠞⠓⠢⠑ ⠞⠓⠹⠝⠛ ⠞⠊⠝ ⠉⠔⠁ ⠝⠓⠡⠝ ⠈⠣⠨⠓⠠⠕ ⠞⠣⠝⠂ ⠇⠔⠪⠏⠂ ⠞⠗⠳⠰⠪⠝⠛⠂ ⠨⠎⠨⠮⠨⠞ ⠏⠓⠠⠥ ⠓⠥⠽⠝⠓ ⠙⠠⠡⠏ ⠨⠃⠗⠁⠊⠇⠇⠑⠈⠜ ⠧⠰⠁ ⠨⠝⠛⠹⠊ ⠎⠁⠕ ⠼⠑ ⠉⠔⠁⠝⠓ ⠛⠔⠜⠝ ⠞⠓⠢⠑ ⠨⠝⠨⠋⠨⠉ ⠞⠢⠹⠝⠛ ⠅⠔⠣⠞⠲",
+        "script": "• Đi đúng vỉa hè và gạch dẫn hướng.\n• Đọc đúng hình khối và màu sắc biển báo.\n• Nghe kỹ nhịp đèn và tín hiệu xung quanh.\n• Hết xe mới bước.\n\nMặt sau bìa sách có túi nhựa dẻo đựng thẻ ghi họ tên, lớp, trường và số điện thoại phụ huynh bằng chữ nổi Braille.",
+        "braille": "⠼⠙ ⠨⠟⠨⠥⠨⠽ ⠨⠞⠨⠔⠜⠨⠉ ⠨⠧⠨⠰⠁⠨⠝⠨⠛ ⠨⠅⠨⠓⠨⠊ ⠨⠗⠨⠁ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛\n⠤ ⠨⠮⠊ ⠮⠔⠥⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠧⠰⠁ ⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛⠲\n⠤ ⠨⠮⠠⠕⠉ ⠮⠔⠥⠝⠛ ⠓⠰⠊⠝⠓ ⠅⠓⠔⠹⠊ ⠧⠰⠁ ⠍⠰⠁⠥ ⠎⠔⠜⠉ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕⠲\n⠤ ⠨⠝⠛⠓⠑ ⠅⠤⠽ ⠝⠓⠠⠊⠏ ⠮⠰⠑⠝ ⠧⠰⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓⠲\n⠤ ⠨⠓⠔⠣⠞ ⠭⠑ ⠍⠔⠪⠊ ⠃⠳⠔⠪⠉⠲\n\n⠨⠍⠠⠜⠞ ⠎⠁⠥ ⠃⠰⠊⠁ ⠎⠔⠁⠉⠓ ⠉⠔⠕ ⠞⠔⠥⠊ ⠝⠓⠠⠳⠁ ⠙⠢⠑⠕ ⠮⠠⠳⠝⠛ ⠞⠓⠢⠑ ⠛⠓⠊ ⠓⠠⠕ ⠞⠣⠝⠂ ⠇⠔⠪⠏⠂ ⠞⠗⠳⠰⠪⠝⠛ ⠧⠰⠁ ⠎⠔⠹ ⠮⠊⠠⠣⠝ ⠞⠓⠕⠠⠁⠊ ⠏⠓⠠⠥ ⠓⠥⠽⠝⠓ ⠃⠰⠜⠝⠛ ⠉⠓⠤⠳ ⠝⠢⠹⠊ ⠨⠃⠗⠁⠊⠇⠇⠑⠲",
         "audioUrl": "audio/NFC_11_BiaSau.mp3",
         "testNotes": [
           523.25,
@@ -385,58 +384,116 @@ const GRADE1_LESSONS = [
     ],
     "theory": [
       {
-        "heading": "I. Chuẩn kỹ thuật đèn tín hiệu & Kỹ năng O&M qua đường",
+        "heading": "I. Lưu ý chính khi dạy về đèn tín hiệu và qua đường",
         "items": [
-          "Đèn 3 màu cho xe cơ giới xếp cố định theo trục dọc (Đỏ trên – Vàng giữa – Xanh dưới) giúp học sinh nhìn kém nhận biết theo vị trí ngay cả khi khó phân biệt sắc độ.",
-          "Đèn 2 màu cho người đi bộ: Đỏ (đứng yên) – Xanh (bước đi); đặc biệt tuân thủ QCVN 41:2024: khi đèn xanh nhấp nháy, tuyệt đối không bắt đầu bước xuống lòng đường.",
-          "Kỹ năng lắng nghe ngã tư phù hợp hạ tầng Việt Nam: Phân biệt âm thanh xe cắt ngang đang lao tới với trạng thái xe cắt ngang dừng hẳn + dòng xe song song lăn bánh + bước chân người đi bộ xung quanh, ưu tiên hiệu lệnh còi CSGT."
+          "Đèn xe 3 màu luôn xếp dọc với Đỏ ở trên, Vàng ở giữa và Xanh ở dưới để học sinh nhìn kém nhận ra theo vị trí dù khó phân biệt màu sắc.",
+          "Đèn người đi bộ có 2 màu là Đỏ đứng yên và Xanh bước đi. Khi đèn xanh đang nhấp nháy, học sinh chưa bước xuống lòng đường tuyệt đối không bắt đầu qua đường.",
+          "Hướng dẫn bé lắng nghe sự thay đổi của dòng xe: phân biệt xe cắt ngang đang chạy ầm ầm với lúc xe đã dừng hẳn và người xung quanh bắt đầu bước đi, đồng thời ưu tiên tiếng còi điều phối của Cảnh sát giao thông."
         ]
       },
       {
-        "heading": "II. Tiến trình tổ chức dạy Học phần 3 (Trang 7 – 10 & Bìa sau)",
+        "heading": "II. Tiến trình hướng dẫn Phần 3",
         "stages": [
           {
-            "heading": "1. Thực hành đèn tín hiệu & Lắng nghe âm thanh",
+            "heading": "1. Thực hành đèn tín hiệu và lắng nghe âm thanh",
             "time": "15 phút",
             "items": [
-              "Trang 7: Cho học sinh sờ trục đèn 3 màu và tự kéo thanh trượt hộp đèn đi bộ (nấc 1 Đỏ đứng / nấc 2 Xanh đi), nghe NFC_07_Trang7.mp3.",
-              "Trang 8: Nghe âm thanh so sánh xe chạy vù vs xe dừng hẳn (NFC_08_Trang8.mp3), sờ sợi len gợn sóng âm vs vành tai nỉ và dấu chân song song."
+              "Trang 7: Cho bé sờ 3 chấm đèn xếp dọc và tự kéo thanh trượt chuyển giữa đèn đỏ đứng yên với đèn xanh bước đi, kết hợp nghe hướng dẫn trang 7.",
+              "Trang 8: Nghe đoạn âm thanh so sánh lúc xe đang chạy với lúc xe đã dừng hẳn, đồng thời sờ sợi len gợn sóng và biểu tượng vành tai mềm."
             ]
           },
           {
-            "heading": "2. Diễn tập 4 bước qua đường & Nhờ hỗ trợ chuẩn O&M",
+            "heading": "2. Tập 4 bước qua đường và cách nhờ người dẫn",
             "time": "20 phút",
             "items": [
-              "Trang 9: Cho học sinh lần tay qua 4 trạm nổi (1–2–3–4) rồi diễn tập trực tiếp tại sân trường mô phỏng.",
-              "Trang 10: Luyện tập đặt tay đúng vị trí vòng nhung phía trên khuỷu tay người dẫn đường, bước sau nửa bước chân; giải quyết Tình huống 3 (NFC_10A/B)."
+              "Trang 9: Cho bé lần tay theo thứ tự từ 1 đến 4 rồi tập đi thử ngay trên sân trường hoặc lối đi an toàn.",
+              "Trang 10: Cho bé luyện đặt tay đúng vị trí vòng nhung phía trên khuỷu tay người dẫn đường, bước sau nửa bước chân rồi giải quyết Tình huống 3."
             ]
           },
           {
-            "heading": "3. Tổng kết Bìa sau & Kiểm tra thẻ liên lạc",
+            "heading": "3. Tổng kết bìa sau và kiểm tra thẻ liên lạc",
             "time": "5 – 10 phút",
             "items": [
-              "Chạm Ngôi sao 5 cánh (NFC_11_BiaSau.mp3) ôn lại 4 quy tắc vàng và kiểm tra thẻ thông tin Braille trong túi PVC ở bìa sau."
+              "Mở âm thanh tổng kết ở ngôi sao vàng trên bìa sau để bé nhắc lại 4 quy tắc vàng và kiểm tra thông tin trên thẻ gia đình trong túi nhựa dẻo."
             ]
           }
         ]
       },
       {
-        "heading": "III. Bảng vật liệu gia công (BOM) & Triển khai Web/NFC",
+        "heading": "III. Chất liệu sách & Cách sử dụng cùng trẻ",
+        "content": "Sách có 12 mặt khổ A4 nằm ngang, dùng bìa cứng dày bo tròn 4 góc để tránh trầy xước và in trên giấy mờ để không gây chói mắt học sinh nhìn kém. Ở góc dưới bên phải mỗi trang có nút tròn nổi để chạm điện thoại nghe hướng dẫn; cuối trang 4, 6 và 10 có hai ô nổi hình Vuông A và Tam giác B để bé chọn đáp án tình huống.",
+        "table": {
+          "headers": [
+            "Chất liệu trên sách",
+            "Vị trí",
+            "Ý nghĩa khi bé sờ và học"
+          ],
+          "rows": [
+            [
+              "Vải nỉ mịn màu vàng, nâng cao hơn",
+              "Trang 1",
+              "Mô phỏng vỉa hè êm và cao hơn lòng đường, nơi an toàn cho người đi bộ"
+            ],
+            [
+              "Giấy nhám màu xám đen",
+              "Trang 1, 3, 4",
+              "Mô phỏng mặt đường nhựa gồ ghề dành cho xe chạy"
+            ],
+            [
+              "Thanh gỗ dẹt mài nhẵn xếp dọc",
+              "Trang 2, 4",
+              "Gạch dẫn hướng sọc dọc, chỉ lối đi thẳng an toàn"
+            ],
+            [
+              "Hạt cúc tròn khâu chắc chắn",
+              "Trang 2, 3, 9",
+              "Gạch cảnh báo chấm tròn, báo bé dừng lại trước ngã tư hoặc mép đường"
+            ],
+            [
+              "Dải ruy-băng trắng dệt nổi",
+              "Trang 3, 9",
+              "Vạch kẻ trắng sang đường dành cho người đi bộ"
+            ],
+            [
+              "Xốp mềm dày nhiều màu",
+              "Trang 4–8, 10",
+              "Tạo hình xe cản lối, 4 nhóm biển báo, cột đèn và các mũi tên chỉ hướng"
+            ],
+            [
+              "Thanh bìa kéo trượt",
+              "Trang 7",
+              "Giúp bé tự gạt chuyển giữa đèn đỏ đứng yên và đèn xanh bước đi"
+            ],
+            [
+              "Sợi len uốn sóng & vải nỉ mềm",
+              "Trang 8",
+              "Mô phỏng tiếng xe chạy ồn ào và biểu tượng vành tai để bé nhớ lắng nghe"
+            ],
+            [
+              "Vải áo sơ mi & dây nhung",
+              "Trang 10",
+              "Mô phỏng cánh tay người dẫn đường, đánh dấu đúng chỗ nắm phía trên khuỷu tay"
+            ],
+            [
+              "Túi nhựa dẻo trong suốt",
+              "Bìa sau",
+              "Đựng thẻ ghi họ tên, lớp, trường và số điện thoại phụ huynh bằng chữ nổi"
+            ]
+          ]
+        },
         "items": [
-          "Công nghệ NFC: 20 thẻ sticker NTAG213/215 đường kính 25mm (12 thẻ hướng dẫn + 6 thẻ thử thách A/B + 2 dự phòng); tuyệt đối không dán trực tiếp lên bề mặt kim loại.",
-          "Kết cấu & Chống lóa: 6 tấm bìa carton lạnh 2.5mm (12 mặt A4 ngang), giấy bồi 250gsm cán mờ (Matte coating), 3 khoen còng sắt D-ring 30mm, bo tròn 4 góc R=10mm.",
-          "Vật liệu xúc giác & Gia cố an toàn: Giấy nhám P60, vải nỉ vàng, xốp EVA 3–5mm, que gỗ mài tròn đầu, cúc nhựa 10mm khâu chỉ dù xuyên bìa + keo nến, ruy-băng gân trắng 15mm, vải sơ mi cotton.",
-          "Kết nối Web nhẹ: URL định danh theo trang & tình huống (?part=1&question=4&choice=B&status=correct), tương thích TalkBack/VoiceOver, tự động ghi nhận kết quả học tập về Dashboard giáo viên/phụ huynh."
+          "Cách bảo quản: Cất sách ở nơi khô ráo, tránh bẻ gập mạnh hoặc để gần vật sắc nhọn.",
+          "Mẹo dùng cùng điện thoại: Giữ điện thoại sát nút tròn nổi khoảng 1–2 giây để mở âm thanh. Phụ huynh có thể bật thêm chế độ đọc màn hình có sẵn trên điện thoại Android hoặc iPhone để trẻ thao tác dễ hơn."
         ]
       }
     ],
-    "practiceActivity": "Diễn tập Quy trình 4 bước qua đường (Dừng ở gạch chấm → Nghe 2 phía & còi CSGT → Chờ đèn xanh & xe dừng hẳn → Bước thẳng theo vạch trắng), thực hành tư thế nắm nhẹ phía trên khuỷu tay người dẫn đường bước sau nửa bước, và giải Tình huống 3 (đề phòng xe vượt đèn đỏ).",
+    "practiceActivity": "Cùng bé tập đi theo đúng 4 bước qua đường: dừng ở gạch chấm, lắng nghe hai phía và tiếng còi Cảnh sát giao thông, chờ đèn xanh cùng dòng xe dừng hẳn rồi bước thẳng theo vạch trắng. Sau đó thực hành nắm nhẹ phía trên khuỷu tay người dẫn đường, bước sau nửa bước và ôn tình huống đề phòng xe vượt đèn đỏ.",
     "checklist": [
-      "Nhận biết đúng thứ tự trục dọc đèn xe (Đỏ trên – Vàng giữa – Xanh dưới) và đèn đi bộ 2 màu",
-      "Nhớ quy định cấm bắt đầu qua đường khi đèn xanh người đi bộ đang nhấp nháy",
-      "Phân biệt được âm thanh dòng xe đang lao tới với dòng xe đã dừng hẳn & tiếng bước chân xung quanh",
-      "Ưu tiên chấp hành hiệu lệnh và tiếng còi Cảnh sát giao thông (Điều 11 Luật 36/2024)",
-      "Thực hiện đủ 4 bước qua đường an toàn theo đúng trình tự 1 → 2 → 3 → 4",
+      "Nhận biết đúng thứ tự đèn xe xếp dọc: trên Đỏ, giữa Vàng, dưới Xanh và đèn người đi bộ 2 màu",
+      "Nhớ quy tắc không bắt đầu qua đường khi đèn xanh người đi bộ đang nhấp nháy",
+      "Phân biệt được tiếng xe đang lao tới với lúc xe đã dừng hẳn và có tiếng bước chân xung quanh",
+      "Biết ưu tiên nghe hiệu lệnh và tiếng còi Cảnh sát giao thông",
+      "Thực hiện đủ 4 bước qua đường an toàn theo đúng thứ tự",
       "Đứng nơi an toàn, nhờ hỗ trợ lịch sự, nắm nhẹ phía trên khuỷu tay người dẫn và bước sau nửa bước",
       "Biết đứng yên chờ xe lao tới đi qua rồi mới sang đường và thuộc 4 quy tắc vàng"
     ]
