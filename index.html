@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Cẩm Nang Đi Đường An Toàn (Lớp 4–5): giáo án ATGT chuẩn Luật 36/2024/QH15 & QCVN 41:2024/BGTVT, sách xúc giác 3D – sách nói kèm chữ nổi Braille, thử thách NFC A/B và bảng theo dõi tiến độ." />
+  <meta name="description" content="Cẩm Nang Đi Đường An Toàn (Lớp 4–5): giáo án ATGT, sách nói kèm chữ nổi Braille, câu hỏi tình huống và hướng dẫn sử dụng dành cho phụ huynh và giáo viên." />
   <meta name="theme-color" content="#1E5F94" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2942'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23FDE047'/%3E%3Ctext x='32' y='40' font-family='Arial' font-size='24' font-weight='bold' fill='%230F2942' text-anchor='middle'%3E📘%3C/text%3E%3C/svg%3E" />
   <title>Cẩm Nang Đi Đường An Toàn - Lớp 4–5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,35 +43,18 @@
       <div class="a11y-tools" role="group" aria-label="Tùy chỉnh hiển thị">
         <button type="button" class="tool-btn" id="fontDownBtn" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button>
         <button type="button" class="tool-btn" id="fontUpBtn" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button>
-        <button type="button" class="tool-btn" id="contrastBtn" aria-pressed="false" aria-label="Bật chế độ nền tối tương phản cao" title="Chế độ tối tương phản cao">◐</button>
+        <button type="button" class="tool-btn" id="contrastBtn" aria-pressed="false" aria-label="Bật chế độ nền tối tương phản cao" title="Chế độ tối">◐</button>
       </div>
     </div>
   </header>
 
   <main class="container" id="main" tabindex="-1">
 
-    <!-- Hộp thông báo 1-chạm khi quét từ thẻ NFC vật lý -->
-    <div class="nfc-scan-banner" id="nfcScanBanner" role="region" aria-label="Thẻ NFC vừa quét" hidden>
-      <div class="nfc-scan-info">
-        <span class="nfc-scan-badge" id="nfcScanCode">NFC</span>
-        <strong id="nfcScanTitle">Đã nhận diện thẻ NFC</strong>
-      </div>
-      <div class="nfc-scan-actions">
-        <button type="button" class="btn-yellow nfc-tap-play" id="nfcTapPlayBtn">🔊 Chạm để nghe ngay</button>
-        <button type="button" class="tool-btn nfc-banner-close" id="nfcBannerCloseBtn" aria-label="Đóng thông báo NFC">✕</button>
-      </div>
-    </div>
-
     <!-- ================= TRANG CHỦ ================= -->
-    <section id="sec-home" class="tab-section" aria-labelledby="homeHeroTitle">
+    <section id="sec-home" class="tab-section" aria-labelledby="homeTeamTitle">
       <div class="hero">
-        <div class="hero-badges">
-          <span class="law-pill">Luật TTATGTĐB 36/2024/QH15</span>
-          <span class="law-pill">QCVN 41:2024/BGTVT</span>
-          <span class="law-pill">12 trang Xúc giác • 18 thẻ NFC</span>
-        </div>
-        <h1 class="hero-title" id="homeHeroTitle">Cẩm Nang Đi Đường An Toàn (Lớp 4–5)</h1>
-        <p class="hero-sub">Sách hướng dẫn thực hành An toàn giao thông đa giác quan dành cho học sinh khiếm thị hoàn toàn và nhìn kém (9–11 tuổi): mô hình xúc giác nổi 3D, chữ nổi Braille, âm thanh hiện trường NFC 2 lớp và bảng theo dõi tiến độ học tập.</p>
+        <h1 class="hero-title">Cẩm Nang Đi Đường An Toàn (Lớp 4–5)</h1>
+        <p class="hero-sub">Giáo án ATGT chuẩn Luật 36/2024 & QCVN 41:2024, sách nói kèm chữ nổi Braille, câu hỏi tình huống và bảng kiểm thực hành dành cho phụ huynh và giáo viên.</p>
         <div class="team-line">
           <strong id="homeTeamTitle">Nhóm 1 – Cẩm Nang Đi Đường An Toàn</strong>
           <ul class="member-chips" id="homeMembersChips" aria-label="Thành viên nhóm"></ul>
@@ -80,10 +62,10 @@
       </div>
 
       <div class="list-head">
-        <h2 class="section-heading">Cấu trúc 12 trang sách <span class="count-pill" id="lessonCountText">3 học phần</span></h2>
+        <h2 class="section-heading">Lớp 4–5 <span class="count-pill" id="lessonCountText">3 học phần</span></h2>
         <div class="search-box">
           <span class="search-icon" aria-hidden="true">🔍</span>
-          <input type="search" id="keywordSearchInput" placeholder="Tìm học phần, biển P.112, W.209, gạch dẫn hướng, NFC..." aria-label="Tìm bài học" autocomplete="off" />
+          <input type="search" id="keywordSearchInput" placeholder="Tìm học phần, biển báo, đèn tín hiệu, gạch dẫn hướng..." aria-label="Tìm bài học" autocomplete="off" />
           <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Xóa từ khóa">✕</button>
         </div>
       </div>
@@ -93,108 +75,68 @@
 
     <!-- ================= GIÁO ÁN & SÁCH NÓI ================= -->
     <section id="sec-lesson" class="tab-section" aria-labelledby="currentLessonHeading">
-      <div class="pills-wrap" id="lessonPills" role="group" aria-label="Chọn học phần"></div>
+      <div class="pills-wrap" id="lessonPills" role="group" aria-label="Chọn bài học"></div>
 
       <div class="lesson-head">
         <p class="crumb"><a href="#home">Trang chủ</a> <span aria-hidden="true">›</span> <span id="currentLessonTag">Lớp 4–5 • Phần 1</span></p>
-        <h2 id="currentLessonHeading" tabindex="-1">Phần 1</h2>
+        <h2 id="currentLessonHeading" tabindex="-1">Bài 1</h2>
         <p id="currentLessonActivityTag" class="activity-sub"></p>
       </div>
 
       <div class="seg" role="tablist" aria-label="Chọn phần học">
-        <button type="button" class="seg-btn" role="tab" id="segTheory" data-part="theory" aria-selected="true" aria-controls="theoryBlock">📄 Giáo án &amp; Thiết kế</button>
-        <button type="button" class="seg-btn" role="tab" id="segBook" data-part="book" aria-selected="false" aria-controls="flipbookBlock">🎧 Sách xúc giác &amp; NFC</button>
+        <button type="button" class="seg-btn" role="tab" id="segTheory" data-part="theory" aria-selected="true" aria-controls="theoryBlock">📄 Giáo án</button>
+        <button type="button" class="seg-btn" role="tab" id="segBook" data-part="book" aria-selected="false" aria-controls="flipbookBlock">🎧 Sách nói</button>
       </div>
 
       <!-- Giáo án -->
       <div class="panel" id="theoryBlock" role="tabpanel" aria-labelledby="segTheory">
         <div class="panel-head">
-          <h3>Giáo án, Cơ sở pháp lý &amp; Hướng dẫn tổ chức dạy học</h3>
+          <h3>Giáo án &amp; Hướng dẫn tổ chức hoạt động</h3>
           <div id="theoryDriveBtnArea"></div>
         </div>
         <div id="theoryMetaArea" class="theory-meta-grid"></div>
         <div id="theoryContentArea" class="theory-body"></div>
         <div class="panel-actions">
-          <button type="button" class="btn-yellow" data-goto-part="book">🎧 Mở Sách xúc giác 3D, Kịch bản NFC &amp; Braille →</button>
+          <button type="button" class="btn-yellow" data-goto-part="book">🎧 Nghe sách nói &amp; xem chữ Braille</button>
         </div>
       </div>
 
       <!-- Sách nói (Flipbook) -->
       <div class="panel" id="flipbookBlock" role="tabpanel" aria-labelledby="segBook" hidden>
         <div class="panel-head">
-          <h3 id="bookTitleDisplay">Sách xúc giác &amp; Âm thanh NFC</h3>
+          <h3 id="bookTitleDisplay">Sách nói</h3>
           <label class="auto-flip-toggle">
             <input type="checkbox" id="autoFlipCheck" />
             <span>Tự chuyển trang khi đọc xong</span>
           </label>
         </div>
 
-        <div class="book" id="bookCard">
+        <div class="book" id="bookCard" aria-live="polite">
           <div class="book-art" id="bookArt"></div>
           <div class="book-text">
-            <div class="page-badges-row">
-              <span class="page-tag" id="pageTag">Bìa trước</span>
-              <span class="nfc-file-pill" id="pageNfcBadge" hidden>📡 NFC_00</span>
-            </div>
+            <span class="page-tag" id="pageTag">Bìa trước</span>
             <h4 id="pageTitle"></h4>
             <p class="script-box" id="pageScript"></p>
 
-            <!-- Tương tác kéo thanh trượt đèn đi bộ trên Trang 7 -->
-            <div class="light-sim-box" id="lightSimWrap" hidden>
-              <div class="light-sim-label">🎚️ Mô phỏng kéo thanh trượt đèn đi bộ (Trang 7):</div>
-              <div class="light-sim-btns" role="group" aria-label="Chọn nấc thanh trượt đèn người đi bộ">
-                <button type="button" class="light-sim-btn active-red" data-light="red">🔴 Nấc 1: Đèn Đỏ (Đứng yên)</button>
-                <button type="button" class="light-sim-btn" data-light="green">🟢 Nấc 2: Đèn Xanh (Bước đi)</button>
-                <button type="button" class="light-sim-btn" data-light="blink">⚠️ Xanh nhấp nháy (Không đi!)</button>
-              </div>
-            </div>
-
-            <!-- Mô phỏng 2 ô thẻ NFC Thử thách phân nhánh A / B (Trang 4, 6, 10) -->
-            <div class="book-nfc-challenge" id="bookChallengeWrap" hidden>
-              <div class="book-nfc-title">📡 Chạm thẻ NFC Thử thách tình huống A / B trên trang này:</div>
-              <div class="book-nfc-btns">
-                <button type="button" class="nfc-pad-btn pad-a" id="nfcPadABtn">
-                  <span class="pad-shape shape-sq" aria-hidden="true">■</span>
-                  <span class="pad-text" id="nfcPadAText">Ô Vuông (A)</span>
-                </button>
-                <button type="button" class="nfc-pad-btn pad-b" id="nfcPadBBtn">
-                  <span class="pad-shape shape-tri" aria-hidden="true">▲</span>
-                  <span class="pad-text" id="nfcPadBText">Ô Tam giác (B)</span>
-                </button>
-              </div>
-              <p class="book-nfc-feedback" id="bookChallengeFeedback" aria-live="polite" hidden></p>
-            </div>
-
-            <!-- Lời thoại phòng thu NFC & Chữ nổi Braille -->
-            <div class="extra-toggles-row">
-              <button type="button" class="btn-outline braille-toggle" id="nfcScriptToggleBtn" aria-expanded="false" aria-controls="nfcScriptPanel" hidden>
-                🎙️ Lời thoại thu âm NFC
-              </button>
-              <button type="button" class="btn-outline braille-toggle" id="brailleToggleBtn" aria-expanded="false" aria-controls="braillePanel" hidden>
+            <div class="braille-wrap" id="brailleWrap" hidden>
+              <button type="button" class="btn-outline braille-toggle" id="brailleToggleBtn" aria-expanded="false" aria-controls="braillePanel">
                 ⠃ Hiện chữ Braille
               </button>
-            </div>
-
-            <div class="nfc-script-panel" id="nfcScriptPanel" hidden>
-              <div class="nfc-sfx-line"><strong>🔊 SFX hiện trường:</strong> <span id="pageNfcSfx"></span></div>
-              <p class="nfc-voice-line" id="pageNfcVoice"></p>
-            </div>
-
-            <div class="braille-panel" id="braillePanel" hidden>
-              <p class="braille-box" id="pageBraille" lang="vi" aria-label="Bản chữ nổi Braille tiếng Việt của trang"></p>
-              <div class="braille-actions">
-                <button type="button" class="btn-link" id="copyBrailleBtn">📋 Chép mã Braille trang này</button>
-                <button type="button" class="btn-link" id="printBrailleAllBtn">🖨️ In Braille cả cuốn (12 trang)</button>
-                <button type="button" class="btn-link" id="printBraillePartBtn">📄 In riêng học phần này</button>
+              <div class="braille-panel" id="braillePanel" hidden>
+                <p class="braille-box" id="pageBraille" lang="vi" aria-label="Bản chữ nổi Braille tiếng Việt của trang"></p>
+                <div class="braille-actions">
+                  <button type="button" class="btn-link" id="copyBrailleBtn">📋 Chép mã Braille trang này</button>
+                  <button type="button" class="btn-link" id="printBrailleBtn">🖨️ Mở bản in Braille cả cuốn</button>
+                </div>
+                <p class="braille-note">Mã Unicode Braille tiếng Việt (không viết tắt, đối chiếu theo Thông tư 15/2019/TT-BGDĐT). Giáo viên nên rà lại khi xuất in dập nổi thực tế.</p>
               </div>
-              <p class="braille-note">Mã Unicode Braille tiếng Việt chuẩn 6 chấm (không viết tắt, đối chiếu Thông tư 15/2019/TT-BGDĐT). Đã lọc sạch ký tự phi-Braille để sẵn sàng xuất in dập nổi.</p>
             </div>
           </div>
         </div>
 
         <div class="player">
           <button type="button" class="btn-nav" id="prevBtn" aria-label="Trang trước">← Trước</button>
-          <button type="button" class="btn-play" id="playBtn" aria-label="Nghe thẻ NFC trang này">
+          <button type="button" class="btn-play" id="playBtn" aria-label="Nghe trang này">
             <span id="playIcon" aria-hidden="true">▶</span>
             <span id="playBtnText">Nghe trang này</span>
           </button>
@@ -213,7 +155,7 @@
           </div>
         </div>
 
-        <p class="kbd-hint">Mẹo: bấm vào hình minh họa để phóng to hoặc tải ảnh PNG/SVG nét cao; dùng phím ← → hoặc vuốt ngang để lật trang.</p>
+        <p class="kbd-hint">Mẹo: dùng phím ← → để chuyển trang, vuốt ngang trên điện thoại.</p>
 
         <div class="panel-actions">
           <button type="button" class="btn-outline" data-goto-part="theory">← Xem giáo án</button>
@@ -221,8 +163,8 @@
       </div>
 
       <div class="next-step">
-        <span>Đã xem xong học phần này?</span>
-        <button type="button" class="btn-blue" id="toPracticeBtn">Sang thực hành &amp; thử thách NFC →</button>
+        <span>Học xong rồi?</span>
+        <button type="button" class="btn-blue" id="toPracticeBtn">Làm bảng kiểm thực hành →</button>
       </div>
 
       <audio id="realAudioPlayer" preload="none"></audio>
@@ -230,17 +172,17 @@
 
     <!-- ================= THỰC HÀNH & ÔN TẬP ================= -->
     <section id="sec-practice" class="tab-section" aria-labelledby="practiceHeading">
-      <h2 class="section-heading" id="practiceHeading" tabindex="-1">Thực hành, Bảng kiểm &amp; Theo dõi tiến độ NFC</h2>
-      <p class="section-sub">Chọn học phần, thực hành kỹ năng định hướng – di chuyển cùng học sinh và ghi nhận kết quả các tình huống NFC phân nhánh.</p>
+      <h2 class="section-heading" id="practiceHeading" tabindex="-1">Thực hành và ôn tập</h2>
+      <p class="section-sub">Chọn bài, làm hoạt động cùng bé, rồi tích vào những việc bé đã làm được.</p>
 
-      <div class="pills-wrap" id="practicePills" role="group" aria-label="Chọn học phần thực hành"></div>
+      <div class="pills-wrap" id="practicePills" role="group" aria-label="Chọn bài thực hành"></div>
 
       <div id="practiceActivityBox" class="practice-activity-box"></div>
 
       <div class="practice-toolbar" aria-label="Công cụ hỗ trợ thực hành">
         <div class="timer-controls">
           <span class="timer-readout" id="practiceTimerDisplay" aria-live="polite">00:30</span>
-          <button type="button" class="btn-mini" id="timerStartBtn">⏱ Đếm 30s thực hành</button>
+          <button type="button" class="btn-mini" id="timerStartBtn">⏱ Đếm 30s</button>
           <button type="button" class="btn-mini secondary" id="timerBeatBtn">🔔 Đọc 4 bước qua đường</button>
           <button type="button" class="btn-mini secondary" id="timerResetBtn">Đặt lại</button>
         </div>
@@ -249,57 +191,44 @@
 
       <div class="checklist-wrapper">
         <div class="checklist-top">
-          <strong>Bảng kiểm kỹ năng của học sinh</strong>
+          <strong>Bảng kiểm của bé</strong>
           <span class="checklist-progress" id="checklistProgressBadge" aria-live="polite">0/0</span>
         </div>
         <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
         <div id="practiceChecklistRows" class="checklist-rows"></div>
         <div class="checklist-foot">
-          <span class="done-msg" id="doneMsg" hidden>🎉 Học sinh đã hoàn thành toàn bộ tiêu chí của học phần này!</span>
-          <button type="button" class="btn-link" id="resetChecklistBtn">Làm lại bảng kiểm</button>
+          <span class="done-msg" id="doneMsg" hidden>🎉 Bé đã hoàn thành cả bài. Giỏi lắm!</span>
+          <button type="button" class="btn-link" id="resetChecklistBtn">Làm lại từ đầu</button>
         </div>
       </div>
 
       <div class="practice-quiz-box" id="practiceQuizBox">
         <div class="practice-quiz-head">
-          <h3>Thử thách tình huống phân nhánh A / B (mô phỏng âm thanh thẻ NFC)</h3>
-          <span class="quiz-score-pill" id="quizScoreBadge" aria-live="polite">0/0 câu đúng</span>
+          <h3>Câu hỏi tình huống ôn tập</h3>
+          <span class="quiz-score-pill" id="quizScoreBadge">0/0 câu đúng</span>
         </div>
         <div class="quiz-list" id="practiceQuizList"></div>
-      </div>
-
-      <!-- Bảng điều khiển tiến độ học tập (Teacher / Parent Dashboard theo Phần IV.2 Giáo án) -->
-      <div class="nfc-dashboard-box" id="nfcDashboardBox">
-        <div class="practice-quiz-head">
-          <h3>📊 Nhật ký phản hồi thẻ NFC (Dành cho Giáo viên &amp; Phụ huynh)</h3>
-          <div class="dashboard-actions">
-            <button type="button" class="btn-mini secondary" id="exportNfcCsvBtn">⬇ Xuất file CSV</button>
-            <button type="button" class="btn-link" id="clearNfcLogBtn">Xóa nhật ký</button>
-          </div>
-        </div>
-        <p class="dashboard-sub">Tự động lưu thời gian, vị trí tình huống, phương án chọn (Ô Vuông A / Tam giác B), kết quả Đúng/Sai và số lần chọn lại khi học sinh quét thẻ NFC hoặc bấm thử thách.</p>
-        <div id="nfcLogTableArea"></div>
       </div>
 
       <div id="practiceExtraFormArea"></div>
 
       <div class="next-step">
         <button type="button" class="btn-outline" id="backToLessonBtn">← Về giáo án &amp; sách nói</button>
-        <button type="button" class="btn-blue" id="nextLessonBtn">Học phần tiếp theo →</button>
+        <button type="button" class="btn-blue" id="nextLessonBtn">Bài tiếp theo →</button>
       </div>
     </section>
 
     <!-- ================= HƯỚNG DẪN SỬ DỤNG (VIDEO HDSD) ================= -->
     <section id="sec-guide" class="tab-section" aria-labelledby="guideHeading">
       <h2 class="section-heading" id="guideHeading" tabindex="-1">Hướng dẫn sử dụng (HDSD)</h2>
-      <p class="section-sub">Video hướng dẫn thao tác sử dụng trang web, sách xúc giác 3D và thẻ NFC dành cho giáo viên, phụ huynh và học sinh.</p>
+      <p class="section-sub">Video hướng dẫn sử dụng trang web và sách chữ nổi dành cho giáo viên, phụ huynh.</p>
       <div id="guideDynamicArea"></div>
     </section>
 
     <!-- ================= HỎI ĐÁP & GÓP Ý ================= -->
     <section id="sec-qa" class="tab-section" aria-labelledby="qaHeading">
       <h2 class="section-heading" id="qaHeading" tabindex="-1">Hỏi đáp &amp; Góp ý</h2>
-      <p class="section-sub">Thầy cô và phụ huynh có thể gửi câu hỏi hoặc chia sẻ kinh nghiệm thực hành cùng học sinh tại đây.</p>
+      <p class="section-sub">Thầy cô và phụ huynh có thể gửi câu hỏi hoặc chia sẻ kinh nghiệm tại đây.</p>
       <div id="qaDynamicArea"></div>
     </section>
 
@@ -311,8 +240,7 @@
       <div class="footer-members" id="footerMembersList"></div>
     </div>
   </footer>
-
-  <!-- Hộp phóng to & tải hình minh họa SVG / PNG -->
+  <!-- Hộp phóng to hình minh họa SVG -->
   <div class="art-modal" id="artModal" role="dialog" aria-modal="true" aria-labelledby="artModalTitle" hidden>
     <div class="art-modal-card">
       <div class="art-modal-head">
@@ -320,10 +248,6 @@
         <button type="button" class="art-modal-close" id="artModalClose" aria-label="Đóng hình phóng to">✕</button>
       </div>
       <div class="art-modal-body" id="artModalBody"></div>
-      <div class="art-modal-foot">
-        <button type="button" class="btn-blue" id="downloadPngBtn">⬇ Tải ảnh PNG nét cao (1440×1020)</button>
-        <button type="button" class="btn-outline" id="downloadSvgBtn">⬇ Tải file vector SVG</button>
-      </div>
     </div>
   </div>
 
