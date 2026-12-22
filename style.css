@@ -684,12 +684,12 @@ h2:focus, h3:focus { outline: none; }
 
 .book {
   display: grid;
-  grid-template-columns: 0.95fr 1.35fr;
+  grid-template-columns: 1.08fr 1.22fr;
   background: #FFFDF2;
   border: 1.5px solid #E9DFA8;
   border-radius: 14px;
   overflow: hidden;
-  min-height: 240px;
+  min-height: 280px;
 }
 .book-art {
   background: var(--bg-card);
@@ -712,27 +712,27 @@ h2:focus, h3:focus { outline: none; }
 }
 .media-real-img {
   max-width: 100%;
-  max-height: 220px;
+  max-height: 240px;
   border-radius: 10px;
   object-fit: contain;
 }
 
-/* Cách 2 nâng cấp: SVG chi tiết (viewBox 360x260) + Phóng to */
+/* Tranh SVG Xúc giác 3D khổ ngang A4 (viewBox 480x340) + Phóng to */
 .svg-art-wrap {
   width: 100%;
-  max-width: 312px;
+  max-width: 410px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .svg-art-wrap svg {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 14px;
-  border: 1.5px solid rgba(30, 95, 148, 0.16);
-  box-shadow: 0 4px 14px rgba(30, 95, 148, 0.1);
+  border: 1.5px solid rgba(30, 95, 148, 0.2);
+  box-shadow: 0 6px 18px rgba(15, 41, 66, 0.14);
 }
 .svg-zoom-trigger {
   width: 100%;
@@ -746,13 +746,13 @@ h2:focus, h3:focus { outline: none; }
 }
 .svg-zoom-trigger:hover { transform: scale(1.015); }
 .svg-zoom-btn {
-  min-height: 28px;
-  padding: 2px 10px;
+  min-height: 30px;
+  padding: 3px 12px;
   border-radius: 99px;
   border: 1px solid var(--border-soft);
   background: var(--surface);
   color: var(--primary-dark);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 .svg-zoom-btn:hover { background: var(--bg-card); border-color: var(--primary); }
@@ -762,7 +762,7 @@ h2:focus, h3:focus { outline: none; }
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.78);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -770,12 +770,14 @@ h2:focus, h3:focus { outline: none; }
 }
 .art-modal-card {
   width: 100%;
-  max-width: 680px;
+  max-width: 820px;
+  max-height: 94vh;
+  overflow-y: auto;
   background: var(--surface);
   border: 2px solid var(--border-soft);
   border-radius: 18px;
-  padding: 14px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  padding: 16px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
 }
 .art-modal-head {
   display: flex;
@@ -1484,4 +1486,450 @@ body.hc .check-square { background: #0F172A; border-color: #60A5FA; }
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ================= NÂNG CẤP ATGT LỚP 4–5: NFC, THANH TRƯỢT ĐÈN, BẢNG BIỂN BÁO & TẢI ẢNH ================= */
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.law-pill {
+  background: var(--surface);
+  color: var(--primary-ink);
+  border: 1px solid var(--border-soft);
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+/* Banner 1-chạm khi mở từ thẻ NFC vật lý */
+.nfc-scan-banner {
+  background: #0F2942;
+  color: #FFFFFF;
+  border: 2.5px solid #FDE047;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(15, 41, 66, 0.25);
+}
+.nfc-scan-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.98rem;
+}
+.nfc-scan-badge {
+  background: #FDE047;
+  color: #0F2942;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+.nfc-scan-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nfc-tap-play {
+  min-height: 44px;
+  font-size: 0.96rem;
+  padding: 8px 18px;
+}
+
+/* Huy hiệu trang & mã file NFC */
+.page-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nfc-file-pill {
+  background: var(--bg-card);
+  color: var(--primary-ink);
+  border: 1px solid var(--border-soft);
+  border-radius: 99px;
+  padding: 1px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+/* Mô phỏng thanh trượt cơ học Đèn người đi bộ (Trang 7) */
+.light-sim-box {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 2px;
+}
+.light-sim-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary-ink);
+  margin-bottom: 6px;
+}
+.light-sim-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.light-sim-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.light-sim-btn:hover { border-color: var(--primary); }
+.light-sim-btn.active-red {
+  background: #FEE2E2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+.light-sim-btn.active-green {
+  background: #DCFCE7;
+  border-color: #16A34A;
+  color: #14532D;
+}
+.light-sim-btn.active-blink {
+  background: #FEF3C7;
+  border-color: #D97706;
+  color: #92400E;
+}
+
+/* Mô phỏng 2 ô xúc giác NFC Thử thách A / B ngay trên trang sách */
+.book-nfc-challenge {
+  background: var(--bg-main);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-top: 4px;
+}
+.book-nfc-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--primary-ink);
+  margin-bottom: 8px;
+}
+.book-nfc-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.nfc-pad-btn {
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--border-soft);
+  background: var(--surface);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 3px 0 rgba(30, 95, 148, 0.14);
+  transition: transform 0.1s, border-color 0.15s;
+}
+.nfc-pad-btn:hover { border-color: var(--primary); }
+.nfc-pad-btn:active { transform: translateY(2px); box-shadow: none; }
+.pad-shape {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+  font-weight: 900;
+}
+.shape-sq { background: #DBEAFE; color: #1E40AF; border: 1.5px solid #2563EB; }
+.shape-tri { background: #FEF3C7; color: #B45309; border: 1.5px solid #D97706; }
+.nfc-pad-btn.is-correct {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+.nfc-pad-btn.is-wrong {
+  background: #FEE2E2;
+  border-color: #DC2626;
+  color: #991B1B;
+}
+.book-nfc-feedback {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+.book-nfc-feedback.ok {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+.book-nfc-feedback.err {
+  background: #FEF2F2;
+  border-color: #EF4444;
+  color: #991B1B;
+}
+
+.extra-toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.nfc-script-panel {
+  margin-top: 6px;
+  padding: 10px 12px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 10px;
+  font-size: 0.86rem;
+}
+.nfc-sfx-line {
+  color: var(--primary-ink);
+  margin-bottom: 4px;
+  font-size: 0.82rem;
+}
+.nfc-voice-line {
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+/* Bảng tra cứu trực quan 12 biển báo QCVN 41:2024 */
+.sign-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+.sign-ref-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.sign-ref-svg svg {
+  width: 74px;
+  height: 74px;
+  display: block;
+}
+.sign-ref-group {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1px 7px;
+  border-radius: 99px;
+  margin-bottom: 2px;
+  background: var(--bg-card);
+  color: var(--primary-ink);
+}
+.sign-ref-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary-ink);
+  line-height: 1.3;
+}
+.sign-ref-meta {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  margin-top: 3px;
+  line-height: 1.42;
+}
+.sign-ref-tip {
+  font-size: 0.77rem;
+  color: var(--text-sub);
+  margin-top: 3px;
+}
+
+/* Bảng danh mục vật liệu BOM & Bảng nhật ký NFC */
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  min-width: 560px;
+}
+.data-table th,
+.data-table td {
+  padding: 9px 11px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+.data-table th {
+  background: var(--bg-card);
+  color: var(--primary-ink);
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+.data-table tr:last-child td { border-bottom: none; }
+
+/* Dashboard nhật ký NFC & Danh mục URL 18 thẻ NFC */
+.nfc-dashboard-box,
+.nfc-directory-box {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.dashboard-sub {
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  margin-bottom: 10px;
+}
+.dashboard-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-pill-ok {
+  display: inline-block;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.status-pill-err {
+  display: inline-block;
+  background: #FEE2E2;
+  color: #991B1B;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.nfc-url-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  background: var(--bg-main);
+  padding: 2px 6px;
+  border-radius: 5px;
+  word-break: break-all;
+}
+
+/* Chân hộp phóng to tải ảnh SVG/PNG */
+.art-modal-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Hiệu ứng đèn nhấp nháy trong SVG Trang 7 */
+@keyframes pedBlinkAnim {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.18; }
+}
+.svg-ped-blink {
+  animation: pedBlinkAnim 0.75s infinite;
+}
+
+/* Dark Mode tương phản cao cho các thành phần mới */
+body.hc .law-pill,
+body.hc .nfc-file-pill,
+body.hc .sign-ref-card,
+body.hc .nfc-dashboard-box,
+body.hc .nfc-directory-box {
+  background: #182234;
+  border-color: #334155;
+  color: #F1F5F9;
+}
+body.hc .light-sim-box,
+body.hc .book-nfc-challenge,
+body.hc .nfc-script-panel,
+body.hc .table-scroll-wrap {
+  background: #0F172A;
+  border-color: #334155;
+}
+body.hc .nfc-pad-btn,
+body.hc .light-sim-btn {
+  background: #1E293B;
+  border-color: #475569;
+  color: #F1F5F9;
+}
+body.hc .light-sim-btn.active-red,
+body.hc .nfc-pad-btn.is-wrong,
+body.hc .book-nfc-feedback.err,
+body.hc .status-pill-err {
+  background: #450A0A;
+  border-color: #EF4444;
+  color: #FCA5A5;
+}
+body.hc .light-sim-btn.active-green,
+body.hc .nfc-pad-btn.is-correct,
+body.hc .book-nfc-feedback.ok,
+body.hc .status-pill-ok {
+  background: #143326;
+  border-color: #22C55E;
+  color: #86EFAC;
+}
+body.hc .light-sim-btn.active-blink {
+  background: #451A03;
+  border-color: #F59E0B;
+  color: #FDE68A;
+}
+body.hc .data-table th {
+  background: #1E293B;
+  color: #FACC15;
+}
+body.hc .nfc-url-code {
+  background: #1E293B;
+  color: #FDE047;
+}
+
+@media (max-width: 640px) {
+  .book-nfc-btns { grid-template-columns: 1fr; }
+  .art-modal-foot .btn-blue,
+  .art-modal-foot .btn-outline { width: 100%; }
+}
+
+/* Tăng độ tương phản nút phụ trong chế độ nền tối (Dark Mode) */
+body.hc .btn-mini.secondary {
+  background: #1E293B;
+  color: #BAE6FD;
+  border-color: #60A5FA;
+}
+body.hc .btn-mini.secondary:hover {
+  background: #334155;
+  color: #FFFFFF;
 }
