@@ -1451,7 +1451,7 @@ function initSiteInfo() {
         <div class="video-placeholder-box">
           <div class="video-placeholder-ico" aria-hidden="true">🎬</div>
           <h3>Video hướng dẫn sử dụng đang được chuẩn bị</h3>
-          <p>Khu vực này để trống sẵn để nhóm đăng tải video HDSD cho giáo viên, phụ huynh và học sinh. Khi có video, chỉ cần điền đường dẫn file (ví dụ <code>video/hdsd.mp4</code>) hoặc link nhúng YouTube/Drive vào biến <code>guideVideoUrl</code> trong <strong>data.js</strong>.</p>
+          <p>Khu vực này để trống sẵn để nhóm đăng tải video HDSD cho giáo viên, phụ huynh và học sinh.</p>
         </div>`;
     } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawGuideUrl)) {
       guideArea.innerHTML = `
