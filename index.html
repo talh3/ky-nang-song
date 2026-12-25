@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=atgt3" />
+  <link rel="stylesheet" href="style.css?v=atgt5" />
 </head>
 <body>
   <a class="skip-link" href="#main">Bỏ qua menu, đến nội dung chính</a>
@@ -164,7 +164,7 @@
 
       <div class="next-step">
         <span>Học xong rồi?</span>
-        <button type="button" class="btn-blue" id="toPracticeBtn">Làm bảng kiểm thực hành →</button>
+        <button type="button" class="btn-blue" id="toPracticeBtn">Làm bài thực hành →</button>
       </div>
 
       <audio id="realAudioPlayer" preload="none"></audio>
@@ -173,39 +173,16 @@
     <!-- ================= THỰC HÀNH & ÔN TẬP ================= -->
     <section id="sec-practice" class="tab-section" aria-labelledby="practiceHeading">
       <h2 class="section-heading" id="practiceHeading" tabindex="-1">Thực hành và ôn tập</h2>
-      <p class="section-sub">Chọn bài, làm hoạt động cùng bé, rồi tích vào những việc bé đã làm được.</p>
+      <p class="section-sub">Chọn bài, cùng bé xem hình minh họa, nghe câu hỏi và chọn đáp án đúng.</p>
 
       <div class="pills-wrap" id="practicePills" role="group" aria-label="Chọn bài thực hành"></div>
 
       <div id="practiceActivityBox" class="practice-activity-box"></div>
 
-      <div class="practice-toolbar" aria-label="Công cụ hỗ trợ thực hành">
-        <div class="timer-controls">
-          <span class="timer-readout" id="practiceTimerDisplay" aria-live="polite">00:30</span>
-          <button type="button" class="btn-mini" id="timerStartBtn">⏱ Bấm giờ 30 giây</button>
-          <button type="button" class="btn-mini secondary" id="timerBeatBtn">🔔 Đọc 4 bước qua đường</button>
-          <button type="button" class="btn-mini secondary" id="timerResetBtn">Đặt lại</button>
-        </div>
-        <button type="button" class="btn-mini secondary" id="readPracticeBtn">🔊 Đọc hoạt động &amp; bảng kiểm</button>
-      </div>
-
-      <div class="checklist-wrapper">
-        <div class="checklist-top">
-          <strong>Bảng kiểm của bé</strong>
-          <span class="checklist-progress" id="checklistProgressBadge" aria-live="polite">0/0</span>
-        </div>
-        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-        <div id="practiceChecklistRows" class="checklist-rows"></div>
-        <div class="checklist-foot">
-          <span class="done-msg" id="doneMsg" hidden>🎉 Bé đã hoàn thành cả bài. Giỏi lắm!</span>
-          <button type="button" class="btn-link" id="resetChecklistBtn">Làm lại từ đầu</button>
-        </div>
-      </div>
-
       <div class="practice-quiz-box" id="practiceQuizBox">
         <div class="practice-quiz-head">
           <h3>Câu hỏi tình huống ôn tập</h3>
-          <span class="quiz-score-pill" id="quizScoreBadge">0/0 câu đúng</span>
+          <span class="quiz-score-pill" id="quizScoreBadge">0/0 câu đã làm</span>
         </div>
         <div class="quiz-list" id="practiceQuizList"></div>
         <div class="quiz-foot">
@@ -220,6 +197,8 @@
         <button type="button" class="btn-outline" id="backToLessonBtn">← Về giáo án &amp; sách nói</button>
         <button type="button" class="btn-blue" id="nextLessonBtn">Bài tiếp theo →</button>
       </div>
+
+      <audio id="quizAudioPlayer" preload="none"></audio>
     </section>
 
     <!-- ================= HƯỚNG DẪN SỬ DỤNG (VIDEO HDSD) ================= -->
@@ -255,7 +234,7 @@
     </div>
   </div>
 
-  <script src="data.js?v=atgt3"></script>
-  <script src="script.js?v=atgt3"></script>
+  <script src="data.js?v=atgt5"></script>
+  <script src="script.js?v=atgt5"></script>
 </body>
 </html>
