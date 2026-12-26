@@ -429,7 +429,8 @@ h2:focus, h3:focus { outline: none; }
   font-size: 0.8rem;
   color: var(--primary-dark);
   font-weight: 600;
-  margin-top: 2px;
+  margin-top: auto;
+  padding-top: 6px;
 }
 
 .mini-progress {
@@ -454,7 +455,8 @@ h2:focus, h3:focus { outline: none; }
 
 .lesson-card-cta {
   grid-area: cta;
-  justify-self: start;
+  justify-self: stretch;
+  text-align: center;
   background: var(--accent);
   border: 1.5px solid var(--accent-border);
   border-radius: 8px;
@@ -731,8 +733,8 @@ h2:focus, h3:focus { outline: none; }
   height: auto;
   display: block;
   border-radius: 14px;
-  border: 1px solid rgba(120, 108, 84, 0.22);
-  box-shadow: 0 6px 16px rgba(30, 41, 59, 0.14);
+  border: 1.5px solid rgba(30, 95, 148, 0.16);
+  box-shadow: 0 4px 14px rgba(30, 95, 148, 0.1);
 }
 .svg-zoom-trigger {
   width: 100%;
@@ -1403,126 +1405,6 @@ body.hc .theory-table td { border-color: #334155; }
   color: var(--text-sub);
 }
 
-
-/* ================= CÂU HỎI THỰC HÀNH CÓ ẢNH + NÚT NGHE MP3 ================= */
-.quiz-item {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 14px;
-  align-items: start;
-}
-.quiz-media {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-.quiz-img-btn {
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  border-radius: 12px;
-  cursor: zoom-in;
-  display: block;
-  overflow: hidden;
-  transition: transform 0.15s ease;
-}
-.quiz-img-btn:hover { transform: scale(1.02); }
-.quiz-img-btn svg,
-.quiz-img-btn img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 12px;
-  border: 1px solid rgba(120, 108, 84, 0.22);
-  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.10);
-}
-.quiz-content {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.quiz-q-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-}
-.quiz-q-row .quiz-q {
-  margin-bottom: 0;
-  flex: 1 1 240px;
-}
-.quiz-audio-btn {
-  min-height: 34px;
-  padding: 4px 12px;
-  border-radius: 99px;
-  border: 1.5px solid var(--primary-dark);
-  background: var(--surface);
-  color: var(--primary-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.quiz-audio-btn:hover { background: var(--bg-card); }
-.quiz-audio-btn.playing {
-  background: var(--primary-dark);
-  color: #FFFFFF;
-}
-.quiz-audio-status {
-  font-size: 0.78rem;
-  color: var(--text-sub);
-  min-height: 0;
-}
-.quiz-audio-status:empty { display: none; }
-.quiz-feedback { margin-top: 2px; }
-
-/* Đảm bảo 3 thẻ bài ở Trang chủ luôn đều chiều cao sau khi bỏ bảng kiểm */
-.lesson-card-body {
-  height: 100%;
-}
-.lesson-card-meta {
-  margin-top: auto;
-  padding-top: 6px;
-}
-
-/* Chú thích nhỏ dưới ảnh SVG sách nói khi chưa có voice */
-.audio-status {
-  min-height: 1.2em;
-  font-weight: 600;
-}
-
-body.hc .quiz-audio-btn {
-  background: #1E293B;
-  color: #93C5FD;
-  border-color: #60A5FA;
-}
-body.hc .quiz-audio-btn.playing {
-  background: #2563EB;
-  color: #FFFFFF;
-}
-body.hc .quiz-img-btn svg,
-body.hc .quiz-img-btn img {
-  border-color: #475569;
-}
-
-@media (max-width: 680px) {
-  .quiz-item {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .quiz-media {
-    max-width: 280px;
-    width: 100%;
-    margin: 0 auto;
-  }
-}
-
 /* ================= CHÂN TRANG ================= */
 .site-footer {
   background: var(--primary-ink);
@@ -1677,3 +1559,30 @@ body.hc .check-square { background: #0F172A; border-color: #60A5FA; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ================= HÌNH & ÂM THANH TRONG CÂU HỎI THỰC HÀNH ================= */
+.quiz-art {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 10px;
+  padding: 0;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  line-height: 0;
+}
+.quiz-art:focus-visible { outline: 3px solid var(--focus, #F5B700); outline-offset: 2px; }
+.quiz-art svg, .quiz-real-img { display: block; width: 100%; height: auto; }
+.quiz-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.quiz-audio-status { font-size: 0.8rem; color: var(--text-sub); }
+.quiz-audio-btn.playing { background: var(--primary-dark); color: #fff; }
+body.hc .quiz-art { background: #0F172A; border-color: #475569; }
+
+.quiz-feedback.ok { color: var(--success-text, #166534); font-weight: 700; }
+.quiz-feedback.no { color: #B91C1C; font-weight: 700; }
+.quiz-feedback:focus { outline: none; }
+body.hc .quiz-feedback.ok { color: #86EFAC; }
+body.hc .quiz-feedback.no { color: #FCA5A5; }
