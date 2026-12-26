@@ -29,24 +29,24 @@
   /* ---------- Hình người (pictogram) ---------- */
   function person(x, y, s, col, pose, o) {
     o = o || {};
-    const w = o.w || 5.4;
+    const w = o.w || 6.6;
     let g = `<g transform="translate(${x},${y}) scale(${s})" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none">`;
-    g += `<circle cx="0" cy="-54" r="7.2" fill="${col}" stroke="none"/>`;
-    g += `<line x1="0" y1="-44" x2="0" y2="-21"/>`;
+    g += `<circle cx="0" cy="-56" r="8.6" fill="${col}" stroke="none"/>`;
+    g += `<line x1="0" y1="-45" x2="0" y2="-23" stroke-width="${n1(w * 1.55)}"/>`;
+    const walkLegs = `<polyline points="0,-23 9,-12 11,0"/><polyline points="0,-23 -7,-12 -13,-2"/>`;
+    const standLegs = `<polyline points="0,-23 4,-12 4,0"/><polyline points="0,-23 -4,-12 -4,0"/>`;
     if (pose === "walk" || pose === "cane") {
-      g += `<polyline points="0,-21 10,-9 11,0"/><polyline points="0,-21 -9,-9 -12,-1"/>`;
-      g += `<polyline points="0,-41 9,-30 15,-31"/><polyline points="0,-41 -8,-31 -11,-24"/>`;
+      g += walkLegs + `<polyline points="0,-42 9,-33 15,-28"/><polyline points="0,-42 -8,-33 -12,-27"/>`;
+    } else if (pose === "guide") { // khuỷu tay gập, chếch ra sau để người đi cùng nắm
+      g += walkLegs + `<polyline points="0,-42 9,-33 15,-28"/><polyline points="0,-42 -15,-32 -4,-24"/>`;
+    } else if (pose === "follow") { // tay duỗi ra trước nắm khuỷu tay người dẫn
+      g += walkLegs + `<polyline points="0,-42 17,-40 33,-35"/><polyline points="0,-42 -8,-33 -12,-27"/>`;
     } else if (pose === "raise") {
-      g += `<polyline points="0,-21 5,-10 5,0"/><polyline points="0,-21 -5,-10 -5,0"/>`;
-      g += `<polyline points="0,-41 11,-51 12,-65"/><polyline points="0,-41 -7,-31 -8,-24"/>`;
+      g += standLegs + `<polyline points="0,-42 11,-52 12,-66"/><polyline points="0,-42 -7,-33 -8,-25"/>`;
     } else {
-      g += `<polyline points="0,-21 5,-10 5,0"/><polyline points="0,-21 -5,-10 -5,0"/>`;
-      g += `<polyline points="0,-41 7,-30 8,-23"/><polyline points="0,-41 -7,-30 -8,-23"/>`;
+      g += standLegs + `<polyline points="0,-42 7,-33 8,-25"/><polyline points="0,-42 -7,-33 -8,-25"/>`;
     }
-    if (pose === "cane" || o.cane) {
-      const cc = o.caneCol || "#fff";
-      g += `<line x1="15" y1="-31" x2="34" y2="0" stroke="${cc}" stroke-width="2.8"/>`;
-    }
+    if (pose === "cane" || o.cane) g += `<line x1="15" y1="-28" x2="35" y2="0" stroke="${o.caneCol || "#fff"}" stroke-width="3"/>`;
     return g + `</g>`;
   }
 
@@ -74,9 +74,11 @@
   /* ---------- Ký hiệu & vật dụng ---------- */
   function nfc(x, y, r) {
     r = r || 16;
-    const a = (k) => `<path d="M${n1(x - r * 0.12)} ${n1(y + r * 0.28)} m0 0 a${n1(r * k)} ${n1(r * k)} 0 0 1 ${n1(r * k * 0.9)} ${n1(-r * k * 0.9)}" fill="none" stroke="#fff" stroke-width="${n1(r * 0.12)}" stroke-linecap="round"/>`;
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.nfc}" stroke="#fff" stroke-width="2"/>` + a(0.36) + a(0.62) + a(0.88)
-      + `<circle cx="${n1(x - r * 0.3)}" cy="${n1(y + r * 0.42)}" r="${n1(r * 0.1)}" fill="#fff"/>`;
+    const cx = x - r * 0.36, cy = y + r * 0.36;
+    const arc = (R) => `<path d="M${n1(cx)} ${n1(cy - R)} A${n1(R)} ${n1(R)} 0 0 1 ${n1(cx + R)} ${n1(cy)}" fill="none" stroke="#fff" stroke-width="${n1(r * 0.17)}" stroke-linecap="round"/>`;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.nfc}" stroke="#fff" stroke-width="2"/>`
+      + arc(r * 0.48) + arc(r * 0.84) + arc(r * 1.2)
+      + `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r * 0.13)}" fill="#fff"/>`;
   }
   function ab(x, y, s) { // ô vuông (A) + tam giác (B), không chữ
     s = s || 1;
@@ -161,7 +163,7 @@
   function signP(cx, cy, r, kind, id) {
     let g = `<g filter="url(#${id}s)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.wht}" stroke="${C.red}" stroke-width="${n1(r * 0.2)}"/></g>`;
     if (kind === "ped") {
-      g += person(cx, cy + r * 0.52, r / 46, C.ink, "walk", { w: 6 });
+      g += person(cx, cy + r * 0.52, r / 56, C.ink, "walk", { w: 7 });
       g += `<line x1="${n1(cx - r * 0.62)}" y1="${n1(cy - r * 0.62)}" x2="${n1(cx + r * 0.62)}" y2="${n1(cy + r * 0.62)}" stroke="${C.red}" stroke-width="${n1(r * 0.16)}" stroke-linecap="round"/>`;
     }
     return g;
@@ -184,7 +186,7 @@
   }
   function signR(cx, cy, r, inner, id) { // tròn xanh
     let g = `<g filter="url(#${id}s)"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.blue}" stroke="${C.wht}" stroke-width="${n1(r * 0.08)}"/></g>`;
-    if (inner === "ped") g += person(cx, cy + r * 0.5, r / 46, "#fff", "walk", { w: 6 });
+    if (inner === "ped") g += person(cx, cy + r * 0.5, r / 56, "#fff", "walk", { w: 7 });
     if (inner === "arrow") g += arrow(cx, n1(cy + r * 0.5), cx, n1(cy - r * 0.5), "#fff", r * 0.2);
     return g;
   }
@@ -193,7 +195,7 @@
     let g = `<g filter="url(#${id}s)"><rect x="${n1(cx - k)}" y="${n1(cy - k)}" width="${n1(k * 2)}" height="${n1(k * 2)}" rx="${n1(r * 0.16)}" fill="${C.blue}" stroke="${C.wht}" stroke-width="${n1(r * 0.07)}"/></g>`;
     if (inner === "cross") {
       g += `<polygon points="${cx},${n1(cy - k * 0.72)} ${n1(cx - k * 0.68)},${n1(cy + k * 0.5)} ${n1(cx + k * 0.68)},${n1(cy + k * 0.5)}" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>`;
-      g += person(cx, cy + k * 0.3, r / 78, C.blue, "walk", { w: 7 });
+      g += person(cx + k * 0.02, cy + k * 0.3, r / 92, C.blue, "walk", { w: 7.5 });
       for (let i = 0; i < 3; i++) g += `<rect x="${n1(cx - k * 0.5 + i * k * 0.36)}" y="${n1(cy + k * 0.56)}" width="${n1(k * 0.2)}" height="${n1(k * 0.2)}" rx="2" fill="#fff"/>`;
     } else if (inner === "stairs") {
       g += `<path d="M${n1(cx - k * 0.55)} ${n1(cy + k * 0.5)} H${n1(cx - k * 0.2)} V${n1(cy + k * 0.2)} H${n1(cx + k * 0.15)} V${n1(cy - k * 0.1)} H${n1(cx + k * 0.5)} V${n1(cy - k * 0.4)}" fill="none" stroke="#fff" stroke-width="${n1(r * 0.16)}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -205,27 +207,6 @@
   }
 
 
-  /* Cánh tay người dẫn (áo sơ mi) + bàn tay học sinh nắm nhẹ phía trên khuỷu tay */
-  function guideArm(x, y, s, id) {
-    const tube = (x1, y1, x2, y2, w) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.shirtD}" stroke-width="${w + 5}" stroke-linecap="round"/>`
-      + `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.shirt}" stroke-width="${w}" stroke-linecap="round"/>`;
-    let g = `<g transform="translate(${x},${y}) scale(${s})"><g filter="url(#${id}s)">`;
-    g += tube(-110, -70, 70, 56, 44) + tube(70, 56, 190, 2, 40);
-    g += `</g>`;
-    // bàn tay người dẫn
-    g += `<circle cx="196" cy="-2" r="20" fill="${C.skin}" stroke="#C99B6B" stroke-width="3"/>`;
-    // nếp áo ở khuỷu
-    g += `<path d="M52 36 Q64 44 76 34" fill="none" stroke="${C.shirtD}" stroke-width="2.6" stroke-linecap="round"/>`;
-    // dây nhung đánh dấu vị trí nắm (phía trên khuỷu)
-    g += `<g transform="translate(-10,-2) rotate(35.5)"><rect x="-4.5" y="-29" width="9" height="58" rx="4.5" fill="${C.navy}"/><line x1="0" y1="-26" x2="0" y2="26" stroke="${C.navyL}" stroke-width="2.4" stroke-dasharray="1 5" stroke-linecap="round"/></g>`;
-    // bàn tay học sinh: 4 ngón vòng qua cánh tay, lòng bàn tay phía trên
-    const fing = (px) => `<line x1="${px}" y1="-34" x2="${px}" y2="22" stroke="#C99B6B" stroke-width="13.5" stroke-linecap="round"/><line x1="${px}" y1="-34" x2="${px}" y2="22" stroke="${C.skin}" stroke-width="10" stroke-linecap="round"/>`;
-    g += `<g transform="translate(-10,-2) rotate(35.5)">` + [-17, -6, 5, 16].map(fing).join("")
-      + `<rect x="-24" y="-62" width="50" height="34" rx="14" fill="${C.skin}" stroke="#C99B6B" stroke-width="3"/>`
-      + `<line x1="-22" y1="-27" x2="-30" y2="-8" stroke="#C99B6B" stroke-width="13" stroke-linecap="round"/><line x1="-22" y1="-27" x2="-30" y2="-8" stroke="${C.skin}" stroke-width="9.6" stroke-linecap="round"/></g>`;
-    return g + `</g>`;
-  }
-
   /* ======================  12 TRANG SÁCH  ====================== */
   const P = {};
   const W = 360, H = 260;
@@ -235,7 +216,7 @@
     const id = "a00";
     let g = navyBg(W, H);
     g += `<circle cx="180" cy="56" r="36" fill="${C.yel}" stroke="${C.yelD}" stroke-width="3"/>`;
-    g += person(176, 76, 0.92, C.navy, "cane", { caneCol: C.navy, w: 6 });
+    g += person(176, 80, 0.78, C.navy, "cane", { caneCol: C.navy, w: 6.4 });
     const Y0 = 108, Y1 = 196, k = 1.1;
     const xl = (y) => 150 - (y - Y0) * k, xr = (y) => 210 + (y - Y0) * k;
     g += `<polygon points="${xl(Y0)},${Y0} ${xr(Y0)},${Y0} ${xr(Y1)},${Y1} ${xl(Y1)},${Y1}" fill="${C.navyD}"/>`;
@@ -312,12 +293,14 @@
   P["0-4"] = () => {
     const id = "a04";
     let g = paper(W, H);
-    g += `<g filter="url(#${id}s)">` + tileStripes(18, 40, 70, 84) + tileDots(92, 40, 56, 84) + tileDots(212, 40, 56, 84) + tileStripes(272, 40, 70, 84) + `<rect x="148" y="40" width="64" height="84" rx="4" fill="${C.yel}" stroke="${C.yelD}" stroke-width="2"/></g>`;
-    g += moto(150, 118, 1.15, C.ink, C.yel);
-    // đường vòng
-    g += `<path d="M96 138 Q96 160 130 160 L232 160 Q264 160 264 138" fill="none" stroke="${C.grn}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/>`;
-    g += arrow(236, 160, 276, 138, C.grn, 5);
-    g += ab(40, 184, 1.0);
+    g += `<g filter="url(#${id}s)">` + tileStripes(18, 36, 58, 90) + tileDots(82, 36, 58, 90)
+      + `<rect x="146" y="36" width="68" height="90" rx="4" fill="${C.yel}" stroke="${C.yelD}" stroke-width="2"/>`
+      + tileDots(220, 36, 58, 90) + tileStripes(284, 36, 58, 90) + `</g>`;
+    g += moto(152, 118, 1.0, C.ink, C.yel);
+    // lối đi vòng an toàn
+    g += `<path d="M111 138 Q111 164 140 164 L222 164 Q250 164 250 146" fill="none" stroke="${C.grn}" stroke-width="5.5" stroke-linecap="round"/>`;
+    g += `<polygon points="250,132 240,150 260,150" fill="${C.grn}" stroke="${C.grn}" stroke-width="2" stroke-linejoin="round"/>`;
+    g += ab(40, 190, 1.0);
     g += nfc(326, 232, 16);
     return wrap(id, W, H, "Trang 4: Xe máy chắn lối trên gạch dẫn hướng", "", g);
   };
@@ -400,8 +383,11 @@
   P["2-3"] = () => {
     const id = "a10";
     let g = paper(W, H);
-    g += guideArm(120, 108, 0.82, id);
-    g += footprints(96, 232, 0.8, C.navy).replace(/<g /g, "<g ") + arrow(132, 232, 196, 232, C.grn, 5);
+    g += `<rect x="18" y="196" width="324" height="10" rx="5" fill="${C.creamD}"/>`;
+    g += `<circle cx="203" cy="146" r="17" fill="${C.yel}" opacity="0.55"/>`;
+    g += person(238, 196, 1.45, C.navy, "guide", { w: 6.8 });
+    g += person(160, 196, 1.28, C.yelD, "follow", { cane: true, caneCol: C.ink, w: 6.8 }).replace('x1="15" y1="-28"', 'x1="-12" y1="-27"').replace('x2="35" y2="0"', 'x2="-28" y2="0"');
+    g += arrow(130, 226, 200, 226, C.grn, 5);
     g += nfc(326, 232, 16);
     return wrap(id, W, H, "Trang 10: Nắm nhẹ phía trên khuỷu tay người dẫn", "", g);
   };
@@ -436,7 +422,7 @@
     let g = qbg();
     g += road(120, 70) + `<rect x="0" y="108" width="${QW}" height="14" fill="${C.grayL}"/><rect x="0" y="40" width="${QW}" height="68" fill="${C.yel}"/>`;
     for (let i = 0; i < 9; i++) g += `<rect x="${i * 44}" y="40" width="3" height="68" fill="${C.yelD}" opacity="0.5"/>`;
-    g += moto(150, 104, 1.5, C.ink, C.yel);
+    g += moto(160, 104, 1.25, C.ink, C.yel);
     g += person(60, 100, 1.2, C.navy, "cane", { caneCol: "#fff" });
     g += `<g>${pauseIcon(104, 54, 12)}</g>`;
     return wrap(id, QW, QH, "Xe máy đậu chắn ngang vỉa hè", "", g);
@@ -562,8 +548,10 @@
   Q["2-5"] = () => { // nắm trên khuỷu tay người dẫn
     const id = "q25";
     let g = qbg();
-    g += guideArm(140, 98, 0.72, id);
-    g += footprints(250, 160, 0.75, C.navy);
+    g += `<rect x="16" y="166" width="328" height="8" rx="4" fill="#E2D6B2"/>`;
+    g += `<circle cx="196" cy="108" r="17" fill="${C.yel}" opacity="0.6"/>`;
+    g += person(232, 166, 1.5, C.navy, "guide", { w: 6.8 });
+    g += person(150, 166, 1.3, C.yelD, "follow", { cane: true, caneCol: C.ink, w: 6.8 }).replace('x1="15" y1="-28"', 'x1="-12" y1="-27"').replace('x2="35" y2="0"', 'x2="-28" y2="0"');
     return wrap(id, QW, QH, "Nắm nhẹ phía trên khuỷu tay và bước sau nửa bước chân", "", g);
   };
 
