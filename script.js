@@ -580,6 +580,7 @@ function stopVoice() {
   audioEl.onended = null;
   audioEl.onerror = null;
   try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   stopQuizAudio();
   setAudioStatus("");
   updatePlayButton();
@@ -684,18 +685,50 @@ function toggleQuizQuestionAudio(btn) {
   if (p && p.catch) p.catch(missing);
 }
 
-/* Lời phản hồi sau khi chọn đáp án (file thu âm sẽ bổ sung sau; chưa có file thì im lặng, vẫn hiện chữ)
+/* Lời phản hồi sau khi chọn đáp án
    • Đúng  -> audio/CH_Dung.mp3  (lời chúc mừng)
    • Sai   -> audio/CH_Sai.mp3   (lời nhắc chọn lại)
+   Có file thì phát file; CHƯA có file thì đọc bằng giọng tiếng Việt của thiết bị (giọng Google).
    Muốn mỗi câu một lời riêng: thêm audioRight / audioWrong vào câu đó trong LESSON_QUIZZES. */
+const FEEDBACK_TEXT = {
+  right: "Chính xác! Chúc mừng em đã trả lời đúng.",
+  wrong: "Chưa đúng rồi. Em hãy chọn lại nhé."
+};
+const feedbackFileExists = {};   // url -> true/false (kiểm tra trước, để bấm là đọc ngay)
+
+function probeFeedbackFile(url) {
+  if (!url || url in feedbackFileExists) return;
+  feedbackFileExists[url] = false;
+  try {
+    fetch(url, { method: "HEAD" })
+      .then(r => { feedbackFileExists[url] = r.ok; })
+      .catch(() => {});
+  } catch (e) {}
+}
+
+function speakFallback(text) {
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "vi-VN";
+  u.rate = currentRate;
+  const v = window.speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang));
+  if (v) u.voice = v;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
 function playQuizFeedback(lesson, qIdx, ok) {
   const item = (LESSON_QUIZZES[lesson.id] || [])[qIdx] || {};
   const url = ok ? (item.audioRight || "audio/CH_Dung.mp3") : (item.audioWrong || "audio/CH_Sai.mp3");
   stopVoice();
-  quizAudio.src = url;
-  quizAudio.playbackRate = currentRate;
-  const p = quizAudio.play();
-  if (p && p.catch) p.catch(() => {});
+  if (feedbackFileExists[url]) {
+    quizAudio.src = url;
+    quizAudio.playbackRate = currentRate;
+    const p = quizAudio.play();
+    if (p && p.catch) p.catch(() => speakFallback(ok ? FEEDBACK_TEXT.right : FEEDBACK_TEXT.wrong));
+  } else {
+    speakFallback(ok ? FEEDBACK_TEXT.right : FEEDBACK_TEXT.wrong);
+  }
 }
 
 /* ---------------- Thực hành & ôn tập ---------------- */
@@ -715,6 +748,9 @@ function renderPractice(idx) {
       : `<p>${esc(lesson.practiceActivity)}</p>`}`;
 
   stopPracticeTimer(30);
+  probeFeedbackFile("audio/CH_Dung.mp3");
+  probeFeedbackFile("audio/CH_Sai.mp3");
+  (LESSON_QUIZZES[lesson.id] || []).forEach(q => { probeFeedbackFile(q.audioRight); probeFeedbackFile(q.audioWrong); });
   renderPracticeQuiz(lesson);
   const isLast = idx >= lessons.length - 1;
   $("nextLessonBtn").textContent = isLast ? "Về Trang chủ →" : "Bài tiếp theo →";
@@ -1052,6 +1088,7 @@ function resetPracticeQuiz() {
 
 /* ---------------- Gắn sự kiện ---------------- */
 function bindEvents() {
+  if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
   document.querySelectorAll(".nav-btn").forEach(btn =>
     btn.addEventListener("click", () => {
       const tab = btn.dataset.tab;
