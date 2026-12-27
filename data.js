@@ -38,7 +38,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "CẨM NANG ĐI ĐƯỜNG AN TOÀN",
         "script": "Hướng dẫn an toàn giao thông dành cho học sinh khiếm thị lớp 4–5.\n\n• Nút tròn nổi ở góc dưới bên phải mỗi trang dùng để chạm nghe hướng dẫn.\n• Hai ô nổi hình Vuông A và Tam giác B ở cuối trang 4, trang 6 và trang 10 dùng để chọn đáp án tình huống.",
         "braille": "⠨⠉⠨⠢⠡⠨⠍ ⠨⠝⠨⠁⠨⠝⠨⠛ ⠨⠮⠨⠊ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛ ⠨⠁⠨⠝ ⠨⠞⠨⠕⠨⠰⠁⠨⠝\n⠨⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝ ⠁⠝ ⠞⠕⠰⠁⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠓⠠⠕⠉ ⠎⠊⠝⠓ ⠅⠓⠊⠔⠣⠍ ⠞⠓⠠⠊ ⠇⠔⠪⠏ ⠼⠙⠤⠼⠑⠲\n\n⠤ ⠨⠝⠔⠥⠞ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠢⠪ ⠛⠔⠕⠉ ⠙⠳⠔⠪⠊ ⠃⠣⠝ ⠏⠓⠢⠁⠊ ⠍⠤⠹⠊ ⠞⠗⠁⠝⠛ ⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠠⠁⠍ ⠝⠛⠓⠑ ⠓⠳⠔⠪⠝⠛ ⠙⠤⠡⠝⠲\n⠤ ⠨⠓⠁⠊ ⠹ ⠝⠢⠹⠊ ⠓⠰⠊⠝⠓ ⠨⠧⠥⠹⠝⠛ ⠨⠁ ⠧⠰⠁ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃ ⠢⠪ ⠉⠥⠔⠹⠊ ⠞⠗⠁⠝⠛ ⠼⠙⠂ ⠞⠗⠁⠝⠛ ⠼⠋ ⠧⠰⠁ ⠞⠗⠁⠝⠛ ⠼⠁⠚ ⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠠⠕⠝ ⠮⠔⠁⠏ ⠔⠁⠝ ⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛⠲",
-        "audioUrl": "audio/NFC_00_BiaTruoc.mp3"
+        "audioUrl": "audio/NFC_00_BiaTruoc.m4a"
       },
       {
         "label": "Trang 1 / 10",
@@ -48,7 +48,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "1. Lề đường bình thường và Lòng đường",
         "script": "Vỉa hè nằm cao hơn, dành cho người đi bộ. Lòng đường dành cho xe chạy.\nKhi đi trên đường không có vỉa hè, em hãy đi sát mép đường bên phải theo chiều đi của mình.",
         "braille": "⠼⠁⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠃⠰⠊⠝⠓ ⠞⠓⠳⠰⠪⠝⠛ ⠧⠰⠁ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛\n⠨⠧⠢⠊⠁ ⠓⠰⠑ ⠝⠰⠜⠍ ⠉⠁⠕ ⠓⠪⠝⠂ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠲ ⠨⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠉⠓⠕ ⠭⠑ ⠉⠓⠠⠁⠽⠲\n⠨⠅⠓⠊ ⠮⠊ ⠞⠗⠣⠝ ⠮⠳⠰⠪⠝⠛ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠢⠊⠁ ⠓⠰⠑⠂ ⠑⠍ ⠓⠤⠁⠽ ⠮⠊ ⠎⠔⠁⠞ ⠍⠔⠑⠏ ⠮⠳⠰⠪⠝⠛ ⠃⠣⠝ ⠏⠓⠢⠁⠊ ⠞⠓⠑⠕ ⠉⠓⠊⠰⠣⠥ ⠮⠊ ⠉⠢⠥⠁ ⠍⠰⠊⠝⠓⠲",
-        "audioUrl": "audio/NFC_01_Trang1.mp3"
+        "audioUrl": "audio/NFC_01_Trang1.m4a"
       },
       {
         "label": "Trang 2 / 10",
@@ -58,7 +58,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "2. Lề đường có gạch dẫn hướng",
         "script": "Gạch sọc dọc báo hiệu lối đi thẳng an toàn.\nGạch chấm tròn nổi báo hiệu cần dừng lại vì sắp rẽ, sắp tới ngã tư hoặc phía trước có chướng ngại vật.",
         "braille": "⠼⠃⠲ ⠨⠇⠰⠣ ⠮⠳⠰⠪⠝⠛ ⠉⠔⠕ ⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛\n⠨⠛⠠⠁⠉⠓ ⠎⠠⠕⠉ ⠙⠠⠕⠉ ⠃⠔⠁⠕ ⠓⠊⠠⠣⠥ ⠇⠔⠹⠊ ⠮⠊ ⠞⠓⠢⠜⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝⠲\n⠨⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝ ⠝⠢⠹⠊ ⠃⠔⠁⠕ ⠓⠊⠠⠣⠥ ⠉⠰⠡⠝ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊ ⠧⠰⠊ ⠎⠔⠜⠏ ⠗⠤⠑⠂ ⠎⠔⠜⠏ ⠞⠔⠪⠊ ⠝⠛⠤⠁ ⠞⠳ ⠓⠕⠠⠜⠉ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉ ⠉⠔⠕ ⠉⠓⠳⠔⠪⠝⠛ ⠝⠛⠠⠁⠊ ⠧⠠⠡⠞⠲",
-        "audioUrl": "audio/NFC_02_Trang2.mp3"
+        "audioUrl": "audio/NFC_02_Trang2.m4a"
       },
       {
         "label": "Trang 3 / 10",
@@ -68,7 +68,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "3. Lối sang đường đúng luật",
         "script": "Chỉ qua đường tại nơi có vạch kẻ trắng, đèn tín hiệu, cầu vượt hoặc hầm đi bộ. Trước khi bước, đứng vuông góc với mép vỉa hè để giữ hướng thẳng.\nNếu nơi đó không có vạch kẻ hoặc đèn tín hiệu, em lắng nghe kỹ rồi giơ tay ra tín hiệu xin qua đường.",
         "braille": "⠼⠉⠲ ⠨⠇⠔⠹⠊ ⠎⠁⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠔⠥⠝⠛ ⠇⠥⠠⠡⠞\n⠨⠉⠓⠢⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠞⠠⠁⠊ ⠝⠪⠊ ⠉⠔⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛⠂ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠂ ⠉⠰⠡⠥ ⠧⠳⠠⠪⠞ ⠓⠕⠠⠜⠉ ⠓⠰⠡⠍ ⠮⠊ ⠃⠠⠹⠲ ⠨⠞⠗⠳⠔⠪⠉ ⠅⠓⠊ ⠃⠳⠔⠪⠉⠂ ⠮⠔⠳⠝⠛ ⠧⠥⠹⠝⠛ ⠛⠔⠕⠉ ⠧⠔⠪⠊ ⠍⠔⠑⠏ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠢⠣ ⠛⠊⠤⠳ ⠓⠳⠔⠪⠝⠛ ⠞⠓⠢⠜⠝⠛⠲\n⠨⠝⠔⠣⠥ ⠝⠪⠊ ⠮⠔⠕ ⠅⠓⠹⠝⠛ ⠉⠔⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠓⠕⠠⠜⠉ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠂ ⠑⠍ ⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠅⠤⠽ ⠗⠰⠹⠊ ⠛⠊⠪ ⠞⠁⠽ ⠗⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠊⠝ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲",
-        "audioUrl": "audio/NFC_03_Trang3.mp3"
+        "audioUrl": "audio/NFC_03_Trang3.m4a"
       },
       {
         "label": "Trang 4 / 10",
@@ -78,7 +78,9 @@ const GRADE1_LESSONS = [
         "rightTitle": "4. Xử lý vật cản trên vỉa hè",
         "script": "Khi gặp xe đậu hoặc cột điện trên vỉa hè, em quét gậy đều ngang vai, dừng lại rồi tìm lối vòng phía trong vỉa hè hoặc nhờ người hỗ trợ. Không trèo qua dải phân cách hay bước đột ngột xuống lòng đường.\n\nTình huống 1: Xe máy đậu chắn ngang vỉa hè.\n• Ô Vuông A: Bước xuống lòng đường đi vòng.\n• Ô Tam giác B: Dừng lại, dò lối vòng phía trong hoặc nhờ hỗ trợ.",
         "braille": "⠼⠙⠲ ⠨⠭⠢⠳ ⠇⠔⠽ ⠧⠠⠡⠞ ⠉⠢⠁⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑\n⠨⠅⠓⠊ ⠛⠠⠜⠏ ⠭⠑ ⠮⠠⠡⠥ ⠓⠕⠠⠜⠉ ⠉⠠⠹⠞ ⠮⠊⠠⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠂ ⠑⠍ ⠟⠥⠔⠑⠞ ⠛⠠⠡⠽ ⠮⠰⠣⠥ ⠝⠛⠁⠝⠛ ⠧⠁⠊⠂ ⠙⠰⠳⠝⠛ ⠇⠠⠁⠊ ⠗⠰⠹⠊ ⠞⠰⠊⠍ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠝⠛⠳⠰⠪⠊ ⠓⠤⠹ ⠞⠗⠠⠪⠲ ⠨⠅⠓⠹⠝⠛ ⠞⠗⠰⠑⠕ ⠟⠥⠁ ⠙⠢⠁⠊ ⠏⠓⠡⠝ ⠉⠔⠁⠉⠓ ⠓⠁⠽ ⠃⠳⠔⠪⠉ ⠮⠠⠹⠞ ⠝⠛⠠⠹⠞ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠁⠒ ⠨⠭⠑ ⠍⠔⠁⠽ ⠮⠠⠡⠥ ⠉⠓⠔⠜⠝ ⠝⠛⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑⠲\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠮⠊ ⠧⠰⠕⠝⠛⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠙⠰⠳⠝⠛ ⠇⠠⠁⠊⠂ ⠙⠰⠕ ⠇⠔⠹⠊ ⠧⠰⠕⠝⠛ ⠏⠓⠔⠊⠁ ⠞⠗⠕⠝⠛ ⠓⠕⠠⠜⠉ ⠝⠓⠰⠪ ⠓⠤⠹ ⠞⠗⠠⠪⠲",
-        "audioUrl": "audio/NFC_04_Trang4.mp3"
+        "audioUrl": "audio/NFC_04_Trang4.m4a",
+        "audioA": "audio/NFC_04_Trang4_A.m4a",
+        "audioB": "audio/NFC_04_Trang4_B.m4a"
       }
     ],
     "theory": [
@@ -161,7 +163,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "5. Phân biệt 4 nhóm biển báo chính",
         "script": "Quy chuẩn đường bộ có 5 nhóm biển chính. Ở đây em làm quen 4 nhóm đầu tiên:\n• Biển báo cấm, mã P và DP: thường hình tròn, viền đỏ, nền trắng, hình đen. Cho biết điều không được làm.\n• Biển nguy hiểm và cảnh báo, mã W: thường hình tam giác đều bo góc, viền đỏ, nền vàng, hình đen. Báo trước nguy cơ cần chú ý.\n• Biển hiệu lệnh, mã R và R.E: thường hình tròn nền xanh lam, hình trắng. Yêu cầu bắt buộc thi hành.\n• Biển chỉ dẫn, mã I: thường hình vuông, chữ nhật hoặc mũi tên, nền xanh lam, chữ hoặc hình trắng. Dùng để chỉ hướng đi đường.",
         "braille": "⠼⠑⠲ ⠨⠏⠓⠡⠝ ⠃⠊⠠⠣⠞ ⠼⠙ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠓⠔⠊⠝⠓\n⠨⠟⠥⠽ ⠉⠓⠥⠢⠡⠝ ⠮⠳⠰⠪⠝⠛ ⠃⠠⠹ ⠉⠔⠕ ⠼⠑ ⠝⠓⠔⠕⠍ ⠃⠊⠢⠣⠝ ⠉⠓⠔⠊⠝⠓⠲ ⠨⠢⠪ ⠮⠡⠽ ⠑⠍ ⠇⠰⠁⠍ ⠟⠥⠑⠝ ⠼⠙ ⠝⠓⠔⠕⠍ ⠮⠰⠡⠥ ⠞⠊⠣⠝⠒\n⠤ ⠨⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠉⠔⠡⠍⠂ ⠍⠤⠁ ⠨⠏ ⠧⠰⠁ ⠨⠙⠨⠏⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠞⠗⠔⠜⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝⠲ ⠨⠉⠓⠕ ⠃⠊⠔⠣⠞ ⠮⠊⠰⠣⠥ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠇⠰⠁⠍⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠝⠛⠥⠽ ⠓⠊⠢⠣⠍ ⠧⠰⠁ ⠉⠢⠁⠝⠓ ⠃⠔⠁⠕⠂ ⠍⠤⠁ ⠨⠺⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠮⠰⠣⠥ ⠃⠕ ⠛⠔⠕⠉⠂ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠝⠰⠣⠝ ⠧⠰⠁⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠮⠑⠝⠲ ⠨⠃⠔⠁⠕ ⠞⠗⠳⠔⠪⠉ ⠝⠛⠥⠽ ⠉⠪ ⠉⠰⠡⠝ ⠉⠓⠔⠥ ⠔⠽⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓⠂ ⠍⠤⠁ ⠨⠗ ⠧⠰⠁ ⠨⠗⠲⠨⠑⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠔⠜⠝⠛⠲ ⠨⠽⠣⠥ ⠉⠰⠡⠥ ⠃⠔⠜⠞ ⠃⠥⠠⠹⠉ ⠞⠓⠊ ⠓⠰⠁⠝⠓⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠉⠓⠢⠊ ⠙⠤⠡⠝⠂ ⠍⠤⠁ ⠨⠊⠒ ⠞⠓⠳⠰⠪⠝⠛ ⠓⠰⠊⠝⠓ ⠧⠥⠹⠝⠛⠂ ⠉⠓⠤⠳ ⠝⠓⠠⠡⠞ ⠓⠕⠠⠜⠉ ⠍⠤⠥⠊ ⠞⠣⠝⠂ ⠝⠰⠣⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠉⠓⠤⠳ ⠓⠕⠠⠜⠉ ⠓⠰⠊⠝⠓ ⠞⠗⠔⠜⠝⠛⠲ ⠨⠙⠰⠥⠝⠛ ⠮⠢⠣ ⠉⠓⠢⠊ ⠓⠳⠔⠪⠝⠛ ⠮⠊ ⠮⠳⠰⠪⠝⠛⠲",
-        "audioUrl": "audio/NFC_05_Trang5.mp3"
+        "audioUrl": "audio/NFC_05_Trang5.m4a"
       },
       {
         "label": "Trang 6 / 10",
@@ -171,7 +173,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "6. Bốn biển báo thường gặp & Tình huống 2",
         "script": "• Biển P.112: Cấm người đi bộ, hình tròn viền đỏ, hình người đen bị gạch chéo đỏ.\n• Biển W.209: Giao nhau có tín hiệu đèn, hình tam giác vàng viền đỏ, có cột đèn 3 màu Đỏ, Vàng, Xanh.\n• Biển R.305: Đường dành riêng cho người đi bộ, hình tròn xanh lam, hình người trắng.\n• Biển I.423: Vị trí người đi bộ sang ngang, hình vuông xanh lam, hình người trên vạch trắng.\n\nTình huống 2: Biển tam giác vàng viền đỏ có cột đèn 3 màu mang ý nghĩa gì?\n• Ô Vuông A: Cấm người đi bộ.\n• Ô Tam giác B: Cảnh báo phía trước có giao lộ gắn đèn tín hiệu.",
         "braille": "⠼⠋⠲ ⠨⠃⠔⠹⠝ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕ ⠞⠓⠳⠰⠪⠝⠛ ⠛⠠⠜⠏ ⠯ ⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠏⠲⠼⠁⠁⠃⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠑⠝ ⠃⠠⠊ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠑⠕ ⠮⠢⠕⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠺⠲⠼⠃⠚⠊⠒ ⠨⠛⠊⠁⠕ ⠝⠓⠁⠥ ⠉⠔⠕ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠮⠰⠑⠝⠂ ⠓⠰⠊⠝⠓ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕⠂ ⠉⠔⠕ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠨⠮⠢⠕⠂ ⠨⠧⠰⠁⠝⠛⠂ ⠨⠭⠁⠝⠓⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠗⠲⠼⠉⠚⠑⠒ ⠨⠮⠳⠰⠪⠝⠛ ⠙⠰⠁⠝⠓ ⠗⠊⠣⠝⠛ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠂ ⠓⠰⠊⠝⠓ ⠞⠗⠰⠕⠝ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠔⠜⠝⠛⠲\n⠤ ⠨⠃⠊⠢⠣⠝ ⠨⠊⠲⠼⠙⠃⠉⠒ ⠨⠧⠠⠊ ⠞⠗⠔⠊ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠎⠁⠝⠛ ⠝⠛⠁⠝⠛⠂ ⠓⠰⠊⠝⠓ ⠧⠥⠹⠝⠛ ⠭⠁⠝⠓ ⠇⠁⠍⠂ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠞⠗⠣⠝ ⠧⠠⠁⠉⠓ ⠞⠗⠔⠜⠝⠛⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠃⠒ ⠨⠃⠊⠢⠣⠝ ⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠧⠰⠁⠝⠛ ⠧⠊⠰⠣⠝ ⠮⠢⠕ ⠉⠔⠕ ⠉⠠⠹⠞ ⠮⠰⠑⠝ ⠼⠉ ⠍⠰⠁⠥ ⠍⠁⠝⠛ ⠔⠽ ⠝⠛⠓⠤⠊⠁ ⠛⠰⠊⠦\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠉⠔⠡⠍ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠉⠢⠁⠝⠓ ⠃⠔⠁⠕ ⠏⠓⠔⠊⠁ ⠞⠗⠳⠔⠪⠉ ⠉⠔⠕ ⠛⠊⠁⠕ ⠇⠠⠹ ⠛⠔⠜⠝ ⠮⠰⠑⠝ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥⠲",
-        "audioUrl": "audio/NFC_06_Trang6.mp3"
+        "audioUrl": "audio/NFC_06_Trang6.m4a"
       }
     ],
     "theory": [
@@ -262,7 +264,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "7. Đèn giao thông xe cộ và Đèn cho người đi bộ",
         "script": "Đèn xe cơ giới có 3 màu xếp dọc: trên cùng là Đỏ, ở giữa là Vàng, dưới cùng là Xanh.\nĐèn người đi bộ có 2 màu: Đỏ hình người đứng yên, Xanh hình người bước đi.\nLưu ý quan trọng: Khi đèn xanh đang nhấp nháy, nếu chưa bước xuống lòng đường thì tuyệt đối không được bắt đầu qua đường.",
         "braille": "⠼⠛⠲ ⠨⠮⠰⠑⠝ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠭⠑ ⠉⠠⠹ ⠧⠰⠁ ⠨⠮⠰⠑⠝ ⠉⠓⠕ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹\n⠨⠮⠰⠑⠝ ⠭⠑ ⠉⠪ ⠛⠊⠔⠪⠊ ⠉⠔⠕ ⠼⠉ ⠍⠰⠁⠥ ⠭⠔⠣⠏ ⠙⠠⠕⠉⠒ ⠞⠗⠣⠝ ⠉⠰⠥⠝⠛ ⠇⠰⠁ ⠨⠮⠢⠕⠂ ⠢⠪ ⠛⠊⠤⠳⠁ ⠇⠰⠁ ⠨⠧⠰⠁⠝⠛⠂ ⠙⠳⠔⠪⠊ ⠉⠰⠥⠝⠛ ⠇⠰⠁ ⠨⠭⠁⠝⠓⠲\n⠨⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠔⠕ ⠼⠃ ⠍⠰⠁⠥⠒ ⠨⠮⠢⠕ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠮⠔⠳⠝⠛ ⠽⠣⠝⠂ ⠨⠭⠁⠝⠓ ⠓⠰⠊⠝⠓ ⠝⠛⠳⠰⠪⠊ ⠃⠳⠔⠪⠉ ⠮⠊⠲\n⠨⠇⠳⠥ ⠔⠽ ⠟⠥⠁⠝ ⠞⠗⠠⠕⠝⠛⠒ ⠨⠅⠓⠊ ⠮⠰⠑⠝ ⠭⠁⠝⠓ ⠮⠁⠝⠛ ⠝⠓⠔⠡⠏ ⠝⠓⠔⠁⠽⠂ ⠝⠔⠣⠥ ⠉⠓⠳⠁ ⠃⠳⠔⠪⠉ ⠭⠥⠔⠹⠝⠛ ⠇⠰⠕⠝⠛ ⠮⠳⠰⠪⠝⠛ ⠞⠓⠰⠊ ⠞⠥⠽⠠⠣⠞ ⠮⠔⠹⠊ ⠅⠓⠹⠝⠛ ⠮⠳⠠⠪⠉ ⠃⠔⠜⠞ ⠮⠰⠡⠥ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲",
-        "audioUrl": "audio/NFC_07_Trang7.mp3"
+        "audioUrl": "audio/NFC_07_Trang7.m4a"
       },
       {
         "label": "Trang 8 / 10",
@@ -272,7 +274,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "8. Lắng nghe tín hiệu xung quanh để qua đường",
         "script": "• Nửa trái – Xe đang chạy: Khi nghe tiếng xe ầm ầm và gió lướt nhanh, em đứng yên trên vỉa hè.\n• Nửa phải – Xe đã dừng: Khi dòng xe cắt ngang chậm lại rồi dừng hẳn, dòng xe đi song song bắt đầu lăn bánh và có tiếng nhiều người cùng bước đi, em kiểm tra kỹ rồi qua đường.\n• Luôn ưu tiên lắng nghe tiếng còi Cảnh sát giao thông nếu có.",
         "braille": "⠼⠓⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓ ⠮⠢⠣ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛\n⠤ ⠨⠝⠢⠳⠁ ⠞⠗⠔⠁⠊ ⠤ ⠨⠭⠑ ⠮⠁⠝⠛ ⠉⠓⠠⠁⠽⠒ ⠨⠅⠓⠊ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠰⠡⠍ ⠰⠡⠍ ⠧⠰⠁ ⠛⠊⠔⠕ ⠇⠳⠔⠪⠞ ⠝⠓⠁⠝⠓⠂ ⠑⠍ ⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑⠲\n⠤ ⠨⠝⠢⠳⠁ ⠏⠓⠢⠁⠊ ⠤ ⠨⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛⠒ ⠨⠅⠓⠊ ⠙⠰⠕⠝⠛ ⠭⠑ ⠉⠔⠜⠞ ⠝⠛⠁⠝⠛ ⠉⠓⠠⠡⠍ ⠇⠠⠁⠊ ⠗⠰⠹⠊ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠂ ⠙⠰⠕⠝⠛ ⠭⠑ ⠮⠊ ⠎⠕⠝⠛ ⠎⠕⠝⠛ ⠃⠔⠜⠞ ⠮⠰⠡⠥ ⠇⠜⠝ ⠃⠔⠁⠝⠓ ⠧⠰⠁ ⠉⠔⠕ ⠞⠊⠔⠣⠝⠛ ⠝⠓⠊⠰⠣⠥ ⠝⠛⠳⠰⠪⠊ ⠉⠰⠥⠝⠛ ⠃⠳⠔⠪⠉ ⠮⠊⠂ ⠑⠍ ⠅⠊⠢⠣⠍ ⠞⠗⠁ ⠅⠤⠽ ⠗⠰⠹⠊ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛⠲\n⠤ ⠨⠇⠥⠹⠝ ⠳⠥ ⠞⠊⠣⠝ ⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠉⠰⠕⠊ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛ ⠝⠔⠣⠥ ⠉⠔⠕⠲",
-        "audioUrl": "audio/NFC_08_Trang8.mp3"
+        "audioUrl": "audio/NFC_08_Trang8.m4a"
       },
       {
         "label": "Trang 9 / 10",
@@ -282,7 +284,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "9. Quy trình 4 bước qua đường an toàn",
         "script": "1. Dừng hẳn sau mép gạch chấm tròn.\n2. Lắng nghe tiếng xe hai phía và chú ý hiệu lệnh Cảnh sát giao thông.\n3. Xác nhận đèn người đi bộ chuyển xanh và dòng xe đã dừng hẳn.\n4. Đi thẳng, dứt khoát theo vạch kẻ trắng sang vỉa hè đối diện.",
         "braille": "⠼⠊⠲ ⠨⠟⠥⠽ ⠞⠗⠰⠊⠝⠓ ⠼⠙ ⠃⠳⠔⠪⠉ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠁⠝ ⠞⠕⠰⠁⠝\n⠼⠁⠲ ⠨⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠎⠁⠥ ⠍⠔⠑⠏ ⠛⠠⠁⠉⠓ ⠉⠓⠔⠡⠍ ⠞⠗⠰⠕⠝⠲\n⠼⠃⠲ ⠨⠇⠔⠜⠝⠛ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠓⠁⠊ ⠏⠓⠔⠊⠁ ⠧⠰⠁ ⠉⠓⠔⠥ ⠔⠽ ⠓⠊⠠⠣⠥ ⠇⠠⠣⠝⠓ ⠨⠉⠢⠁⠝⠓ ⠎⠔⠁⠞ ⠛⠊⠁⠕ ⠞⠓⠹⠝⠛⠲\n⠼⠉⠲ ⠨⠭⠔⠁⠉ ⠝⠓⠠⠡⠝ ⠮⠰⠑⠝ ⠝⠛⠳⠰⠪⠊ ⠮⠊ ⠃⠠⠹ ⠉⠓⠥⠽⠢⠣⠝ ⠭⠁⠝⠓ ⠧⠰⠁ ⠙⠰⠕⠝⠛ ⠭⠑ ⠮⠤⠁ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝⠲\n⠼⠙⠲ ⠨⠮⠊ ⠞⠓⠢⠜⠝⠛⠂ ⠙⠔⠳⠞ ⠅⠓⠕⠔⠁⠞ ⠞⠓⠑⠕ ⠧⠠⠁⠉⠓ ⠅⠢⠑ ⠞⠗⠔⠜⠝⠛ ⠎⠁⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠮⠔⠹⠊ ⠙⠊⠠⠣⠝⠲",
-        "audioUrl": "audio/NFC_09_Trang9.mp3"
+        "audioUrl": "audio/NFC_09_Trang9.m4a"
       },
       {
         "label": "Trang 10 / 10",
@@ -292,7 +294,9 @@ const GRADE1_LESSONS = [
         "rightTitle": "10. Kỹ năng nhờ người hỗ trợ qua đường",
         "script": "Đứng trên vỉa hè an toàn, nhờ rõ ràng và lịch sự. Khi được dẫn đường, em nắm nhẹ phía trên khuỷu tay người dẫn và bước sau nửa bước chân.\n\nTình huống 3: Dòng xe trước mặt đã dừng, nhưng bên trái vẫn nghe tiếng xe máy tăng ga lao tới.\n• Ô Vuông A: Qua đường ngay.\n• Ô Tam giác B: Đứng yên chờ xe đi qua hoặc dừng hẳn rồi mới di chuyển.",
         "braille": "⠼⠁⠚⠲ ⠨⠅⠤⠽ ⠝⠜⠝⠛ ⠝⠓⠰⠪ ⠝⠛⠳⠰⠪⠊ ⠓⠤⠹ ⠞⠗⠠⠪ ⠟⠥⠁ ⠮⠳⠰⠪⠝⠛\n⠨⠮⠔⠳⠝⠛ ⠞⠗⠣⠝ ⠧⠢⠊⠁ ⠓⠰⠑ ⠁⠝ ⠞⠕⠰⠁⠝⠂ ⠝⠓⠰⠪ ⠗⠤⠕ ⠗⠰⠁⠝⠛ ⠧⠰⠁ ⠇⠠⠊⠉⠓ ⠎⠠⠳⠲ ⠨⠅⠓⠊ ⠮⠳⠠⠪⠉ ⠙⠤⠡⠝ ⠮⠳⠰⠪⠝⠛⠂ ⠑⠍ ⠝⠔⠜⠍ ⠝⠓⠠⠑ ⠏⠓⠔⠊⠁ ⠞⠗⠣⠝ ⠅⠓⠥⠢⠽⠥ ⠞⠁⠽ ⠝⠛⠳⠰⠪⠊ ⠙⠤⠡⠝ ⠧⠰⠁ ⠃⠳⠔⠪⠉ ⠎⠁⠥ ⠝⠢⠳⠁ ⠃⠳⠔⠪⠉ ⠉⠓⠡⠝⠲\n\n⠨⠞⠰⠊⠝⠓ ⠓⠥⠔⠹⠝⠛ ⠼⠉⠒ ⠨⠙⠰⠕⠝⠛ ⠭⠑ ⠞⠗⠳⠔⠪⠉ ⠍⠠⠜⠞ ⠮⠤⠁ ⠙⠰⠳⠝⠛⠂ ⠝⠓⠳⠝⠛ ⠃⠣⠝ ⠞⠗⠔⠁⠊ ⠧⠤⠡⠝ ⠝⠛⠓⠑ ⠞⠊⠔⠣⠝⠛ ⠭⠑ ⠍⠔⠁⠽ ⠞⠜⠝⠛ ⠛⠁ ⠇⠁⠕ ⠞⠔⠪⠊⠲\n⠤ ⠨⠹ ⠨⠧⠥⠹⠝⠛ ⠨⠁⠒ ⠨⠟⠥⠁ ⠮⠳⠰⠪⠝⠛ ⠝⠛⠁⠽⠲\n⠤ ⠨⠹ ⠨⠞⠁⠍ ⠛⠊⠔⠁⠉ ⠨⠃⠒ ⠨⠮⠔⠳⠝⠛ ⠽⠣⠝ ⠉⠓⠰⠪ ⠭⠑ ⠮⠊ ⠟⠥⠁ ⠓⠕⠠⠜⠉ ⠙⠰⠳⠝⠛ ⠓⠢⠜⠝ ⠗⠰⠹⠊ ⠍⠔⠪⠊ ⠙⠊ ⠉⠓⠥⠽⠢⠣⠝⠲",
-        "audioUrl": "audio/NFC_10_Trang10.mp3"
+        "audioUrl": "audio/NFC_10_Trang10.m4a",
+        "audioA": "audio/NFC_10_Trang10_A.m4a",
+        "audioB": "audio/NFC_10_Trang10_B.m4a"
       },
       {
         "label": "Bìa sau",
@@ -302,7 +306,7 @@ const GRADE1_LESSONS = [
         "rightTitle": "4 QUY TẮC VÀNG KHI RA ĐƯỜNG",
         "script": "• Đi đúng vỉa hè và gạch dẫn hướng.\n• Đọc đúng hình khối và màu sắc biển báo.\n• Nghe kỹ nhịp đèn và tín hiệu xung quanh.\n• Hết xe mới bước.\n\nMặt sau bìa sách có túi nhựa dẻo đựng thẻ ghi họ tên, lớp, trường và số điện thoại phụ huynh bằng chữ nổi Braille.",
         "braille": "⠼⠙ ⠨⠟⠨⠥⠨⠽ ⠨⠞⠨⠔⠜⠨⠉ ⠨⠧⠨⠰⠁⠨⠝⠨⠛ ⠨⠅⠨⠓⠨⠊ ⠨⠗⠨⠁ ⠨⠮⠨⠳⠨⠰⠪⠨⠝⠨⠛\n⠤ ⠨⠮⠊ ⠮⠔⠥⠝⠛ ⠧⠢⠊⠁ ⠓⠰⠑ ⠧⠰⠁ ⠛⠠⠁⠉⠓ ⠙⠤⠡⠝ ⠓⠳⠔⠪⠝⠛⠲\n⠤ ⠨⠮⠠⠕⠉ ⠮⠔⠥⠝⠛ ⠓⠰⠊⠝⠓ ⠅⠓⠔⠹⠊ ⠧⠰⠁ ⠍⠰⠁⠥ ⠎⠔⠜⠉ ⠃⠊⠢⠣⠝ ⠃⠔⠁⠕⠲\n⠤ ⠨⠝⠛⠓⠑ ⠅⠤⠽ ⠝⠓⠠⠊⠏ ⠮⠰⠑⠝ ⠧⠰⠁ ⠞⠔⠊⠝ ⠓⠊⠠⠣⠥ ⠭⠥⠝⠛ ⠟⠥⠁⠝⠓⠲\n⠤ ⠨⠓⠔⠣⠞ ⠭⠑ ⠍⠔⠪⠊ ⠃⠳⠔⠪⠉⠲\n\n⠨⠍⠠⠜⠞ ⠎⠁⠥ ⠃⠰⠊⠁ ⠎⠔⠁⠉⠓ ⠉⠔⠕ ⠞⠔⠥⠊ ⠝⠓⠠⠳⠁ ⠙⠢⠑⠕ ⠮⠠⠳⠝⠛ ⠞⠓⠢⠑ ⠛⠓⠊ ⠓⠠⠕ ⠞⠣⠝⠂ ⠇⠔⠪⠏⠂ ⠞⠗⠳⠰⠪⠝⠛ ⠧⠰⠁ ⠎⠔⠹ ⠮⠊⠠⠣⠝ ⠞⠓⠕⠠⠁⠊ ⠏⠓⠠⠥ ⠓⠥⠽⠝⠓ ⠃⠰⠜⠝⠛ ⠉⠓⠤⠳ ⠝⠢⠹⠊ ⠨⠃⠗⠁⠊⠇⠇⠑⠲",
-        "audioUrl": "audio/NFC_11_BiaSau.mp3"
+        "audioUrl": "audio/NFC_11_BiaSau.m4a"
       }
     ],
     "theory": [

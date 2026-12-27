@@ -95,10 +95,6 @@ function normalize(text) {
     .replace(/đ/g, "d");
 }
 
-function readJSON(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch (e) { return fallback; }
-}
 function writeStore(key, value) {
   try { localStorage.setItem(key, typeof value === "string" ? value : JSON.stringify(value)); }
   catch (e) { /* bỏ qua nếu trình duyệt chặn localStorage */ }
@@ -445,6 +441,75 @@ function setPart(part, updateHash = true) {
   }
 }
 
+/* Nút nghe thử đáp án A / B trên các trang có tình huống (Trang 4, Trang 10...) */
+function renderPageChoiceAudio(p) {
+  let box = $("pageChoiceAudioArea");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "pageChoiceAudioArea";
+    box.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;";
+    const scriptEl = $("pageScript");
+    if (scriptEl && scriptEl.parentNode) {
+      scriptEl.insertAdjacentElement("afterend", box);
+    }
+  }
+  const hasA = p.audioA && String(p.audioA).trim();
+  const hasB = p.audioB && String(p.audioB).trim();
+  if (!hasA && !hasB) {
+    box.hidden = true;
+    box.innerHTML = "";
+    return;
+  }
+  box.hidden = false;
+  box.innerHTML =
+    (hasA ? `<button type="button" class="btn-mini secondary page-ab-btn" data-url="${esc(p.audioA)}" data-lbl="Ô Vuông A">🟦 Nghe nút A</button>` : "") +
+    (hasB ? `<button type="button" class="btn-mini secondary page-ab-btn" data-url="${esc(p.audioB)}" data-lbl="Ô Tam giác B">🔺 Nghe nút B</button>` : "");
+
+  box.querySelectorAll(".page-ab-btn").forEach(btn => {
+    btn.addEventListener("click", () => playExtraPageAudio(btn));
+  });
+}
+
+function playExtraPageAudio(btn) {
+  const wasPlaying = btn.classList.contains("playing");
+  stopVoice();
+  if (wasPlaying) return;
+
+  const url = btn.dataset.url;
+  const lbl = btn.dataset.lbl;
+  const token = ++playToken;
+  btn.classList.add("playing");
+  btn.style.background = "var(--primary-dark)";
+  btn.style.color = "#fff";
+  setAudioStatus(`Đang phát âm thanh ${lbl}...`);
+  audioEl.src = url;
+  audioEl.playbackRate = currentRate;
+  audioEl.onended = () => {
+    if (token !== playToken) return;
+    resetPageChoiceBtns();
+    setAudioStatus("");
+  };
+  audioEl.onerror = () => {
+    if (token !== playToken) return;
+    resetPageChoiceBtns();
+    setAudioStatus(`Chưa mở được file thu âm ${lbl} (${url}).`);
+  };
+  const p = audioEl.play();
+  if (p && p.catch) p.catch(() => {
+    if (token !== playToken) return;
+    resetPageChoiceBtns();
+    setAudioStatus(`Chưa mở được file thu âm ${lbl} (${url}).`);
+  });
+}
+
+function resetPageChoiceBtns() {
+  document.querySelectorAll(".page-ab-btn").forEach(b => {
+    b.classList.remove("playing");
+    b.style.background = "";
+    b.style.color = "";
+  });
+}
+
 function renderPage(idx, direction = 0, renderArtNow = true) {
   const lesson = getLessons()[currentLessonIdx];
   const pages = lesson.pages || [];
@@ -464,6 +529,8 @@ function renderPage(idx, direction = 0, renderArtNow = true) {
   $("pageTitle").textContent = p.rightTitle;
   $("pageScript").textContent = scriptText || "Nội dung trang này đang được cập nhật.";
   $("pageScript").classList.toggle("muted-note", !scriptText);
+
+  renderPageChoiceAudio(p);
 
   const brailleText = String(p.braille || "").trim();
   $("brailleWrap").hidden = !brailleText;
@@ -582,6 +649,7 @@ function stopVoice() {
   try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   stopQuizAudio();
+  resetPageChoiceBtns();
   setAudioStatus("");
   updatePlayButton();
 }
@@ -602,6 +670,7 @@ function onVoiceComplete(token) {
 
 /* Chỉ phát file thu âm có sẵn trong thư mục audio/. Chưa có file thì báo rõ, KHÔNG đọc bằng giọng máy. */
 function playPageVoice() {
+  resetPageChoiceBtns();
   const page = getLessons()[currentLessonIdx].pages[currentPage];
   const url = page.audioUrl ? page.audioUrl.trim() : "";
   const token = ++playToken;
@@ -642,13 +711,13 @@ function setPlaybackRate(rate) {
   quizAudio.playbackRate = rate;
 }
 
-/* ---------------- Âm thanh câu hỏi thực hành (file thu âm sẽ bổ sung sau) ---------------- */
+/* ---------------- Âm thanh câu hỏi thực hành (.m4a trong thư mục audio/) ---------------- */
 const quizAudio = new Audio();
 quizAudio.preload = "none";
 
 function quizAudioUrl(lesson, qIdx, optIdx) {
   const base = `audio/CH_P${lesson.id + 1}_C${qIdx + 1}`;
-  return optIdx === undefined ? `${base}.mp3` : `${base}_${"ABC"[optIdx]}.mp3`;
+  return optIdx === undefined ? `${base}.m4a` : `${base}_${"ABC"[optIdx]}.m4a`;
 }
 
 function stopQuizAudio() {
@@ -685,16 +754,12 @@ function toggleQuizQuestionAudio(btn) {
   if (p && p.catch) p.catch(missing);
 }
 
-/* Lời phản hồi sau khi chọn đáp án
-   • Đúng  -> audio/CH_Dung.mp3  (lời chúc mừng)
-   • Sai   -> audio/CH_Sai.mp3   (lời nhắc chọn lại)
-   Có file thì phát file; CHƯA có file thì đọc bằng giọng tiếng Việt của thiết bị (giọng Google).
-   Muốn mỗi câu một lời riêng: thêm audioRight / audioWrong vào câu đó trong LESSON_QUIZZES. */
+/* Lời phản hồi sau khi chọn đáp án: dùng file audio/CH_Dung.m4a & audio/CH_Sai.m4a */
 const FEEDBACK_TEXT = {
   right: "Chính xác! Chúc mừng em đã trả lời đúng.",
   wrong: "Chưa đúng rồi. Em hãy chọn lại nhé."
 };
-const feedbackFileExists = {};   // url -> true/false (kiểm tra trước, để bấm là đọc ngay)
+const feedbackFileExists = {};
 
 function probeFeedbackFile(url) {
   if (!url || url in feedbackFileExists) return;
@@ -719,7 +784,7 @@ function speakFallback(text) {
 
 function playQuizFeedback(lesson, qIdx, ok) {
   const item = (LESSON_QUIZZES[lesson.id] || [])[qIdx] || {};
-  const url = ok ? (item.audioRight || "audio/CH_Dung.mp3") : (item.audioWrong || "audio/CH_Sai.mp3");
+  const url = ok ? (item.audioRight || "audio/CH_Dung.m4a") : (item.audioWrong || "audio/CH_Sai.m4a");
   stopVoice();
   if (feedbackFileExists[url]) {
     quizAudio.src = url;
@@ -748,8 +813,8 @@ function renderPractice(idx) {
       : `<p>${esc(lesson.practiceActivity)}</p>`}`;
 
   stopPracticeTimer(30);
-  probeFeedbackFile("audio/CH_Dung.mp3");
-  probeFeedbackFile("audio/CH_Sai.mp3");
+  probeFeedbackFile("audio/CH_Dung.m4a");
+  probeFeedbackFile("audio/CH_Sai.m4a");
   (LESSON_QUIZZES[lesson.id] || []).forEach(q => { probeFeedbackFile(q.audioRight); probeFeedbackFile(q.audioWrong); });
   renderPracticeQuiz(lesson);
   const isLast = idx >= lessons.length - 1;
@@ -911,17 +976,7 @@ const LESSON_QUIZZES = {
       tip: "Khi đèn xanh nhấp nháy, người đi bộ chưa bước xuống đường tuyệt đối không bắt đầu qua đường."
     },
     {
-      q: "Câu 4: Khi ở ngã tư có nhiều báo hiệu cùng lúc, người đi bộ phải ưu tiên chấp hành theo cái nào trước?",
-      opts: [
-        "A. Vạch kẻ đường trước tiên",
-        "B. Biển báo giao thông bên lề đường",
-        "C. Hiệu lệnh của Cảnh sát giao thông"
-      ],
-      ans: 2,
-      tip: "Thứ tự ưu tiên luôn là: hiệu lệnh Cảnh sát giao thông → đèn tín hiệu → biển báo → vạch kẻ đường."
-    },
-    {
-      q: "Câu 5: Thứ tự đúng của 4 bước qua đường an toàn là gì?",
+      q: "Câu 4: Thứ tự đúng của 4 bước qua đường an toàn là gì?",
       opts: [
         "A. Dừng hẳn → Lắng nghe hai phía → Chờ đèn xanh và xe dừng hẳn → Bước thẳng theo vạch trắng",
         "B. Bước xuống đường → Lắng nghe xe → Nhìn biển báo → Chạy nhanh",
@@ -931,7 +986,7 @@ const LESSON_QUIZZES = {
       tip: "Bé cần dừng ở gạch chấm tròn, nghe kỹ hai phía, chờ xe dừng hẳn cùng đèn xanh rồi mới đi thẳng."
     },
     {
-      q: "Câu 6: Khi nhờ người lớn dẫn qua đường, bé nên nắm ở đâu và bước như thế nào?",
+      q: "Câu 5: Khi nhờ người lớn dẫn qua đường, bé nên nắm ở đâu và bước như thế nào?",
       opts: [
         "A. Nắm chặt cổ tay người dẫn và bước vượt lên trước",
         "B. Nắm nhẹ phía trên khuỷu tay người dẫn và bước sau nửa bước chân",
@@ -1006,8 +1061,8 @@ function renderPracticeQuiz(lesson) {
   const items = LESSON_QUIZZES[lesson.id] || [];
   const listEl = $("practiceQuizList");
   if (!listEl) return;
-  let correctCount = 0;   // số câu đúng ngay lần chọn đầu tiên
-  let answeredCount = 0;  // số câu đã làm xong (chọn đúng)
+  let correctCount = 0;
+  let answeredCount = 0;
 
   listEl.innerHTML = items.map((item, qIdx) => {
     const key = `${lesson.id}_${qIdx}`;
@@ -1060,7 +1115,6 @@ function renderPracticeQuiz(lesson) {
       if (ok) st.done = true; else if (!st.wrong.includes(oIdx)) st.wrong.push(oIdx);
       quizAnswers[key] = st;
       renderPracticeQuiz(lesson);
-      // trả tiêu điểm về đúng câu để người dùng đọc màn hình nghe được phản hồi và chọn lại
       const area = $("practiceQuizList").querySelectorAll(".quiz-item")[qIdx];
       const next = !ok && area ? area.querySelector(".quiz-opt-btn:not([disabled])") : null;
       if (next) next.focus({ preventScroll: true });
