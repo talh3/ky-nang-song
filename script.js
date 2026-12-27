@@ -158,16 +158,28 @@ function initSiteInfo() {
   }
 
   const qaUrl = safeUrl(cfg.formQaEmbedUrl);
-  $("qaDynamicArea").innerHTML = qaUrl ? `
-    <div class="embed-frame-box tall">
-      <iframe src="${esc(qaUrl)}" title="Biểu mẫu hỏi đáp và góp ý" loading="lazy"></iframe>
-    </div>
-    <p class="embed-note"><a href="${esc(qaUrl)}" target="_blank" rel="noopener">Mở biểu mẫu trong tab mới</a> nếu khung bên trên hiển thị chưa tốt.</p>` : `
+  const isShortFormsLink = /^https?:\/\/forms\.gle\//i.test(qaUrl);
+  const isGoogleFormFull = /^https?:\/\/docs\.google\.com\/forms\/.*\/viewform/i.test(qaUrl);
+  const qaEmbedUrl = (isGoogleFormFull && !/[?&]embedded=true\b/i.test(qaUrl))
+    ? `${qaUrl}${qaUrl.includes("?") ? "&" : "?"}embedded=true`
+    : qaUrl;
+
+  $("qaDynamicArea").innerHTML = !qaUrl ? `
     <div class="empty-state">
       <div class="empty-ico" aria-hidden="true">💬</div>
       <h3>Mục hỏi đáp sắp mở</h3>
       <p>Nhóm đang chuẩn bị biểu mẫu để nhận câu hỏi và góp ý. Bạn có thể dán link Google Form hoặc Padlet vào biến <code>formQaEmbedUrl</code> trong <strong>data.js</strong>.</p>
-    </div>`;
+    </div>` : isShortFormsLink ? `
+    <div class="empty-state">
+      <div class="empty-ico" aria-hidden="true">📝</div>
+      <h3>Biểu mẫu hỏi đáp &amp; góp ý</h3>
+      <p>Thầy cô và phụ huynh bấm nút bên dưới để mở biểu mẫu góp ý cho sản phẩm.</p>
+      <a class="btn-blue" href="${esc(qaUrl)}" target="_blank" rel="noopener" style="margin-top:6px;">Mở biểu mẫu góp ý →</a>
+    </div>` : `
+    <div class="embed-frame-box tall">
+      <iframe src="${esc(qaEmbedUrl)}" title="Biểu mẫu hỏi đáp và góp ý" loading="lazy"></iframe>
+    </div>
+    <p class="embed-note"><a href="${esc(qaUrl)}" target="_blank" rel="noopener">Mở biểu mẫu trong tab mới</a> nếu khung bên trên hiển thị chưa tốt.</p>`;
 }
 
 /* ---------------- Cỡ chữ & Dark Mode ---------------- */
@@ -397,7 +409,7 @@ function renderLesson(idx, renderArtNow = true) {
   $("currentLessonTag").textContent = `${lesson.grade} • Phần ${lesson.number}`;
   $("currentLessonHeading").textContent = lesson.title;
   $("currentLessonActivityTag").textContent = `Hoạt động: ${lesson.activities}`;
-  $("bookTitleDisplay").textContent = `Sách nói (${lesson.pages.length} trang)`;
+  $("bookTitleDisplay").textContent = "Sách nói";
 
   const pdf = safeUrl(lesson.drivePdfUrl);
   $("theoryDriveBtnArea").innerHTML = pdf
