@@ -14,7 +14,7 @@ const SITE_CONFIG = {
   ],
   "guideVideoUrl": "",
   "formPracticeEmbedUrl": "",
-  "formQaEmbedUrl": https://forms.gle/gMWFPo1RCcnRkLKm9""
+  "formQaEmbedUrl": ""
 };
 
 const GRADE1_LESSONS = [

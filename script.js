@@ -397,8 +397,8 @@ function renderLesson(idx, renderArtNow = true) {
   $("currentLessonTag").textContent = `${lesson.grade} • Phần ${lesson.number}`;
   $("currentLessonHeading").textContent = lesson.title;
   $("currentLessonActivityTag").textContent = `Hoạt động: ${lesson.activities}`;
-$("bookTitleDisplay").textContent = "Sách nói";
-   
+  $("bookTitleDisplay").textContent = `Sách nói (${lesson.pages.length} trang)`;
+
   const pdf = safeUrl(lesson.drivePdfUrl);
   $("theoryDriveBtnArea").innerHTML = pdf
     ? `<a href="${esc(pdf)}" target="_blank" rel="noopener" class="btn-outline">📥 Tải giáo án PDF</a>`
