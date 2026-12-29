@@ -137,6 +137,9 @@ function initSiteInfo() {
   const rawGuideUrl = String(cfg.guideVideoUrl || "").trim();
   const guideArea = $("guideDynamicArea");
   if (guideArea) {
+    const ytMatch = rawGuideUrl.match(
+      /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{11})/i
+    );
     if (!rawGuideUrl) {
       guideArea.innerHTML = `
         <div class="video-placeholder-box">
@@ -144,6 +147,21 @@ function initSiteInfo() {
           <h3>Chưa có video hướng dẫn</h3>
           <p>Khu vực này để trống sẵn để nhóm đăng video hướng dẫn sau. Khi có video, chỉ cần dán đường dẫn vào biến <code>guideVideoUrl</code> trong <strong>data.js</strong>.</p>
         </div>`;
+    } else if (ytMatch) {
+      const ytId = ytMatch[1];
+      const ytEmbedUrl = `https://www.youtube.com/embed/${ytId}`;
+      const ytWatchUrl = `https://www.youtube.com/watch?v=${ytId}`;
+      guideArea.innerHTML = `
+        <div class="video-frame-box">
+          <iframe
+            src="${esc(ytEmbedUrl)}"
+            title="Video hướng dẫn sử dụng sản phẩm"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+            loading="lazy"></iframe>
+        </div>
+        <p class="embed-note"><a href="${esc(ytWatchUrl)}" target="_blank" rel="noopener">Mở video trực tiếp trên YouTube</a> nếu trình duyệt chặn phát trong khung nhúng.</p>`;
     } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawGuideUrl)) {
       guideArea.innerHTML = `
         <div class="video-frame-box">
@@ -152,7 +170,7 @@ function initSiteInfo() {
     } else if (safeUrl(rawGuideUrl)) {
       guideArea.innerHTML = `
         <div class="video-frame-box">
-          <iframe src="${esc(safeUrl(rawGuideUrl))}" title="Video hướng dẫn sử dụng" allowfullscreen loading="lazy"></iframe>
+          <iframe src="${esc(safeUrl(rawGuideUrl))}" title="Video hướng dẫn sử dụng" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
         </div>`;
     }
   }

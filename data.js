@@ -12,7 +12,7 @@ const SITE_CONFIG = {
     "Nguyễn Võ Kim Hùng",
     "Nguyễn Đặng Kim Ngân"
   ],
-  "guideVideoUrl": "",
+  "guideVideoUrl": "https://www.youtube.com/embed/SOnuSckBQ6E",
   "formPracticeEmbedUrl": "",
   "formQaEmbedUrl": "https://forms.gle/gMWFPo1RCcnRkLKm9"
 };
